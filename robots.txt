@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+Disallow: /private/
+Disallow: /admin/
+Disallow: /*?*
+
+Sitemap: https://funny-excursions.com/sitemap.xml
+
+# Crawl-delay for bots that respect it
+Crawl-delay: 1

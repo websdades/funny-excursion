@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activities In Marrakech | Funny Excursions</title>
+<meta name="description" content="City tours, camel rides, quad biking, hot air balloon flights, horseback riding and more activities in and around Marrakech.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funny-excursions.com/activities.html">
+<meta property="og:title" content="Activities In Marrakech | Funny Excursions">
+<meta property="og:description" content="City tours, camel rides, quad biking, hot air balloon flights, horseback riding and more activities in and around Marrakech.">
+<meta property="og:image" content="https://funny-excursions.com/images/og-activities.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Volkhov:wght@400;700&family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://funny-excursions.com/activities.html" />
+<link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/activities.html" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="header-new">
+  <nav class="nav-new" aria-label="Main navigation">
+    <a href="index.html" class="logo-new">
+      <div class="logo-icon">
+        <img src="images/logos/admin-ajax.png" alt="Funny Excursions" width="48px" height="48px">
+      </div>
+    </a>
+
+    <ul class="nav-links-new" id="navLinks">
+      <li><a href="excursions.html">Excursions</a></li>
+      <li><a href="desert-tours.html">Tours</a></li>
+      <li><a href="activities.html">Activites</a></li>
+      <li><a href="transfers.html">Transfers</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+
+    <div class="nav-right-new">
+      <a class="btn-booking" href="contact.html">Booking</a>
+                  <a href="fr/activities.html" class="lang-switch" aria-label="Passer au français">
+              <span>FR</span>
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="#212832" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+          </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Things To Do</span>
+    <h1>Activities In Marrakech & Its Surroundings</h1>
+    <p>City tours through the Medina, adventures in the palm groves and Agafay desert, or a bird's-eye view from a hot air balloon — pick your pace.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Activities</div>
+  </div>
+</section>
+
+<section class="card-section" style="padding-bottom:40px;">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;margin:0 0 40px;">
+      <span class="eyebrow">In The City</span>
+      <h2 style="font-size:30px;">Marrakech City Activities</h2>
+    </div>
+    <div class="card-grid cols-3">
+      <div onclick="openDestModal('citytour')" class="act-card" role="button" tabindex="0" aria-label="View city sightseeing tour details">
+        <img src="images/city-sightseeing-700x500.webp" alt="City sightseeing Marrakech" loading="lazy" width="350" height="250">
+        <div class="act-body"><span class="tag">7 Hours</span><h3>Full Day Guided City Sightseeing Tour With Gardens</h3>
+        <div class="row"><span>Every day</span><span class="price">From $90</span></div></div>
+      </div>
+      <div onclick="openDestModal('historictour')" class="act-card" role="button" tabindex="0" aria-label="View historical city tour details">
+        <img src="images/historic-tour-700x500.webp" alt="Medina Marrakech historical tour" loading="lazy" width="350" height="250">
+        <div class="act-body"><span class="tag">4 Hours</span><h3>Marrakech Guided Historical Half Day City Tour</h3>
+        <div class="row"><span>Every day</span><span class="price">From $90</span></div></div>
+      </div>
+      <div onclick="openDestModal('biking')" class="act-card" role="button" tabindex="0" aria-label="View biking tour details">
+        <img src="images/biking-tour-700x500.webp" alt="Biking tour Marrakech" loading="lazy" width="350" height="250">
+        <div class="act-body"><span class="tag">3 Hours</span><h3>Explore Marrakech Highlights By Guided Biking Tour</h3>
+        <div class="row"><span>Every day</span><span class="price">From $40</span></div></div>
+      </div>
+      <div onclick="openDestModal('fantasia')" class="act-card" role="button" tabindex="0" aria-label="View Fantasia dinner show details">
+        <img src="images/fantasia-700x500.webp" alt="Dinner show Fantasia Chez Ali" loading="lazy" width="350" height="250">
+        <div class="act-body"><span class="tag">4 Hours</span><h3>Dinner Show Fantasia At Chez Ali Restaurant</h3>
+        <div class="row"><span>Every day</span><span class="price">From $60</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card-section" style="padding-top:20px;background:#FCFBFF;">
+  <div class="wrap">
+    <div class="section-head" style="text-align:left;margin:0 0 40px;">
+      <span class="eyebrow">Outdoors</span>
+      <h2 style="font-size:30px;">Marrakech Outdoor Activities</h2>
+    </div>
+    <div class="card-grid cols-3">
+      <div onclick="openDestModal('camelride')" class="act-card" role="button" tabindex="0" aria-label="View sunset camel ride details">
+        <img src="images/camel-ride-600x600.webp" alt="Sunset camel ride" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">3 Hours</span><h3>Sunset Camel Ride Tour In Marrakech Palm Groves</h3>
+        <div class="row"><span>Every day</span><span class="price">From $58</span></div></div>
+      </div>
+      <div onclick="openDestModal('quad')" class="act-card" role="button" tabindex="0" aria-label="View quad biking details">
+        <img src="images/quad-biking-600x600.webp" alt="Quad biking tour" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">3 Hours</span><h3>Half-Day Quad Biking Tour At Marrakech Palm Grove</h3>
+        <div class="row"><span>Every day</span><span class="price">From $70</span></div></div>
+      </div>
+      <div onclick="openDestModal('buggy')" class="act-card" role="button" tabindex="0" aria-label="View buggy tour details">
+        <img src="images/buggy-600x600.webp" alt="Buggy tour Marrakech" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">3 Hours</span><h3>Half-Day Adventure Buggy Tour In Marrakech Outdoor</h3>
+        <div class="row"><span>Every day</span><span class="price">From $150</span></div></div>
+      </div>
+      <div onclick="openDestModal('agafaycombo')" class="act-card" role="button" tabindex="0" aria-label="View Agafay combo details">
+        <img src="images/agafay-combo-600x600.webp" alt="Quad biking and camel ride Agafay Desert" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">5 Hours</span><h3>Quad Biking & Sunset Camel Ride With Dinner At Agafay Desert</h3>
+        <div class="row"><span>Every day</span><span class="price">From $96</span></div></div>
+      </div>
+      <div onclick="openDestModal('agafaylunch')" class="act-card" role="button" tabindex="0" aria-label="View Agafay lunch tour details">
+        <img src="images/agafay-lunch-600x600.webp" alt="Camel ride and quad or buggy Agafay Desert with lunch" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">7 Hours</span><h3>Camel Ride & Quad Or Buggy Tour In Agafay Desert With Lunch</h3>
+        <div class="row"><span>Every day</span><span class="price">From $90</span></div></div>
+      </div>
+      <div onclick="openDestModal('balloon')" class="act-card" role="button" tabindex="0" aria-label="View hot air balloon details">
+        <img src="images/hot-air-balloon-600x600.webp" alt="Hot air balloon flight Marrakech" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">5 Hours</span><h3>Marrakech Half-Day Hot Air Balloon Flight</h3>
+        <div class="row"><span>Every day</span><span class="price">From $135</span></div></div>
+      </div>
+      <div onclick="openDestModal('jetski')" class="act-card" role="button" tabindex="0" aria-label="View jet skiing details">
+        <img src="images/jetski-600x600.webp" alt="Jet skiing Lalla Takerkoust Lake" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">3 Hours</span><h3>Jet Skiing In Lalla Takerkoust Lake Near Marrakech</h3>
+        <div class="row"><span>Every day</span><span class="price">From $50</span></div></div>
+      </div>
+      <div onclick="openDestModal('horseback')" class="act-card" role="button" tabindex="0" aria-label="View horseback riding details">
+        <img src="images/horseback-600x600.webp" alt="Horseback riding Marrakech" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">4 Hours</span><h3>Half-Day Horseback Riding Tour In Marrakech Outdoor</h3>
+        <div class="row"><span>Every day</span><span class="price">From $50</span></div></div>
+      </div>
+      <div onclick="openDestModal('parachute')" class="act-card" role="button" tabindex="0" aria-label="View parachute jump details">
+        <img src="images/parachute-600x600.webp" alt="Parachute jump over Atlas Mountains" loading="lazy" width="300" height="300">
+        <div class="act-body"><span class="tag">Half-Day</span><h3>Free Fall Parachute Jump Over Marrakech Atlas Mountains</h3>
+        <div class="row"><span>Every day</span><span class="price">From $110</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Want to combine two or three activities into one custom day?</h2>
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn btn-purple">Get A Quote</a>
+      <a href="tel:+212632902094" class="btn btn-outline">Call +212 632-902094</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     NEWSLETTER SIGNUP
+     ═══════════════════════════════════════════ -->
+<section class="newsletter-section">
+  <div class="newsletter-box">
+    <span class="eyebrow">Stay in the Loop</span>
+    <h2>Get Morocco Travel Tips & Seasonal Offers</h2>
+    <p>One email per month. No spam — just insider advice on the best times to visit, what to pack, and exclusive early-bird discounts on our desert tours.</p>
+    <form class="newsletter-form" name="newsletter" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+      <p style="display:none;">
+        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+      </p>
+      <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
+      <button type="submit" class="btn btn-purple">Subscribe</button>
+    </form>
+    <div class="newsletter-success">
+      <div class="check-circle">✓</div>
+      <h3>You're on the list!</h3>
+      <p>Thanks for subscribing. Watch your inbox for Morocco travel tips and exclusive offers.</p>
+    </div>
+    <p class="newsletter-privacy">We respect your privacy. Unsubscribe anytime. <a href="privacy.html">Read our policy</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="blob"></div>
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Funny<span>Excursions</span></a>
+        <p>Private full-day trips, desert tours, outdoor activities and airport transfers — based in Marrakech, covering all of Morocco.</p>
+        <div class="contact-line">📞 +212 632-902094</div>
+        <div class="contact-line">📞 +212 707-591335</div>
+        <div class="contact-line">✉️ fexcursions@gmail.com</div>
+        <div class="contact-line">📍 Marrakech 40000, Morocco</div>
+        <div class="social-row">
+          <a href="https://web.facebook.com/funnyexcursions" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/funnyexcursions/" aria-label="Instagram">◎</a>
+          <a href="https://www.tripadvisor.com/Attraction_Review-g293734-d18206285-Reviews-Funny_Excursions-Marrakech_Marrakech_Tensift_El_Haouz_Region.html" aria-label="Tripadvisor">T</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="excursions.html">Day Trips</a>
+        <a href="desert-tours.html">Desert Tours</a>
+        <a href="activities.html">Activities</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact & Booking</a>
+      </div>
+      <div class="footer-col">
+        <h4>Transport</h4>
+        <a href="transfers.html">Airport Transfers</a>
+        <a href="contact.html">Car Rental With Driver</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Funny Excursions, Marrakech. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- DESTINATION MODAL -->
+<div id="destModal" onclick="closeDestModal(event)" role="dialog" aria-modal="true" aria-label="Activity details">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeDestModalDirect()" aria-label="Close details">&#10005;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="destinations.js"></script>
+<script src="main.js"></script>
+
+
+<!-- ═══════════════════════════════════════════
+     WHATSAPP FLOATING BUTTON
+     ═══════════════════════════════════════════ -->
+<a href="https://wa.me/212632902094" class="whatsapp-float" id="whatsappFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
+</a>
+
+<!-- ═══════════════════════════════════════════
+     BACK TO TOP BUTTON
+     ═══════════════════════════════════════════ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+</body>
+</html>
