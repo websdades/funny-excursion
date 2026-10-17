@@ -1,5 +1,7 @@
 // ============================================
-// FUNNY EXCURSIONS — Destination Modal Data
+// FUNNY EXCURSIONS — Destination Data
+// price      = private price per person
+// groupPrice = group price per person (PLACEHOLDERS — set your real values)
 // ============================================
 // Images now use local paths (images/ folder). If an image fails to load,
 // it falls back to the WordPress CDN URL.
@@ -17,6 +19,7 @@ const destData = {
     title: "Full Day Trip To Essaouira Mogador",
     tag: "1 Day · Every day · Private Tour",
     price: "$59",
+    groupPrice: "$41", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$69",
     duration: "8–9 hours",
     distance: "175 km from Marrakech",
@@ -48,6 +51,7 @@ const destData = {
     title: "Full Day Trip To Ourika Valley Waterfalls",
     tag: "1 Day · Every day · Private Tour",
     price: "$40",
+    groupPrice: "$28", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$50",
     duration: "7–8 hours",
     distance: "65 km from Marrakech",
@@ -75,6 +79,7 @@ const destData = {
     title: "Full Day Trip To 3 Valleys & Berber Villages",
     tag: "1 Day · Every day · Private Tour",
     price: "$45",
+    groupPrice: null, // private only: no group option for this trip
     oldPrice: "$55",
     duration: "8 hours",
     distance: "80 km from Marrakech",
@@ -107,6 +112,7 @@ const destData = {
     title: "Full Day Trip To Imlil Valley & Toubkal Kasbah",
     tag: "1 Day · Every day · Private Tour",
     price: "$50",
+    groupPrice: "$35", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$60",
     duration: "8 hours",
     distance: "90 km from Marrakech",
@@ -134,6 +140,7 @@ const destData = {
     title: "Full Day Trip To Ait Ben Haddou Kasbah",
     tag: "1 Day · Every day · Private Tour",
     price: "$60",
+    groupPrice: null, // private only: no group option for this trip
     oldPrice: "$74",
     duration: "10–11 hours",
     distance: "190 km from Marrakech",
@@ -166,6 +173,7 @@ const destData = {
     title: "Full Day Trip To Ouzoud Waterfalls",
     tag: "1 Day · Every day · Private Tour",
     price: "$65",
+    groupPrice: "$46", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$75",
     duration: "9–10 hours",
     distance: "160 km from Marrakech",
@@ -198,6 +206,7 @@ const destData = {
     title: "Full Day Trip To Agadir City",
     tag: "1 Day · Every day · Private Tour",
     price: "$75",
+    groupPrice: null, // private only: no group option for this trip
     oldPrice: "$85",
     duration: "10–11 hours",
     distance: "250 km from Marrakech",
@@ -225,6 +234,7 @@ const destData = {
     title: "Safran Paradise & Anima Garden",
     tag: "1 Day · Every day · Private Tour",
     price: "$40",
+    groupPrice: null, // private only: no group option for this trip
     oldPrice: "$50",
     duration: "6–7 hours",
     distance: "35 km from Marrakech",
@@ -257,6 +267,7 @@ const destData = {
     title: "Agafay Desert Activities",
     tag: "1 Day · Every day · Private Tour",
     price: "$90",
+    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$105",
     duration: "6–7 hours",
     distance: "40 km from Marrakech",
@@ -294,6 +305,7 @@ const destData = {
     title: "2 Days · Ouarzazate & Skoura Oasis",
     tag: "2 Days · 1 Night · Every day · Private Tour",
     price: "$160",
+    groupPrice: "$112", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$169",
     duration: "2 Days / 1 Night",
     distance: "200 km from Marrakech",
@@ -326,6 +338,7 @@ const destData = {
     title: "2 Days · Zagora Desert & Kasbahs",
     tag: "2 Days · 1 Night · Every day · Private Tour",
     price: "$50",
+    groupPrice: "$35", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$80",
     duration: "2 Days / 1 Night",
     distance: "360 km from Marrakech",
@@ -360,6 +373,7 @@ const destData = {
     title: "3 Days · Merzouga Desert",
     tag: "3 Days · 2 Nights · Every day · Private Tour",
     price: "$67",
+    groupPrice: "$47", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$100",
     duration: "3 Days / 2 Nights",
     distance: "560 km from Marrakech",
@@ -395,6 +409,7 @@ const destData = {
     title: "4 Days · Fes Via Merzouga Desert",
     tag: "4 Days · 3 Nights · Every day · Private Tour",
     price: "$87",
+    groupPrice: "$61", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$110",
     duration: "4 Days / 3 Nights",
     distance: "Marrakech → Fes (one-way tour)",
@@ -429,6 +444,7 @@ const destData = {
     title: "5 Days · Zagora Erg Chegaga Desert",
     tag: "5 Days · 4 Nights · Every day · Private Tour",
     price: "$550",
+    groupPrice: "$385", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: "$620",
     duration: "5 Days / 4 Nights",
     distance: "Marrakech → Erg Chegaga → Marrakech",
@@ -468,6 +484,7 @@ const destData = {
     title: "Full Day Guided City Sightseeing Tour With Gardens",
     tag: "7 Hours · Every day · Private Tour",
     price: "$90",
+    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "7 hours",
     distance: "Marrakech city center",
@@ -499,6 +516,7 @@ const destData = {
     title: "Marrakech Guided Historical Half Day City Tour",
     tag: "4 Hours · Every day · Private Tour",
     price: "$90",
+    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "4 hours",
     distance: "Marrakech city center",
@@ -519,39 +537,13 @@ const destData = {
     notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
   },
 
-  biking: {
-    image: "images/biking-tour-700x500.webp",
-    wpFallback: WP_BASE + "/2019/08/biking-tour-in-marrakech-with-funny-excursions-700x500.webp",
-    title: "Explore Marrakech Highlights By Guided Biking Tour",
-    tag: "3 Hours · Every day · Private Tour",
-    price: "$40",
-    oldPrice: null,
-    duration: "3 hours",
-    distance: "Marrakech city & surroundings",
-    description:
-      "See Marrakech from a different perspective — on two wheels! This guided bike tour takes you through the medinas narrow alleys, along the ancient city walls, through the lush palm groves, and past hidden gardens that most tourists never see.",
-    highlights: [
-      "Bike through the medinas narrow alleys",
-      "Ride along the ancient 12th-century city walls",
-      "Explore the lush Marrakech palm groves",
-      "Visit hidden gardens & secret courtyards",
-      "Stop for fresh orange juice in a local café",
-    ],
-    includes: [
-      "Quality city bike & helmet",
-      "Professional English-speaking guide",
-      "Hotel/riad pickup & drop-off",
-      "Bottle of water",
-    ],
-    notIncluded: ["Snacks & drinks", "Personal expenses", "Tips (optional)"],
-  },
-
   fantasia: {
     image: "images/fantasia-700x500.webp",
     wpFallback: WP_BASE + "/2019/08/Dinner-Show-Fantasia-At-Chez-Ali-Restaurant-Marrakech-700x500.webp",
     title: "Dinner Show Fantasia At Chez Ali Restaurant",
     tag: "4 Hours · Every day · Evening Experience",
     price: "$60",
+    groupPrice: "$42", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "4 hours (evening)",
     distance: "Marrakech outskirts",
@@ -587,6 +579,7 @@ const destData = {
     title: "Sunset Camel Ride Tour In Marrakech Palm Groves",
     tag: "3 Hours · Every day · Private Experience",
     price: "$58",
+    groupPrice: "$41", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "3 hours",
     distance: "15 km from Marrakech center",
@@ -614,6 +607,7 @@ const destData = {
     title: "Half-Day Quad Biking Tour At Marrakech Palm Grove",
     tag: "3 Hours · Every day · Private Experience",
     price: "$70",
+    groupPrice: "$49", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "3 hours",
     distance: "15 km from Marrakech center",
@@ -642,6 +636,7 @@ const destData = {
     title: "Half-Day Adventure Buggy Tour In Marrakech Outdoor",
     tag: "3 Hours · Every day · Private Experience",
     price: "$150",
+    groupPrice: "$105", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "3 hours",
     distance: "20 km from Marrakech center",
@@ -670,6 +665,7 @@ const destData = {
     title: "Quad Biking & Sunset Camel Ride With Dinner At Agafay Desert",
     tag: "5 Hours · Every day · Private Experience",
     price: "$96",
+    groupPrice: "$67", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "5 hours",
     distance: "40 km from Marrakech",
@@ -702,6 +698,7 @@ const destData = {
     title: "Camel Ride & Quad Or Buggy Tour In Agafay Desert With Lunch",
     tag: "7 Hours · Every day · Private Experience",
     price: "$90",
+    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "7 hours",
     distance: "40 km from Marrakech",
@@ -734,6 +731,7 @@ const destData = {
     title: "Marrakech Half-Day Hot Air Balloon Flight",
     tag: "5 Hours · Every day · Private Experience",
     price: "$135",
+    groupPrice: "$94", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "5 hours (flight ~1 hour)",
     distance: "Pickup from your hotel/riad",
@@ -756,40 +754,13 @@ const destData = {
     notIncluded: ["Personal expenses", "Tips (optional)"],
   },
 
-  jetski: {
-    image: "images/jetski-600x600.webp",
-    wpFallback: WP_BASE + "/2019/08/Jet-Sking-In-Lalla-Takerkoust-Lake-Near-Marrakech-600x600.webp",
-    title: "Jet Skiing In Lalla Takerkoust Lake Near Marrakech",
-    tag: "3 Hours · Every day · Private Experience",
-    price: "$50",
-    oldPrice: null,
-    duration: "3 hours",
-    distance: "35 km from Marrakech",
-    description:
-      "Feel the rush of speed on the sparkling waters of Lalla Takerkoust Lake, nestled at the foot of the Atlas Mountains. This man-made reservoir offers the perfect setting for jet skiing with stunning mountain reflections and fresh mountain air.",
-    highlights: [
-      "Jet ski on Lalla Takerkoust Lake",
-      "Stunning Atlas Mountain backdrop",
-      "Crystal clear mountain water",
-      "Safety briefing & life jacket provided",
-      "Free time to swim & relax by the lake",
-    ],
-    includes: [
-      "Hotel/riad pickup & drop-off",
-      "Jet ski rental (latest models)",
-      "Life jacket & safety equipment",
-      "Professional instructor",
-      "Safety briefing",
-    ],
-    notIncluded: ["Drinks & snacks", "Personal expenses", "Tips (optional)"],
-  },
-
   horseback: {
     image: "images/horseback-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Half-Day-Horseback-Riding-Tour-In-Marrakech-600x600.webp",
     title: "Half-Day Horseback Riding Tour In Marrakech Outdoor",
     tag: "4 Hours · Every day · Private Experience",
     price: "$50",
+    groupPrice: "$35", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "4 hours",
     distance: "15 km from Marrakech center",
@@ -818,6 +789,7 @@ const destData = {
     title: "Free Fall Parachute Jump Over Marrakech Atlas Mountains",
     tag: "Half-Day · Every day · Private Experience",
     price: "$110",
+    groupPrice: "$77", // PLACEHOLDER — edit with your real group price (use null if no group option)
     oldPrice: null,
     duration: "Half day (flight + jump)",
     distance: "Pickup from your hotel/riad",
@@ -845,96 +817,4 @@ const destData = {
   },
 };
 
-// ============================================
-// MODAL FUNCTIONS
-// ============================================
-
-function openDestModal(id) {
-  const d = destData[id];
-  if (!d) {
-    console.warn("Destination not found:", id);
-    return;
-  }
-
-  const body = document.getElementById("modalBody");
-  if (!body) {
-    console.error(
-      "Modal body element not found. Make sure you added the modal HTML to your page.",
-    );
-    return;
-  }
-
-  const oldPriceHtml = d.oldPrice
-    ? `<del style="color:#bbb;font-size:18px;font-weight:400;margin-right:8px;">${d.oldPrice}</del>`
-    : "";
-
-  // Use local image with WordPress fallback on error
-  const imgHtml = `<img src="${d.image}" alt="${d.title}" onerror="this.onerror=null;this.src='${d.wpFallback || d.image}';" style="width:100%;height:280px;object-fit:cover;display:block;border-radius:28px 28px 0 0;">`;
-
-  body.innerHTML = `
-    ${imgHtml}
-    <div class="modal-body" style="padding:32px;">
-      <span class="modal-tag" style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8A79DF;font-weight:600;">${d.tag}</span>
-      <h2 class="modal-title" style="font-family:'Volkhov',serif;font-size:28px;color:#14183E;margin:10px 0 16px;line-height:1.2;">${d.title}</h2>
-
-      <div class="modal-meta" style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px;">
-        <span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#5E6282;font-weight:500;">⏱️ ${d.duration}</span>
-        <span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#5E6282;font-weight:500;">📍 ${d.distance}</span>
-      </div>
-
-      <p class="modal-desc" style="font-size:15px;line-height:1.7;color:#5E6282;margin-bottom:24px;">${d.description}</p>
-
-      <div class="modal-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
-        <div>
-          <h4 style="font-size:14px;color:#14183E;margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">✨ Highlights</h4>
-          <ul style="list-style:none;padding:0;margin:0;">
-            ${d.highlights.map((h) => `<li style="font-size:13px;color:#5E6282;margin-bottom:6px;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:#F1A501;">★</span>${h}</li>`).join("")}
-          </ul>
-        </div>
-        <div>
-          <h4 style="font-size:14px;color:#14183E;margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">✅ What's Included</h4>
-          <ul style="list-style:none;padding:0;margin:0;">
-            ${d.includes.map((i) => `<li style="font-size:13px;color:#5E6282;margin-bottom:6px;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:#22c55e;">✓</span>${i}</li>`).join("")}
-          </ul>
-          <h4 style="font-size:14px;color:#14183E;margin:14px 0 10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">❌ Not Included</h4>
-          <ul style="list-style:none;padding:0;margin:0;">
-            ${d.notIncluded.map((n) => `<li style="font-size:13px;color:#84829A;margin-bottom:6px;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:#ef4444;">−</span>${n}</li>`).join("")}
-          </ul>
-        </div>
-      </div>
-
-      <div class="modal-price-box" style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:linear-gradient(135deg,#FFF1DA 0%,#fff 100%);border-radius:16px;border:1px solid #ECEAF6;">
-        <div>
-          <span style="font-size:13px;color:#84829A;">Price per person</span>
-          <div style="font-size:28px;font-weight:700;color:#E11A22;font-family:'Volkhov',serif;">${oldPriceHtml}${d.price}</div>
-        </div>
-        <a href="contact.html" class="btn btn-purple" style="background:linear-gradient(180deg,#7C6EF0,#6246E5);color:#fff;padding:14px 32px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 10px 30px rgba(98,70,229,.3);transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Book Now →</a>
-      </div>
-    </div>
-  `;
-
-  const overlay = document.getElementById("destModal");
-  if (overlay) {
-    overlay.classList.add("active");
-    document.body.style.overflow = "hidden";
-  }
-}
-
-function closeDestModal(e) {
-  if (e.target.id === "destModal") {
-    closeDestModalDirect();
-  }
-}
-
-function closeDestModalDirect() {
-  const overlay = document.getElementById("destModal");
-  if (overlay) {
-    overlay.classList.remove("active");
-  }
-  document.body.style.overflow = "";
-}
-
-// Close on Escape key
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") closeDestModalDirect();
-});
+window.destData = destData;

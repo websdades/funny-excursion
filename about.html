@@ -5,219 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us | Funny Excursions</title>
 <meta name="description" content="Funny Excursions is a Marrakech-based agency organizing private day trips, desert tours, outdoor activities and airport transfers across Morocco.">
-
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://funny-excursions.com/about.html">
 <meta property="og:title" content="About Us | Funny Excursions">
 <meta property="og:description" content="Funny Excursions is a Marrakech-based agency organizing private day trips, desert tours, outdoor activities and airport transfers across Morocco.">
 <meta property="og:image" content="https://funny-excursions.com/images/og-about.jpg">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Favicon -->
 <link rel="icon" type="image/png" href="images/favicon.png">
-
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Volkhov:wght@400;700&family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<!-- Tailwind via CDN: fine to launch with; see notes for the production build step -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tw-config.js"></script>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
-<header class="header-new">
-  <nav class="nav-new" aria-label="Main navigation">
-    <a href="index.html" class="logo-new">
-      <div class="logo-icon">
-        <img src="images/logos/admin-ajax.png" alt="Funny Excursions" width="48px" height="48px">
-      </div>
-    </a>
-
-    <ul class="nav-links-new" id="navLinks">
-      <li><a href="excursions.html">Excursions</a></li>
-      <li><a href="desert-tours.html">Tours</a></li>
-      <li><a href="activities.html">Activites</a></li>
-      <li><a href="transfers.html">Transfers</a></li>
-      <li><a href="about.html">About Us</a></li>
-    </ul>
-
-    <div class="nav-right-new">
-      <a class="btn-booking" href="contact.html">Booking</a>
-      <div class="lang-switch">
-        <span>EN</span>
-        <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="#212832" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-</header>
-
+<body class="bg-white" data-no-fr>
+<a href="#main-content" class="skip-link sr-only z-50 rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
+<div id="site-header" class="h-16"></div>
 <main id="main-content">
-<section class="page-hero">
-  <div class="wrap">
-    <span class="eyebrow">Who We Are</span>
-    <h1>About Funny Excursions</h1>
-    <p>A Marrakech-born agency, built around one idea: travel should feel personal, not packaged.</p>
-    <div class="breadcrumb"><a href="index.html">Home</a> / About Us</div>
-  </div>
-</section>
-
-<section class="about-grid wrap">
-  <img src="images/kasbah-800x768.jpg" alt="Ait Ben Haddou kasbah, one of the destinations Funny Excursions organizes trips to" loading="lazy" width="600" height="576">
-  <div>
-    <h2>Based In Marrakech, Covering All Of Morocco</h2>
-    <p>Our agency is based in Marrakech and specializes in organizing private full-day trips to destinations across Morocco, outdoor activities and things to do in Marrakech, and multi-day desert tours departing from the city.</p>
-    <p>We also offer comfortable, high-quality tourist transport — especially airport transfers, whether departures or arrivals, to your chosen destination: your hotel, riad, or any point in Morocco.</p>
-    <p>Every itinerary can be customized around your timing, budget and preferences — just tell us what you're after and we'll put together the right trip.</p>
-    <div class="cta-buttons" style="justify-content:flex-start;">
-      <a href="contact.html" class="btn btn-purple">Get A Quote</a>
+  <section class="relative overflow-hidden bg-white">
+    <svg viewBox="0 0 400 400" class="pointer-events-none absolute -right-16 -top-20 hidden w-80 opacity-90 sm:block lg:right-10 lg:w-96" aria-hidden="true"><g stroke="#F8B810" stroke-width="13" stroke-linecap="round"><line x1="296.0" y1="200.0" x2="340.0" y2="200.0"/><line x1="288.7" y1="236.7" x2="312.7" y2="246.7"/><line x1="267.9" y1="267.9" x2="299.0" y2="299.0"/><line x1="236.7" y1="288.7" x2="246.7" y2="312.7"/><line x1="200.0" y1="296.0" x2="200.0" y2="340.0"/><line x1="163.3" y1="288.7" x2="153.3" y2="312.7"/><line x1="132.1" y1="267.9" x2="101.0" y2="299.0"/><line x1="111.3" y1="236.7" x2="87.3" y2="246.7"/><line x1="104.0" y1="200.0" x2="60.0" y2="200.0"/><line x1="111.3" y1="163.3" x2="87.3" y2="153.3"/><line x1="132.1" y1="132.1" x2="101.0" y2="101.0"/><line x1="163.3" y1="111.3" x2="153.3" y2="87.3"/><line x1="200.0" y1="104.0" x2="200.0" y2="60.0"/><line x1="236.7" y1="111.3" x2="246.7" y2="87.3"/><line x1="267.9" y1="132.1" x2="299.0" y2="101.0"/><line x1="288.7" y1="163.3" x2="312.7" y2="153.3"/></g><circle cx="200" cy="200" r="74" fill="#F8B810"/></svg>
+    <div class="relative mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pb-14 lg:pt-14">
+      <p class="text-sm text-slate2"><a href="index.html" class="underline-offset-2 hover:underline">Home</a> / About us</p>
+      <h1 class="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl">About Funny Excursions</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate2">A Marrakech-born agency, built around one idea: travel should feel personal, not packaged.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="services">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">What We Stand For</span>
-      <h2>Why Travelers Choose Us</h2>
-    </div>
-    <div class="service-grid">
-      <div class="service-card active">
-        <div class="service-icon">🧭</div>
-        <h3>Diverse Destinations</h3>
-        <p>Our expert team has personally handpicked every destination featured on this site.</p>
+  <section class="bg-mist">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+      <div class="relative mx-auto w-full max-w-md lg:col-span-5">
+        <svg viewBox="0 0 400 400" class="pointer-events-none absolute -right-14 -top-14 w-56 sm:w-64" aria-hidden="true"><g stroke="#F8B810" stroke-width="13" stroke-linecap="round"><line x1="296.0" y1="200.0" x2="340.0" y2="200.0"/><line x1="288.7" y1="236.7" x2="312.7" y2="246.7"/><line x1="267.9" y1="267.9" x2="299.0" y2="299.0"/><line x1="236.7" y1="288.7" x2="246.7" y2="312.7"/><line x1="200.0" y1="296.0" x2="200.0" y2="340.0"/><line x1="163.3" y1="288.7" x2="153.3" y2="312.7"/><line x1="132.1" y1="267.9" x2="101.0" y2="299.0"/><line x1="111.3" y1="236.7" x2="87.3" y2="246.7"/><line x1="104.0" y1="200.0" x2="60.0" y2="200.0"/><line x1="111.3" y1="163.3" x2="87.3" y2="153.3"/><line x1="132.1" y1="132.1" x2="101.0" y2="101.0"/><line x1="163.3" y1="111.3" x2="153.3" y2="87.3"/><line x1="200.0" y1="104.0" x2="200.0" y2="60.0"/><line x1="236.7" y1="111.3" x2="246.7" y2="87.3"/><line x1="267.9" y1="132.1" x2="299.0" y2="101.0"/><line x1="288.7" y1="163.3" x2="312.7" y2="153.3"/></g><circle cx="200" cy="200" r="74" fill="#F8B810"/></svg>
+        <img src="images/kasbah-800x768.jpg" alt="Ait Ben Haddou kasbah, one of the destinations Funny Excursions organizes trips to" loading="lazy" width="600" height="576" class="relative h-[26rem] w-full rounded-t-full object-cover sm:h-[32rem]">
       </div>
-      <div class="service-card">
-        <div class="service-icon">💬</div>
-        <h3>Top Notch Support</h3>
-        <p>We're here to help before, during, and even after your trip — every step of the way.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">💰</div>
-        <h3>Best Price Guarantee</h3>
-        <p>Price match within 48 hours of your order confirmation, no questions asked.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🐫</div>
-        <h3>Local Know-How</h3>
-        <p>Our guides and drivers live where you're traveling — you get the real Morocco.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="testimonials">
-  <div class="wrap">
-    <div class="test-grid">
-      <div>
-        <span class="eyebrow" style="display:block;margin-bottom:18px;">Tripadvisor Reviews</span>
-        <h2>Trusted By Repeat Travelers</h2>
-        <p>Some visitors have used our transport and tours for years, across dozens of visits to Marrakech.</p>
-        <div class="test-source">🟢 Family, Solo, Group & Couple Travelers</div>
-      </div>
-      <div class="test-card">
-        <p>One frequent visitor, having returned to Marrakech roughly thirty times, singled out our founder Salim as the most reliable operator they've worked with anywhere in the city.</p>
-        <div class="test-person">
-          <img class="test-avatar" src="images/patrick-g.jpg" alt="Patrick G" loading="lazy" width="52" height="52">
-          <div><h4>Patrick G</h4><span>Solo Traveler &middot; Tripadvisor</span></div>
+      <div class="lg:col-span-7">
+        <h2 class="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Based in Marrakech, covering all of Morocco</h2>
+        <div class="mt-5 max-w-[62ch] space-y-4 text-lg leading-relaxed text-ink/80">
+          <p>Our agency is based in Marrakech and specializes in organizing private full-day trips to destinations across Morocco, outdoor activities and things to do in Marrakech, and multi-day desert tours departing from the city.</p>
+          <p>We also offer comfortable, high-quality tourist transport, especially airport transfers, whether departures or arrivals, to your chosen destination: your hotel, riad, or any point in Morocco.</p>
+          <p>Every itinerary can be customized around your timing, budget and preferences. Just tell us what you're after and we'll put together the right trip.</p>
         </div>
+        <div class="mt-8"><a href="contact.html" class="rounded-full bg-brand px-7 py-3.5 text-center font-semibold text-white transition-colors hover:bg-brand-600 inline-block">Get a quote</a></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cta-band">
-  <div class="wrap">
-    <h2>Ready to plan your Morocco trip with us?</h2>
-    <div class="cta-buttons">
-      <a href="contact.html" class="btn btn-purple">Contact Us</a>
-      <a href="excursions.html" class="btn btn-outline">Browse Excursions</a>
+  <section class="bg-white" aria-labelledby="why-h">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+      <div class="lg:col-span-4"><h2 id="why-h" class="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:sticky lg:top-24">Why travelers choose us</h2></div>
+      <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+        <div class="flex gap-5"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-50 text-brand"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span><div><h3 class="font-display text-xl font-semibold">Diverse destinations</h3><p class="mt-2 leading-relaxed text-slate2">Our expert team has personally handpicked every destination featured on this site.</p></div></div><div class="flex gap-5"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sun-50 text-sun-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><h3 class="font-display text-xl font-semibold">Top-notch support</h3><p class="mt-2 leading-relaxed text-slate2">We're here to help before, during, and even after your trip, every step of the way.</p></div></div><div class="flex gap-5"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-50 text-brand"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><div><h3 class="font-display text-xl font-semibold">Best price guarantee</h3><p class="mt-2 leading-relaxed text-slate2">Price match within 48 hours of your order confirmation, no questions asked.</p></div></div><div class="flex gap-5"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sun-50 text-sun-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><h3 class="font-display text-xl font-semibold">Local know-how</h3><p class="mt-2 leading-relaxed text-slate2">Our guides and drivers live where you're traveling. You get the real Morocco.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark zellige bg-ink text-white" aria-labelledby="rev-h">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+      <div class="lg:col-span-5">
+        <h2 id="rev-h" class="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Trusted by repeat travelers</h2>
+        <p class="mt-4 max-w-md text-lg leading-relaxed text-white/75">Some visitors have used our transport and tours for years, across dozens of visits to Marrakech.</p>
+        <p class="mt-4 text-sm text-white/60">Family, solo, group and couple travelers, on Tripadvisor.</p>
+        <a href="https://www.tripadvisor.com/Attraction_Review-g293734-d18206285-Reviews-Funny_Excursions-Marrakech_Marrakech_Tensift_El_Haouz_Region.html" target="_blank" rel="noopener" class="mt-6 inline-block font-semibold text-sun underline underline-offset-4 hover:text-white">Read our reviews</a>
+      </div>
+      <figure class="lg:col-span-7">
+        <blockquote class="font-display text-2xl font-medium leading-snug sm:text-3xl">One frequent visitor, having returned to Marrakech roughly thirty times, singled out our founder Salim as the most reliable operator they've worked with anywhere in the city.</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4"><img src="images/patrick-g.jpg" alt="" width="52" height="52" loading="lazy" class="h-13 w-13 rounded-full bg-white/10 object-cover" style="height:52px;width:52px"><div><p class="font-semibold">Patrick G</p><p class="text-sm text-white/65">Solo traveler, Tripadvisor</p></div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+<section class="on-dark zellige bg-brand text-white">
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-20">
+    <h2 class="max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Ready to plan your Morocco trip with us?</h2>
+    <div class="flex flex-wrap gap-3">
+      <a href="contact.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-sun-600">Contact us</a>
+      <a href="excursions.html" class="rounded-full px-7 py-3.5 font-semibold text-white ring-2 ring-white/40 transition-colors hover:bg-white/10">Browse excursions</a>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ═══════════════════════════════════════════
-     NEWSLETTER SIGNUP
-     ═══════════════════════════════════════════ -->
-<section class="newsletter-section">
-  <div class="newsletter-box">
-    <span class="eyebrow">Stay in the Loop</span>
-    <h2>Get Morocco Travel Tips & Seasonal Offers</h2>
-    <p>One email per month. No spam — just insider advice on the best times to visit, what to pack, and exclusive early-bird discounts on our desert tours.</p>
-    <form class="newsletter-form" name="newsletter" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
-      <p style="display:none;">
-        <label>Don't fill this out if you're human: <input name="bot-field"></label>
-      </p>
-      <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
-      <button type="submit" class="btn btn-purple">Subscribe</button>
-    </form>
-    <div class="newsletter-success">
-      <div class="check-circle">✓</div>
-      <h3>You're on the list!</h3>
-      <p>Thanks for subscribing. Watch your inbox for Morocco travel tips and exclusive offers.</p>
+<section class="bg-mist" aria-labelledby="nl-title">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+    <div>
+      <h2 id="nl-title" class="font-display text-3xl font-bold tracking-tight text-ink">Morocco travel tips and seasonal offers</h2>
+      <p class="mt-3 max-w-md text-slate2">One email a month: the best times to visit, what to pack, and early-bird discounts on desert tours.</p>
     </div>
-    <p class="newsletter-privacy">We respect your privacy. Unsubscribe anytime. <a href="privacy.html">Read our policy</a>.</p>
+    <div>
+      <form class="newsletter-form flex flex-col gap-3 sm:flex-row" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+        <label class="sr-only" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" required placeholder="you@email.com" class="min-w-0 flex-1 rounded-full border border-line bg-white px-5 py-3.5 text-ink placeholder:text-slate2/70">
+        <button type="submit" class="rounded-full bg-ink px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand disabled:opacity-60">Subscribe</button>
+      </form>
+      <p class="newsletter-status mt-3 text-sm" role="status" aria-live="polite"></p>
+      <p class="mt-2 text-sm text-slate2">We respect your privacy. Unsubscribe anytime. <a href="privacy.html" class="underline underline-offset-2">Read our policy</a>.</p>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="blob"></div>
-  <div class="wrap" style="position:relative;z-index:1;">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">Funny<span>Excursions</span></a>
-        <p>Private full-day trips, desert tours, outdoor activities and airport transfers — based in Marrakech, covering all of Morocco.</p>
-        <div class="contact-line">📞 +212 632-902094</div>
-        <div class="contact-line">📞 +212 707-591335</div>
-        <div class="contact-line">✉️ fexcursions@gmail.com</div>
-        <div class="contact-line">📍 Marrakech 40000, Morocco</div>
-        <div class="social-row">
-          <a href="https://web.facebook.com/funnyexcursions" aria-label="Facebook">f</a>
-          <a href="https://www.instagram.com/funnyexcursions/" aria-label="Instagram">◎</a>
-          <a href="https://www.tripadvisor.com/Attraction_Review-g293734-d18206285-Reviews-Funny_Excursions-Marrakech_Marrakech_Tensift_El_Haouz_Region.html" aria-label="Tripadvisor">T</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="excursions.html">Day Trips</a>
-        <a href="desert-tours.html">Desert Tours</a>
-        <a href="activities.html">Activities</a>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact & Booking</a>
-      </div>
-      <div class="footer-col">
-        <h4>Transport</h4>
-        <a href="transfers.html">Airport Transfers</a>
-        <a href="contact.html">Car Rental With Driver</a>
-      </div>
-    </div>
-    <div class="footer-bottom">&copy; 2026 Funny Excursions, Marrakech. All rights reserved.</div>
-  </div>
-</footer>
-
-<script src="main.js"></script>
-
-
-<!-- ═══════════════════════════════════════════
-     WHATSAPP FLOATING BUTTON
-     ═══════════════════════════════════════════ -->
-<a href="https://wa.me/212632902094" class="whatsapp-float" id="whatsappFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
-</a>
-
-<!-- ═══════════════════════════════════════════
-     BACK TO TOP BUTTON
-     ═══════════════════════════════════════════ -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
-
+<div id="site-footer"></div>
+<script src="currency.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
