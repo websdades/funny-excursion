@@ -8,8 +8,8 @@
   const SITE = 'https://funny-excursions.com/';
 
   const MODES = {
-    private: { label: 'Private', blurb: 'Your own vehicle and driver-guide. You set the pace.' },
-    group: { label: 'Group', blurb: 'Share the trip with other travelers and pay less.' },
+    private: { label: 'Private', blurb: 'Your own vehicle and driver-guide. You set the pace. One price for the whole trip.' },
+    group: { label: 'Group', blurb: 'Share the trip with other travelers. The price is per person.' },
   };
 
   // Same order as the listing pages (used for breadcrumbs and "more trips")
@@ -26,17 +26,9 @@
 
   // ── helpers ──
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const num = (p) => parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0;
-  const sym = (p) => String(p).replace(/[0-9.,\s]/g, '') || '$';
-  const money = (n, sample) => sym(sample) + Math.round(n);
-  const hasGroup = (d) => !!d.groupPrice;
-  const saving = (d) => (hasGroup(d) ? num(d.price) - num(d.groupPrice) : 0);
-  const unit = (d, type) => num(type === 'group' ? d.groupPrice : d.price);
-  const safeMode = (d, m) => (m === 'group' && hasGroup(d) ? 'group' : 'private');
-  const discount = (d) => (d.oldPrice ? Math.round((1 - num(d.price) / num(d.oldPrice)) * 100) : 0);
-  const plural = (n) => (n === 1 ? 'traveler' : 'travelers');
-  // "2 adults" / "2 adults and 1 child"
-  const who = (a, c) => `${a} ${a === 1 ? 'adult' : 'adults'}` + (c > 0 ? ` and ${c} ${c === 1 ? 'child' : 'children'}` : '');
+  const FP = window.FE_PRICING; // pricing.js: how each product is priced
+  const hasGroup = (d) => FP.hasGroup(d);
+  const isActivity = (d) => FP.kind(d) === 'activity';
   // Every trip, activity and tour needs at least 2 travelers
   const MIN_PEOPLE = 2, MAX_PEOPLE = 20;
   const clampPeople = (n) => Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, n || MIN_PEOPLE));
@@ -50,20 +42,21 @@
   };
   const readStore = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const writeStore = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  // Prices are stored in US dollars; show them in the visitor's currency (currency.js)
+  // Prices come from your sheet in ONE currency; currency.js shows them in the visitor's currency
   const FE = window.FE_CURRENCY || {
     code: 'USD', isBase: true,
     toLocal: (u) => Math.round(u), format: (n) => '$' + Math.round(n), price: (u) => '$' + Math.round(u),
     diff: (a, b) => '$' + Math.round(a - b), usd: (n) => '$' + Math.round(n),
   };
-  const fmt = (p) => FE.price(num(p));
   let animate = true; // entrance animation plays once, not again when only the currency changes
-  const tripUrl = (id, type) => `trip.html?id=${encodeURIComponent(id)}&type=${type}`;
+  // activities have no Private/Group choice, so their address carries no "type"
+  const tripUrl = (id, type) => `trip.html?id=${encodeURIComponent(id)}` + (FP.kind(D[id]) === 'trip' ? `&type=${type}` : '');
 
   // ── icons ──
   const ic = (paths, cls) => `<svg class="${cls || 'h-5 w-5'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const ICON = {
     clock: ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+    car: ic('<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>'),
     pin: ic('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
     cal: ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
     users: ic('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
@@ -92,50 +85,70 @@
 
   // ── state ──
   const params = new URLSearchParams(location.search);
-  const st = { id: '', type: 'private', people: 2, children: 0, date: '' }; // people = adults
+  const st = { id: '', type: 'private', people: 2, children: 0, transport: '', date: '' }; // people = adults
   const root = document.getElementById('trip-root');
 
   // ── building blocks ──
   const img = (d, cls, eager) =>
     `<img src="${esc(d.image)}" data-fallback="${esc(d.wpFallback || '')}" alt="${esc(d.title)}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
+  // Trips: the Private / Group choice, each with its own price and what it is priced by
   function tile(type, d) {
-    if (type === 'group' && !hasGroup(d)) {
-      return `<div class="rounded-2xl border-2 border-dashed border-line p-4 text-sm text-slate2"><p class="font-semibold text-ink">Group</p><p class="mt-1">Not offered for this trip.</p></div>`;
-    }
-    const price = type === 'group' ? d.groupPrice : d.price;
-    const old = type === 'private' && d.oldPrice ? `<del class="ml-1.5 font-sans text-sm font-normal text-slate2">${esc(fmt(d.oldPrice))}</del>` : '';
-    const save = type === 'group' && saving(d) > 0 ? `<span class="mt-1.5 inline-block rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-ink">Save ${FE.diff(num(d.price), num(d.groupPrice))} each</span>` : '';
+    const h = FP.headlineText(d, type);
     return `<button type="button" class="mode-tile compact" data-opt="${type}" data-v="${type}" aria-pressed="${st.type === type}">
       <span class="t">${MODES[type].label}</span>
-      <span class="font-display text-2xl font-bold leading-none text-ink">${esc(fmt(price))}${old}</span>
-      <span class="text-xs text-slate2">per person</span>${save}</button>`;
+      <span class="font-display text-2xl font-bold leading-none text-ink">${esc(h.text)}</span>
+      <span class="text-xs text-slate2">${h.per}</span></button>`;
+  }
+
+  // Activities: how do you get there? (free / group pickup / private transport / contact us)
+  function transportBlock(d) {
+    const t = d.pricing.transport || { type: 'none' };
+    if (t.type === 'free') {
+      return `<div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><span class="font-semibold">Transport</span><span class="font-semibold">Free</span></div>`;
+    }
+    if (t.type === 'contact') {
+      return `<div class="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm"><p class="font-semibold">Transport</p><p class="mt-0.5 text-slate2">Not included in the price. Contact us and we will arrange it.</p></div>`;
+    }
+    if (t.type !== 'options') return '';
+    const choices = FP.transportChoices(d).map((c) => {
+      const amount = FE.format(FE.toLocal(c.base));
+      const price = c.key === 'none' ? 'No charge' : `+${c.from ? 'from ' : ''}${amount}`;
+      const per = c.key === 'none' ? '' : ` <span class="font-sans text-xs font-normal text-slate2">${c.per === 'person' ? 'per person' : 'per trip'}</span>`;
+      return `<button type="button" class="mode-tile compact w-full" data-transport="${c.key}" data-v="private" aria-pressed="${st.transport === c.key}">
+        <span class="t">${c.label}</span>
+        <span class="font-display text-xl font-bold leading-none text-ink">${esc(price)}${per}</span>
+        <span class="text-xs text-slate2">${esc(c.desc)}</span></button>`;
+    }).join('');
+    return `<p id="transportLabel" class="mt-5 text-sm font-semibold">How do you want to get there?</p>
+      <div class="mt-2 grid gap-2" role="group" aria-labelledby="transportLabel">${choices}</div>`;
+  }
+
+  function stepper(title, sub, attr, out, val, minus, plus, mt) {
+    return `<div class="mt-${mt} flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 ring-1 ring-line">
+          <span><span class="block text-sm font-semibold">${title}</span><span class="block text-xs text-slate2">${sub}</span></span>
+          <span class="flex items-center gap-1">
+            <button type="button" ${attr}="-1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="${minus}">&minus;</button>
+            <output id="${out}" class="min-w-[2.25rem] text-center text-lg font-bold" aria-live="polite">${val}</output>
+            <button type="button" ${attr}="1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="${plus}">+</button>
+          </span>
+        </div>`;
   }
 
   function ticket(d) {
+    const act = isActivity(d);
+    const intro = act ? 'The price is per person.' : (hasGroup(d) ? 'How do you want to travel?' : 'This trip runs as a private trip.');
+    const choose = act
+      ? transportBlock(d)
+      : `<div class="mt-4 grid ${hasGroup(d) ? 'grid-cols-2' : 'grid-cols-1'} gap-3" role="group" aria-labelledby="travelStyleLabel">${tile('private', d)}${hasGroup(d) ? tile('group', d) : ''}</div>
+        <p class="mt-3 min-h-[2.5rem] text-sm leading-snug text-slate2"><span class="p-private">${MODES.private.blurb}</span><span class="p-group">${MODES.group.blurb}</span></p>`;
     return `<div id="book" class="ticket ${animate ? 'rise' : ''} scroll-mt-24" style="--d:.15s" role="region" aria-label="Book this trip">
       <div class="ticket-top bg-white p-6 pb-8 sm:p-7 sm:pb-9">
         <h2 class="font-display text-2xl font-bold tracking-tight">Book this trip</h2>
-        <p class="mt-1 text-sm text-slate2" id="travelStyleLabel">${hasGroup(d) ? 'How do you want to travel?' : 'This trip runs as a private trip.'}</p>
-        <div class="mt-4 grid ${hasGroup(d) ? 'grid-cols-2' : 'grid-cols-1'} gap-3" role="group" aria-labelledby="travelStyleLabel">${tile('private', d)}${hasGroup(d) ? tile('group', d) : ''}</div>
-        <p class="mt-3 min-h-[2.5rem] text-sm leading-snug text-slate2"><span class="p-private">${MODES.private.blurb}</span><span class="p-group">${MODES.group.blurb}</span></p>
-
-        <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 ring-1 ring-line">
-          <span><span class="block text-sm font-semibold">Adults</span><span class="block text-xs text-slate2">Minimum ${MIN_PEOPLE}</span></span>
-          <span class="flex items-center gap-1">
-            <button type="button" data-people="-1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="Fewer adults">&minus;</button>
-            <output id="pCount" class="min-w-[2.25rem] text-center text-lg font-bold" aria-live="polite">${st.people}</output>
-            <button type="button" data-people="1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="More adults">+</button>
-          </span>
-        </div>
-        <div class="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 ring-1 ring-line">
-          <span><span class="block text-sm font-semibold">Children</span><span class="block text-xs text-slate2">Optional</span></span>
-          <span class="flex items-center gap-1">
-            <button type="button" data-kids="-1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="Fewer children">&minus;</button>
-            <output id="kCount" class="min-w-[2.25rem] text-center text-lg font-bold" aria-live="polite">${st.children}</output>
-            <button type="button" data-kids="1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="More children">+</button>
-          </span>
-        </div>
+        <p class="mt-1 text-sm text-slate2" id="travelStyleLabel">${intro}</p>
+        ${choose}
+        ${stepper('Adults', `Minimum ${MIN_PEOPLE}`, 'data-people', 'pCount', st.people, 'Fewer adults', 'More adults', act ? 5 : 4)}
+        ${stepper('Children', 'Optional', 'data-kids', 'kCount', st.children, 'Fewer children', 'More children', 3)}
         <label class="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
           <span class="text-sm font-semibold">Date</span>
           <input type="date" id="bDate" class="min-w-0 text-right" min="${today()}" value="${esc(st.date)}">
@@ -143,25 +156,30 @@
       </div>
 
       <div class="ticket-bottom bg-mist p-6 pt-8 sm:p-7 sm:pt-9">
-        <div class="flex items-end justify-between gap-4">
-          <div><p class="text-sm text-slate2">Estimated total</p><p id="bBreak" class="mt-0.5 text-sm font-medium"></p></div>
-          <p class="font-display text-4xl font-bold leading-none" aria-live="polite"><del id="bOld" class="mr-2 text-base font-normal text-slate2"></del><span id="bTotal"></span></p>
+        <dl id="quoteLines" class="space-y-2 text-sm"></dl>
+        <div class="mt-4 flex items-end justify-between gap-4 border-t border-line pt-4">
+          <p class="text-sm text-slate2">Estimated total</p>
+          <p id="bTotal" class="font-display text-4xl font-bold leading-none" aria-live="polite"></p>
         </div>
-        <p id="kidsNote" hidden class="mt-3 text-xs leading-relaxed text-slate2">The total above is for adults. We confirm children's prices with you.</p>
+        <div id="quoteNotes" class="mt-3 space-y-1 text-xs leading-relaxed text-slate2"></div>
         <button type="button" id="bReq" class="cta-mode mt-5 block w-full rounded-full px-6 py-4 text-center font-semibold">Book private trip</button>
         <a id="bWa" href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-center font-semibold ring-2 ring-ink/10 transition-colors hover:ring-ink/30">${ICON.wa} Book on WhatsApp</a>
-        <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Prices are converted from US dollars at an approximate rate. We confirm the final amount with you.</p>
+        <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Prices are converted at an approximate rate. We confirm the final amount with you.</p>
         <p class="mt-4 text-center text-xs leading-relaxed text-slate2">No payment online. We confirm details with you first.</p>
       </div>
     </div>`;
   }
 
   function facts(d) {
+    const t = (d.pricing && d.pricing.transport) || { type: 'none' };
+    const last = isActivity(d)
+      ? [ICON.car, 'Transport', { free: 'Free', options: 'Group pickup or private', contact: 'On request', none: 'Ask us' }[t.type]]
+      : [ICON.users, 'Travel style', hasGroup(d) ? 'Private or group' : 'Private only'];
     const rows = [
       [ICON.clock, 'Duration', d.duration],
       [ICON.pin, 'Getting there', d.distance],
       [ICON.cal, 'Departures', /every day/i.test(d.tag || '') ? 'Every day' : 'Ask us for dates'],
-      [ICON.users, 'Travel style', hasGroup(d) ? 'Private or group' : 'Private only'],
+      last,
     ];
     return `<dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 rounded-2xl bg-mist p-5 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-line sm:p-0">${rows.map((r) =>
       `<div class="flex items-start gap-3 sm:px-5 sm:py-5"><span class="mt-0.5 text-brand">${r[0]}</span><div><dt class="text-xs text-slate2">${r[1]}</dt><dd class="mt-0.5 font-semibold leading-snug">${esc(r[2])}</dd></div></div>`).join('')}</dl>`;
@@ -184,40 +202,44 @@
         <div class="p-5">
           <p class="text-sm text-slate2">${esc(x.duration)}</p>
           <h3 class="mt-1 font-display text-lg font-semibold leading-snug">${esc(x.title)}</h3>
-          <p class="mt-3 flex items-baseline gap-2"><span class="p-private font-display text-2xl font-bold">${esc(fmt(x.price))}</span><span class="p-group font-display text-2xl font-bold">${esc(fmt(x.groupPrice || x.price))}</span><span class="text-xs text-slate2">per person</span></p>
+          <p class="mt-3 flex items-baseline gap-2"><span class="p-private font-display text-2xl font-bold">${esc(FP.headlineText(x, 'private').text)}</span><span class="p-group font-display text-2xl font-bold">${esc(FP.headlineText(x, 'group').text)}</span><span class="p-private text-xs text-slate2">${FP.headlineText(x, 'private').per}</span><span class="p-group text-xs text-slate2">${FP.headlineText(x, 'group').per}</span></p>
         </div></a>`;
     }).join('');
   }
+
+  // The current choices as the pricing module wants them
+  const selection = () => ({ type: st.type, adults: st.people, children: st.children, transport: st.transport });
 
   // ── booking math + links (also keeps the phone bar and URL in sync) ──
   function updateBooking() {
     const d = D[st.id];
     if (!d) return;
+    const act = isActivity(d);
+    const q = FP.quote(d, selection());
     root.dataset.m = st.type;
     root.querySelectorAll('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === st.type)));
+    root.querySelectorAll('[data-transport]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.transport === q.transport)));
     document.getElementById('pCount').textContent = st.people;
     document.getElementById('kCount').textContent = st.children;
     root.querySelector('[data-kids="-1"]').disabled = st.children <= 0;
     root.querySelector('[data-kids="1"]').disabled = st.children >= MAX_PEOPLE;
-    document.getElementById('kidsNote').hidden = st.children === 0;
     root.querySelector('[data-people="-1"]').disabled = st.people <= MIN_PEOPLE;
     root.querySelector('[data-people="1"]').disabled = st.people >= MAX_PEOPLE;
 
-    const u = FE.toLocal(unit(d, st.type)), total = u * st.people; // local-currency numbers
-    const usdTotal = unit(d, st.type) * st.people;
-    document.getElementById('bBreak').textContent = `${FE.format(u)} × ${st.people} adults`;
-    document.getElementById('bTotal').textContent = FE.format(total);
-    document.getElementById('bOld').textContent = st.type === 'private' && d.oldPrice ? FE.format(FE.toLocal(num(d.oldPrice)) * st.people) : '';
+    document.getElementById('quoteLines').innerHTML = q.lines.map((l) =>
+      `<div class="flex items-baseline justify-between gap-4"><dt class="${l.muted ? 'text-slate2' : ''}">${esc(l.label)}</dt><dd class="text-right font-semibold ${l.muted ? 'font-normal text-slate2' : ''}">${esc(l.value)}</dd></div>`).join('');
+    document.getElementById('bTotal').textContent = q.totalLabel;
+    document.getElementById('quoteNotes').innerHTML = q.notes.map((n) => `<p>${esc(n)}</p>`).join('');
 
-    const label = MODES[st.type].label.toLowerCase();
-    const msg = `Hi! I'd like to book "${d.title}" as a ${label} trip for ${who(st.people, st.children)}${st.date ? ' on ' + st.date : ''}. Estimated total (adults): ${FE.format(total)}${FE.isBase ? '' : ' (about ' + FE.usd(usdTotal) + ' USD)'}.`;
+    const msg = `Hi! I'd like to book "${d.title}" ${q.requestText}${st.date ? ' on ' + st.date : ''}. Estimated total: ${q.totalFull}.`;
     document.getElementById('bWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    document.getElementById('bReq').textContent = st.type === 'group' ? 'Book a group seat' : 'Book private trip';
+    document.getElementById('bReq').textContent = act ? 'Book this activity' : (st.type === 'group' ? 'Book a group seat' : 'Book private trip');
 
     const barPrice = document.getElementById('barPrice');
     if (barPrice) {
-      barPrice.textContent = FE.format(u);
-      document.getElementById('barLabel').textContent = `${label} price per person`;
+      const h = FP.headlineText(d, st.type);
+      barPrice.textContent = h.text;
+      document.getElementById('barLabel').textContent = act ? 'price per person' : `${MODES[st.type].label.toLowerCase()} price ${h.per}`;
     }
     const note = document.getElementById('curNote');
     if (note) note.hidden = FE.isBase;
@@ -227,7 +249,9 @@
     if (dateInput && dateInput.value !== st.date) dateInput.value = st.date;
     try {
       const url = new URL(location.href), sp = url.searchParams;
-      sp.set('type', st.type); sp.set('people', st.people);
+      if (act) { sp.delete('type'); if (q.transport) sp.set('transport', q.transport); else sp.delete('transport'); }
+      else { sp.set('type', st.type); sp.delete('transport'); }
+      sp.set('people', st.people);
       if (st.children) sp.set('children', st.children); else sp.delete('children');
       if (st.date) sp.set('date', st.date); else sp.delete('date');
       history.replaceState(history.state, '', url);
@@ -237,16 +261,14 @@
   // Everything the booking form (booking.js) needs, in the visitor's currency
   function bookingDetail() {
     const d = D[st.id];
-    const unitUsd = unit(d, st.type);
-    const total = FE.format(FE.toLocal(unitUsd) * st.people);
+    const q = FP.quote(d, selection());
     return {
-      id: st.id, title: d.title, type: st.type, adults: st.people, children: st.children, date: st.date,
-      totalText: total,
-      unitText: FE.format(FE.toLocal(unitUsd)),
+      id: st.id, title: d.title, kind: q.kind, type: q.type, adults: q.adults, children: q.children, transport: q.transport, date: st.date,
+      styleRow: q.kind === 'trip' ? ['Travel style', q.type === 'group' ? 'Group' : 'Private'] : null,
+      lines: q.lines, notes: q.notes,
+      totalText: q.totalLabel, totalFull: q.totalFull, converted: !FE.isBase,
+      whoText: q.whoText, requestText: q.requestText, priceDetails: q.details,
       image: d.image, fallback: d.wpFallback || '',
-      totalFull: FE.isBase ? total : `${total} (about ${FE.usd(unitUsd * st.people)} USD)`,
-      converted: !FE.isBase,
-      whoText: who(st.people, st.children),
       pageUrl: location.origin + location.pathname.replace(/[^/]*$/, '') + 'trip.html?id=' + encodeURIComponent(st.id),
     };
   }
@@ -311,13 +333,17 @@
     set('meta[property="og:image"]', 'content', SITE + d.image, { tag: 'meta', attrs: { property: 'og:image' } });
     set('link[rel="canonical"]', 'href', url, { tag: 'link', attrs: { rel: 'canonical' } });
 
-    const cur = sym(d.price) === '€' ? 'EUR' : 'USD';
-    const offer = (name, price) => ({ '@type': 'Offer', name, price: String(num(price)), priceCurrency: cur, availability: 'https://schema.org/InStock', url, eligibleQuantity: { '@type': 'QuantitativeValue', minValue: MIN_PEOPLE } });
+    const cur = FE.base || 'USD';
+    const offer = (name, price, perPerson) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
+      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: MIN_PEOPLE } } : {});
+    const offers = isActivity(d)
+      ? [offer('Per person', d.pricing.person, true)]
+      : [offer('Private (price per trip)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('Group (price per person)', d.pricing.group.amount, true)] : []);
     const ld = [{
       '@context': 'https://schema.org', '@type': 'TouristTrip', name: d.title, description: d.description, image: SITE + d.image,
-      touristType: hasGroup(d) ? ['Private', 'Group'] : ['Private'],
+      touristType: isActivity(d) ? undefined : (hasGroup(d) ? ['Private', 'Group'] : ['Private']),
       provider: { '@type': 'TravelAgency', name: 'Funny Excursions', url: SITE, telephone: '+212632902094' },
-      offers: [offer('Private', d.price)].concat(hasGroup(d) ? [offer('Group', d.groupPrice)] : []),
+      offers,
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
@@ -350,7 +376,8 @@
 
     if (!keep) {
       st.id = id;
-      st.type = safeMode(d, params.get('type') || (readStore('fe_mode') === 'group' ? 'group' : 'private'));
+      st.type = FP.safeType(d, params.get('type') || (readStore('fe_mode') === 'group' ? 'group' : 'private'));
+      st.transport = FP.safeTransport(d, params.get('transport'));
       st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10));
       st.date = params.get('date') || '';
       st.children = Math.min(MAX_PEOPLE, Math.max(0, parseInt(params.get('children'), 10) || 0));
@@ -358,7 +385,6 @@
     }
     const scrollY = window.scrollY;
 
-    const disc = discount(d);
     root.dataset.m = st.type;
     ensureViews();
     document.getElementById('tripView').innerHTML = `
@@ -378,7 +404,6 @@
           <div class="lg:col-span-7">
             <div class="${animate ? 'rise' : ''} relative overflow-hidden rounded-3xl bg-mist">
               ${img(d, 'aspect-[16/10] w-full object-cover', true)}
-              ${disc > 0 ? `<span class="p-private absolute left-4 top-4 rounded-full bg-sun px-3.5 py-1.5 text-sm font-bold text-ink">-${disc}%</span>` : ''}
             </div>
             ${facts(d)}
 
@@ -448,6 +473,8 @@
     if (!st.id) return;
     const op = e.target.closest('[data-opt]');
     if (op) { st.type = op.dataset.opt; writeStore('fe_mode', st.type); updateBooking(); return; }
+    const tp = e.target.closest('[data-transport]');
+    if (tp) { st.transport = tp.dataset.transport; updateBooking(); return; }
     if (e.target.closest('[data-checkout-back]')) { leaveCheckout(); return; }
     if (e.target.closest('#bReq')) { showCheckout(true); return; }
     const kk = e.target.closest('[data-kids]');

@@ -34,18 +34,10 @@
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   };
-  var num = function (p) { return parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0; };
-  var sym = function (p) { return String(p).replace(/[0-9.,\s]/g, '') || '$'; };
-  var money = function (n, sample) { return sym(sample) + Math.round(n); };
-  // Display helpers: convert the stored USD price to the visitor's currency
-  var FE = window.FE_CURRENCY;
-  var fmt = function (p) { return FE ? FE.price(num(p)) : p; };
-  var fmtDiff = function (a, b) { return FE ? FE.diff(num(a), num(b)) : money(num(a) - num(b), a); };
-  var hasGroup = function (d) { return !!d.groupPrice; };
-  var saving = function (d) { return hasGroup(d) ? num(d.price) - num(d.groupPrice) : 0; };
-  var discount = function (d) { return d.oldPrice ? Math.round((1 - num(d.price) / num(d.oldPrice)) * 100) : 0; };
-  var unit = function (d, type) { return num(type === 'group' ? d.groupPrice : d.price); };
-  var safeMode = function (d, m) { return m === 'group' && hasGroup(d) ? 'group' : 'private'; };
+  // Everything about prices lives in pricing.js (FE_PRICING) and currency.js (FE_CURRENCY)
+  var FP = window.FE_PRICING;
+  var hasGroup = function (d) { return FP.hasGroup(d); };
+  var safeMode = function (d, m) { return FP.safeType(d, m); };
 
   // ── state: one global mode + optional per-trip overrides ──
   var mode = 'private';
@@ -95,29 +87,38 @@
       '<button type="button" data-set="group" aria-pressed="' + (m === 'group') + '">Group</button></div>';
   }
 
-  // Price for the current mode + a one-tap hint to switch
+  // The price on a card.
+  //   Trips: Private = one price per trip, Group = per person (with a one-tap hint to switch)
+  //   Activities: one price per person, with a line about transport
   function priceBlock(d, opts) {
     opts = opts || {};
     var big = opts.big || 'text-3xl';
     var dark = opts.dark;
     var muted = dark ? 'text-white/65' : 'text-slate2';
     var hint = dark ? 'text-sun' : 'text-brand';
-    var diff = saving(d);
-    var priv = '<div class="p-private"><p class="font-display ' + big + ' font-bold leading-none">' + esc(fmt(d.price)) +
-      (d.oldPrice ? '<del class="ml-2 text-sm font-normal ' + muted + '">' + esc(fmt(d.oldPrice)) + '</del>' : '') + '</p>' +
-      '<p class="mt-1 text-xs ' + muted + '">per person</p>';
+    var one = function (type) {
+      var h = FP.headlineText(d, type);
+      return '<p class="font-display ' + big + ' font-bold leading-none">' + esc(h.text) + '</p>' +
+        '<p class="mt-1 text-xs ' + muted + '">' + h.per + '</p>';
+    };
+    if (FP.kind(d) === 'activity') {
+      var th = FP.transportHint(d);
+      return '<div class="p-private">' + one('private') +
+        (th && !opts.noHint ? '<p class="mt-1 text-xs font-semibold ' + muted + '">' + esc(th) + '</p>' : '') + '</div>';
+    }
+    var priv = '<div class="p-private">' + one('private');
     if (hasGroup(d) && !opts.noHint) {
       priv += '<button type="button" data-switch="group" class="mt-1 text-left text-xs font-semibold ' + hint + ' underline underline-offset-2">' +
-        (diff > 0 ? 'Join a group and save ' + fmtDiff(d.price, d.groupPrice) : 'Or join a group for ' + esc(fmt(d.groupPrice))) + '</button>';
+        'Join a group from ' + esc(FP.headlineText(d, 'group').text) + ' per person</button>';
     } else if (!hasGroup(d)) {
       priv += '<p class="mt-1 text-xs font-semibold ' + muted + '">Private trips only</p>';
     }
     priv += '</div>';
     var grp = '';
     if (hasGroup(d)) {
-      grp = '<div class="p-group"><p class="font-display ' + big + ' font-bold leading-none">' + esc(fmt(d.groupPrice)) + '</p>' +
-        '<p class="mt-1 text-xs ' + muted + '">per person</p>' +
-        (opts.noHint ? '' : '<button type="button" data-switch="private" class="mt-1 text-left text-xs font-semibold ' + hint + ' underline underline-offset-2">Prefer it private? ' + esc(fmt(d.price)) + '</button>') + '</div>';
+      grp = '<div class="p-group">' + one('group') +
+        (opts.noHint ? '' : '<button type="button" data-switch="private" class="mt-1 text-left text-xs font-semibold ' + hint + ' underline underline-offset-2">' +
+          'Prefer it private? ' + esc(FP.headlineText(d, 'private').text) + ' per trip</button>') + '</div>';
     }
     return priv + grp;
   }
@@ -135,10 +136,8 @@
     // Vertical card: day trips & activities
     card: function (id, d, m) {
       m = safeMode(d, m);
-      var disc = discount(d);
       return '<article class="relative flex flex-col overflow-hidden rounded-3xl bg-white ' + ringCls + '" data-id="' + id + '" data-m="' + m + '">' +
         '<div class="relative aspect-[4/3] overflow-hidden bg-mist">' + image(d, 'h-full w-full object-cover') +
-          (disc > 0 ? '<span class="p-private absolute left-3 top-3 rounded-full bg-sun px-3 py-1 text-xs font-bold text-ink">-' + disc + '%</span>' : '') +
           '<span class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-ink">' + esc(d.duration) + '</span>' +
         '</div>' +
         '<div class="flex flex-1 flex-col p-5">' +
@@ -193,7 +192,7 @@
     }
     if (v && v.sort === 'price') {
       ids = ids.slice().sort(function (a, b) {
-        return unit(D[a], safeMode(D[a], cardMode[a] || mode)) - unit(D[b], safeMode(D[b], cardMode[b] || mode));
+        return FP.sortKey(D[a], safeMode(D[a], cardMode[a] || mode)) - FP.sortKey(D[b], safeMode(D[b], cardMode[b] || mode));
       });
     }
     return ids;
@@ -233,111 +232,15 @@
     document.querySelectorAll('[data-global-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.globalMode === mode)); });
   }
 
-  // ── Booking modal ──
-  var I = function (p, c) { return '<svg class="' + (c || 'h-4 w-4') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
-  var ICON_CLOCK = I('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>');
-  var ICON_PIN = I('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
-  var ICON_CHECK = '<svg class="mt-1 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-  var ICON_DASH = '<svg class="mt-1 h-4 w-4 shrink-0 text-slate2/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg>';
-  var ICON_STAR = '<svg class="mt-1.5 h-2.5 w-2.5 shrink-0 text-sun" viewBox="0 0 10 10" fill="currentColor"><path d="M5 0 6.4 3.6 10 5 6.4 6.4 5 10 3.6 6.4 0 5 3.6 3.6Z"/></svg>';
-  var ICON_WA = '<svg class="h-4 w-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
-
-  function list(items, icon, extra) {
-    return '<ul class="mt-3 space-y-2.5 text-[15px] leading-snug ' + (extra || 'text-ink/85') + '">' +
-      items.map(function (t) { return '<li class="flex gap-2.5">' + icon + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>';
-  }
-
-  function optTile(type, d) {
-    if (type === 'group' && !hasGroup(d)) {
-      return '<div class="rounded-2xl border-2 border-dashed border-line p-3 text-sm text-slate2"><p class="font-semibold text-ink">Group</p><p class="mt-1">Not offered for this trip.</p></div>';
-    }
-    var price = type === 'group' ? d.groupPrice : d.price;
-    var save = type === 'group' && saving(d) > 0 ? '<span class="mt-1 inline-block rounded-full bg-sun px-2 py-0.5 text-xs font-bold text-ink">Save ' + money(saving(d), d.price) + ' each</span>' : '';
-    return '<button type="button" class="mode-tile compact" data-opt="' + type + '" data-v="' + type + '" aria-pressed="false">' +
-      '<span class="t">' + MODES[type].label + '</span>' +
-      '<span class="font-display text-xl font-bold text-ink">' + esc(price) + '<span class="font-sans text-xs font-normal text-slate2"> per person</span></span>' +
-      '<span class="d max-sm:hidden">' + MODES[type].blurb + '</span>' + save + '</button>';
-  }
-
-  function modalHTML(id, d) {
-    var cap = 'inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5';
-    return '<div class="max-h-[94dvh] overflow-y-auto" id="modalScroll">' +
-      '<div class="h-52 overflow-hidden bg-mist sm:h-72">' + image(d, 'h-full w-full object-cover', false) + '</div>' +
-      '<div class="p-6 sm:p-8">' +
-        '<div class="flex flex-wrap gap-2 text-sm text-ink"><span class="' + cap + '">' + ICON_CLOCK + esc(d.duration) + '</span><span class="' + cap + '">' + ICON_PIN + esc(d.distance) + '</span></div>' +
-        '<h2 id="modalTitle" class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight">' + esc(d.title) + '</h2>' +
-        '<p class="mt-3 max-w-prose leading-relaxed text-slate2">' + esc(d.description) + '</p>' +
-        '<div class="mt-8 grid gap-8 sm:grid-cols-2">' +
-          '<section><h3 class="font-display text-lg font-semibold">Highlights</h3>' + list(d.highlights, ICON_STAR) + '</section>' +
-          '<section><h3 class="font-display text-lg font-semibold">What\'s included</h3>' + list(d.includes, ICON_CHECK) +
-            '<h3 class="mt-6 font-display text-lg font-semibold">Not included</h3>' + list(d.notIncluded, ICON_DASH, 'text-slate2') + '</section>' +
-        '</div>' +
-      '</div>' +
-      // sticky booking panel
-      '<div id="bookPanel" class="sticky bottom-0 border-t border-line bg-white p-4 shadow-[0_-8px_24px_rgba(0,0,0,.07)] sm:px-8" data-m="private">' +
-        '<div class="grid grid-cols-2 gap-3">' + optTile('private', d) + optTile('group', d) + '</div>' +
-        '<div class="mt-3 flex flex-wrap items-center gap-3">' +
-          '<div class="flex items-center rounded-full ring-1 ring-line">' +
-            '<button type="button" data-people="-1" class="grid h-10 w-10 place-items-center rounded-full text-lg font-semibold hover:bg-mist" aria-label="Fewer travelers">&minus;</button>' +
-            '<span class="min-w-[5.5rem] text-center text-sm font-semibold"><output id="pCount">2</output> <span id="pLabel">travelers</span></span>' +
-            '<button type="button" data-people="1" class="grid h-10 w-10 place-items-center rounded-full text-lg font-semibold hover:bg-mist" aria-label="More travelers">+</button>' +
-          '</div>' +
-          '<label class="flex items-center gap-2 rounded-full px-4 py-2 text-sm ring-1 ring-line"><span class="text-slate2">Date</span><input type="date" id="bDate" class="min-w-0"></label>' +
-          '<div class="ml-auto text-right"><p class="text-xs text-slate2" id="bNote">Estimated total</p><p class="font-display text-2xl font-bold leading-none"><del id="bOld" class="mr-1.5 text-sm font-normal text-slate2"></del><span id="bTotal"></span></p></div>' +
-        '</div>' +
-        '<div class="mt-3 grid gap-2 sm:grid-cols-2">' +
-          '<a id="bWa" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold ring-2 ring-ink/15 hover:bg-mist">' + ICON_WA + 'Book on WhatsApp</a>' +
-          '<a id="bReq" href="#" class="cta-mode rounded-full px-6 py-3 text-center text-sm font-semibold">Request this trip</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
-  var st = null; // booking state
-  function today() {
-    var t = new Date();
-    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
-  }
-  function updateBooking() {
-    var d = D[st.id];
-    var panel = document.getElementById('bookPanel');
-    if (!panel) return;
-    panel.dataset.m = st.type;
-    panel.querySelectorAll('[data-opt]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.opt === st.type)); });
-    document.getElementById('pCount').textContent = st.people;
-    document.getElementById('pLabel').textContent = st.people === 1 ? 'traveler' : 'travelers';
-    var total = unit(d, st.type) * st.people;
-    document.getElementById('bTotal').textContent = money(total, d.price);
-    var old = document.getElementById('bOld');
-    old.textContent = st.type === 'private' && d.oldPrice ? money(num(d.oldPrice) * st.people, d.price) : '';
-    var label = MODES[st.type].label.toLowerCase();
-    var when = st.date ? ' on ' + st.date : '';
-    var msg = 'Hi! I\'d like to book "' + d.title + '" as a ' + label + ' trip for ' + st.people + ' ' + (st.people === 1 ? 'traveler' : 'travelers') + when + '. Estimated total: ' + money(total, d.price) + '.';
-    document.getElementById('bWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    document.getElementById('bReq').href = 'contact.html?trip=' + encodeURIComponent(st.id) + '&type=' + st.type + '&people=' + st.people + (st.date ? '&date=' + st.date : '') + '&title=' + encodeURIComponent(d.title);
-    document.getElementById('bReq').textContent = st.type === 'group' ? 'Request a group seat' : 'Request private trip';
-  }
-
-  var dialog = document.getElementById('tripModal');
   // Navigate to the single dynamic product page (trip.html?id=…)
   function openTrip(id, type) {
     var d = D[id];
     if (!d) return;
     var m = safeMode(d, type || mode);
-    var url = 'trip.html?id=' + encodeURIComponent(id) + '&type=' + encodeURIComponent(m);
+    // activities have no Private/Group choice, so no "type" in their address
+    var url = 'trip.html?id=' + encodeURIComponent(id) + (FP.kind(d) === 'trip' ? '&type=' + encodeURIComponent(m) : '');
     location.href = url;
   }
-  // Keep modal wiring in case a page still uses it; primary flow is the detail page
-  if (dialog) {
-    dialog.addEventListener('close', function () { document.body.classList.remove('modal-open'); });
-    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
-    var closeBtn = document.getElementById('modalClose');
-    if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
-    dialog.addEventListener('input', function (e) {
-      if (e.target.id === 'bDate' && st) { st.date = e.target.value; updateBooking(); }
-    });
-  }
-
   // ── one delegated click handler ──
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -360,20 +263,6 @@
       view[name].cat = chip.dataset.chip === 'all' ? null : parseInt(chip.dataset.chip, 10);
       renderFilters(box);
       document.querySelectorAll('[data-list="' + name + '"]').forEach(renderList);
-      return;
-    }
-    var op = t.closest('[data-opt]');
-    if (op && st) {
-      st.type = op.dataset.opt; updateBooking();
-      document.querySelectorAll('article[data-id="' + st.id + '"]').forEach(function (a) { applyCardMode(a, st.type); });
-      return;
-    }
-    var pp = t.closest('[data-people]');
-    if (pp && st) {
-      st.people = Math.min(20, Math.max(2, st.people + parseInt(pp.dataset.people, 10)));
-      people = st.people;
-      try { localStorage.setItem('fe_people', String(people)); } catch (er) {}
-      updateBooking();
       return;
     }
     var open = t.closest('[data-open]');

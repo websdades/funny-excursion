@@ -189,15 +189,13 @@
   function renderSummary() {
     const d = getDetail(), date = $('bkDate').value;
     const row = (k, v, muted) => `<div class="flex items-baseline justify-between gap-4"><dt class="text-slate2">${k}</dt><dd class="text-right font-semibold ${muted ? 'font-normal text-slate2' : ''}">${v}</dd></div>`;
-    const rows = [
-      row('Travel style', d.type === 'group' ? 'Group' : 'Private'),
-      row('Date', date ? esc(pretty(date)) : 'Choose it in step 2', !date),
-      row(`${d.adults} ${d.adults === 1 ? 'adult' : 'adults'}`, `${esc(d.unitText)} each`),
-    ];
-    if (d.children > 0) rows.push(row(`${d.children} ${d.children === 1 ? 'child' : 'children'}`, 'Price confirmed by us', true));
-    const notes = [];
-    if (d.children > 0) notes.push("The total is for adults. We confirm children's prices with you.");
-    if (d.converted) notes.push('Converted from US dollars at an approximate rate. We confirm the final amount with you.');
+    const rows = [];
+    if (d.styleRow) rows.push(row(d.styleRow[0], esc(d.styleRow[1])));
+    rows.push(row('Date', date ? esc(pretty(date)) : 'Choose it in step 2', !date));
+    d.lines.forEach((l) => rows.push(row(esc(l.label), esc(l.value), l.muted)));
+    if (d.children > 0) rows.push(row(`${d.children} ${d.children === 1 ? 'child' : 'children'}`, 'Travelling with you', true));
+    const notes = d.notes.slice();
+    if (d.converted) notes.push('Converted at an approximate rate. We confirm the final amount with you.');
     fillAll('[data-ck-rows]', (el) => { el.innerHTML = rows.join(''); });
     fillAll('[data-ck-total]', (el) => { el.textContent = d.totalText; });
     fillAll('[data-ck-title]', (el) => { el.textContent = d.title; });
@@ -243,6 +241,7 @@
   }
   function next() { if (stepValid(cur) && cur < 2) show(cur + 1, true); }
 
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const val = (id) => $(id).value.trim();
   function values() {
     return { name: val('bkName'), email: val('bkEmail'), phone: val('bkPhone'), date: val('bkDate'), pickup: val('bkPickup'), map: val('bkMap'), notes: val('bkNotes') };
@@ -254,7 +253,7 @@
     $('bkReview').innerHTML = `
       <div class="rounded-2xl bg-mist p-5">
         <p class="font-display text-lg font-bold leading-snug">${esc(d.title)}</p>
-        <p class="mt-1 text-sm text-slate2">${d.type === 'group' ? 'Group' : 'Private'} trip, ${esc(d.whoText)}. Estimated total ${esc(d.totalText)}.</p>
+        <p class="mt-1 text-sm text-slate2">${esc(cap(d.requestText))}. Estimated total ${esc(d.totalText)}.</p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-line">
         <div class="flex items-start justify-between gap-3"><p class="font-semibold">Your details</p><button type="button" data-bk-edit="0" class="shrink-0 text-sm font-semibold underline underline-offset-4 hover:text-brand">Edit</button></div>
@@ -276,7 +275,7 @@
   // The same request as a WhatsApp message (used if sending fails, and after success)
   function whatsappText(v, ref) {
     const d = getDetail();
-    return `Hi! ${ref ? `I just sent booking request ${ref}. ` : ''}I'd like to book "${d.title}" as a ${d.type === 'group' ? 'group' : 'private'} trip for ${d.whoText} on ${pretty(v.date)}. Estimated total (adults): ${d.totalText}. ` +
+    return `Hi! ${ref ? `I just sent booking request ${ref}. ` : ''}I'd like to book "${d.title}" ${d.requestText} on ${pretty(v.date)}. Estimated total: ${d.totalFull}. ` +
       `Name: ${v.name}. Phone: ${v.phone}. Email: ${v.email}. Pickup: ${v.pickup}${v.map ? ' (' + v.map + ')' : ''}.${v.notes ? ' Notes: ' + v.notes : ''}`;
   }
   const waLink = (text) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
@@ -289,7 +288,10 @@
     const payload = {
       request_type: 'booking',
       customer_name: v.name, customer_phone: v.phone, customer_email: v.email,
-      trip_id: d.id, trip_destination: d.title, travel_style: d.type,
+      trip_id: d.id, trip_destination: d.title,
+      travel_style: d.kind === 'trip' ? d.type : '',   // Private / Group (trips only)
+      transport_choice: d.transport || '',            // activities: group / private / none
+      price_details: d.priceDetails || '',            // every price line, as plain text for your email
       booking_date: pretty(v.date),
       adults_count: d.adults, children_count: d.children,
       pickup_location: v.pickup, pickup_map_link: v.map, notes: v.notes,

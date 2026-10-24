@@ -1,7 +1,20 @@
 // ============================================
 // FUNNY EXCURSIONS — Destination Data
-// price      = private price per person
-// groupPrice = group price per person (PLACEHOLDERS — set your real values)
+//
+// PRICES (from your price sheet). All numbers are in ONE currency: the BASE currency set in currency.js.
+//
+//  Excursions and desert tours:
+//     pricing.private = { amount, per: 'trip' }     one price for the whole private trip
+//     pricing.group   = { amount, per: 'person' }   price per person in a group, or null if there is no group option
+//
+//  Activities (price per person, plus transport):
+//     pricing.person    = price per person
+//     pricing.transport = { type: 'free' }                       transport is free
+//                         { type: 'options', private: {...}, group: {...} }
+//                              private = private transport (per trip; from: true = "from" price)
+//                              group   = shared pickup (per person)
+//                         { type: 'contact' }                    transport not included, contact us
+//                         { type: 'none' }                       no transport option listed
 // ============================================
 // Images now use local paths (images/ folder). If an image fails to load,
 // it falls back to the WordPress CDN URL.
@@ -18,9 +31,10 @@ const destData = {
     wpFallback: WP_BASE + "/2017/01/Full-Day-Trip-From-Marrakech-To-Essaouira-800x768.webp",
     title: "Full Day Trip To Essaouira Mogador",
     tag: "1 Day · Every day · Private Tour",
-    price: "$59",
-    groupPrice: "$41", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$69",
+    pricing: {
+      private: { amount: 120, per: 'trip' },   // sheet: PRIVATE 120
+      group: { amount: 15, per: 'person' }, // sheet: GROUP 15
+    },
     duration: "8–9 hours",
     distance: "175 km from Marrakech",
     description:
@@ -50,9 +64,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/07/Full-Day-Trip-From-Marrakech-To-Ourika-Valley-800x768.webp",
     title: "Full Day Trip To Ourika Valley Waterfalls",
     tag: "1 Day · Every day · Private Tour",
-    price: "$40",
-    groupPrice: "$28", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$50",
+    pricing: {
+      private: { amount: 80, per: 'trip' },   // sheet: PRIVATE 80
+      group: { amount: 12, per: 'person' }, // sheet: GROUP 12
+    },
     duration: "7–8 hours",
     distance: "65 km from Marrakech",
     description:
@@ -78,9 +93,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/07/asnii-Copier-800x768.jpg",
     title: "Full Day Trip To 3 Valleys & Berber Villages",
     tag: "1 Day · Every day · Private Tour",
-    price: "$45",
-    groupPrice: null, // private only: no group option for this trip
-    oldPrice: "$55",
+    pricing: {
+      private: { amount: 90, per: 'trip' },   // sheet: PRIVATE 90
+      group: null,                               // sheet: GROUP -  (no group option)
+    },
     duration: "8 hours",
     distance: "80 km from Marrakech",
     description:
@@ -111,9 +127,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/07/04-Copier-800x768.jpg",
     title: "Full Day Trip To Imlil Valley & Toubkal Kasbah",
     tag: "1 Day · Every day · Private Tour",
-    price: "$50",
-    groupPrice: "$35", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$60",
+    pricing: {
+      private: { amount: 80, per: 'trip' },   // sheet: PRIVATE 80
+      group: { amount: 12, per: 'person' }, // sheet: GROUP 12
+    },
     duration: "8 hours",
     distance: "90 km from Marrakech",
     description:
@@ -139,9 +156,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/kasbah-800x768.jpg",
     title: "Full Day Trip To Ait Ben Haddou Kasbah",
     tag: "1 Day · Every day · Private Tour",
-    price: "$60",
-    groupPrice: null, // private only: no group option for this trip
-    oldPrice: "$74",
+    pricing: {
+      private: { amount: 120, per: 'trip' },   // sheet: PRIVATE 120
+      group: null,                               // sheet: GROUP -  (no group option)
+    },
     duration: "10–11 hours",
     distance: "190 km from Marrakech",
     description:
@@ -172,9 +190,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Ouzoud-Waterfalls-region-1024x768-800x768.jpg",
     title: "Full Day Trip To Ouzoud Waterfalls",
     tag: "1 Day · Every day · Private Tour",
-    price: "$65",
-    groupPrice: "$46", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$75",
+    pricing: {
+      private: { amount: 120, per: 'trip' },   // sheet: PRIVATE 120
+      group: { amount: 20, per: 'person' }, // sheet: GROUP 20
+    },
     duration: "9–10 hours",
     distance: "160 km from Marrakech",
     description:
@@ -205,9 +224,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Full-1-Day-Trip-From-Marrakech-To-Agadir-City-800x768.webp",
     title: "Full Day Trip To Agadir City",
     tag: "1 Day · Every day · Private Tour",
-    price: "$75",
-    groupPrice: null, // private only: no group option for this trip
-    oldPrice: "$85",
+    pricing: {
+      private: { amount: 150, per: 'trip' },   // sheet: PRIVATE 150
+      group: null,                               // sheet: GROUP -  (no group option)
+    },
     duration: "10–11 hours",
     distance: "250 km from Marrakech",
     description:
@@ -233,9 +253,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Day-Trip-From-Marrakech-To-Safran-Paradise-Anima-Garden-800x768.webp",
     title: "Safran Paradise & Anima Garden",
     tag: "1 Day · Every day · Private Tour",
-    price: "$40",
-    groupPrice: null, // private only: no group option for this trip
-    oldPrice: "$50",
+    pricing: {
+      private: { amount: 80, per: 'trip' },   // sheet: PRIVATE 80
+      group: null,                               // sheet: GROUP -  (no group option)
+    },
     duration: "6–7 hours",
     distance: "35 km from Marrakech",
     description:
@@ -266,9 +287,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Full-Day-Trip-Activities-From-Marrakech-To-Agafay-800x768.webp",
     title: "Agafay Desert Activities",
     tag: "1 Day · Every day · Private Tour",
-    price: "$90",
-    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$105",
+    pricing: {
+      private: { amount: 170, per: 'trip' },   // sheet: PRIVATE 170
+      group: { amount: 30, per: 'person' }, // sheet: GROUP 30
+    },
     duration: "6–7 hours",
     distance: "40 km from Marrakech",
     description:
@@ -304,9 +326,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/2-Days-Tour-From-Marrakech-To-Ouarzazate-Skoura-Oasis-1-600x768.webp",
     title: "2 Days · Ouarzazate & Skoura Oasis",
     tag: "2 Days · 1 Night · Every day · Private Tour",
-    price: "$160",
-    groupPrice: "$112", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$169",
+    pricing: {
+      private: { amount: 250, per: 'trip' },   // sheet: PRIVATE 250
+      group: null,                               // sheet: GROUP -  (no group option)
+    },
     duration: "2 Days / 1 Night",
     distance: "200 km from Marrakech",
     description:
@@ -337,9 +360,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/2-Days-Tour-From-Marrakech-To-Zagora-Desert-600x768.webp",
     title: "2 Days · Zagora Desert & Kasbahs",
     tag: "2 Days · 1 Night · Every day · Private Tour",
-    price: "$50",
-    groupPrice: "$35", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$80",
+    pricing: {
+      private: { amount: 300, per: 'trip' },   // sheet: PRIVATE 300
+      group: { amount: 55, per: 'person' }, // sheet: GROUP 55
+    },
     duration: "2 Days / 1 Night",
     distance: "360 km from Marrakech",
     description:
@@ -372,9 +396,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/3-Days-Morocco-Tour-From-Marrakech-To-Merzouga-Desert-1-600x768.webp",
     title: "3 Days · Merzouga Desert",
     tag: "3 Days · 2 Nights · Every day · Private Tour",
-    price: "$67",
-    groupPrice: "$47", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$100",
+    pricing: {
+      private: { amount: 450, per: 'trip' },   // sheet: PRIVATE 450
+      group: { amount: 65, per: 'person' }, // sheet: GROUP 65
+    },
     duration: "3 Days / 2 Nights",
     distance: "560 km from Marrakech",
     description:
@@ -408,9 +433,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/4-Days-Tour-From-Marrakech-To-Fes-600x768.webp",
     title: "4 Days · Fes Via Merzouga Desert",
     tag: "4 Days · 3 Nights · Every day · Private Tour",
-    price: "$87",
-    groupPrice: "$61", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$110",
+    pricing: {
+      private: { amount: 500, per: 'trip' },   // sheet: PRIVATE 500
+      group: { amount: 80, per: 'person' }, // sheet: GROUP 80
+    },
     duration: "4 Days / 3 Nights",
     distance: "Marrakech → Fes (one-way tour)",
     description:
@@ -443,9 +469,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/5-Days-Tour-From-Marrakech-To-Zagora-Erg-Chegaga-Desert-600x768.webp",
     title: "5 Days · Zagora Erg Chegaga Desert",
     tag: "5 Days · 4 Nights · Every day · Private Tour",
-    price: "$550",
-    groupPrice: "$385", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: "$620",
+    pricing: {
+      private: { amount: 300, per: 'trip' },   // sheet: PRIVATE 300
+      group: { amount: 45, per: 'person' }, // sheet: GROUP 45
+    },
     duration: "5 Days / 4 Nights",
     distance: "Marrakech → Erg Chegaga → Marrakech",
     description:
@@ -483,9 +510,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/City-Sightseeing-Marrakech-Horse-drawn-carriages-on-the-street-jemaa-el-fna_11zon-700x500.webp",
     title: "Full Day Guided City Sightseeing Tour With Gardens",
     tag: "7 Hours · Every day · Private Tour",
-    price: "$90",
-    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 75,   // sheet: 1 person = 75
+      transport: { type: 'free' }, // sheet: transport is free
+    },
     duration: "7 hours",
     distance: "Marrakech city center",
     description:
@@ -515,9 +543,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Metal-Souk-Addadine-Medina-Marrakech-700x500.webp",
     title: "Marrakech Guided Historical Half Day City Tour",
     tag: "4 Hours · Every day · Private Tour",
-    price: "$90",
-    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 50,   // sheet: 1 person = 50
+      transport: { type: 'free' }, // sheet: transport is free
+    },
     duration: "4 hours",
     distance: "Marrakech city center",
     description:
@@ -542,9 +571,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Dinner-Show-Fantasia-At-Chez-Ali-Restaurant-Marrakech-700x500.webp",
     title: "Dinner Show Fantasia At Chez Ali Restaurant",
     tag: "4 Hours · Every day · Evening Experience",
-    price: "$60",
-    groupPrice: "$42", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 45,   // sheet: 1 person = 45
+      transport: { type: 'none' }, // sheet: no transport option listed ("-")
+    },
     duration: "4 hours (evening)",
     distance: "Marrakech outskirts",
     description:
@@ -577,11 +607,12 @@ const destData = {
     image: "images/camel-ride-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Sunset-Camel-Ride-Tour-In-Marrakech-Palm-600x600.webp",
     title: "Sunset Camel Ride Tour In Marrakech Palm Groves",
-    tag: "3 Hours · Every day · Private Experience",
-    price: "$58",
-    groupPrice: "$41", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
-    duration: "3 hours",
+    tag: "2 Hours · Every day · Private Experience",
+    pricing: {
+      person: 30,   // sheet: 1 person = 30
+      transport: { type: 'options', private: { amount: 25, per: 'trip' }, group: { amount: 10, per: 'person' } }, // sheet: private transport 25 / group pickup 10
+    },
+    duration: "2 hours",
     distance: "15 km from Marrakech center",
     description:
       "Ride a camel through the serene palm groves of Marrakech as the sun sets behind the Atlas Mountains. Dressed in traditional blue Tuareg robes, youll experience an authentic camel trek followed by mint tea and Moroccan pastries in a Berber tent.",
@@ -605,11 +636,12 @@ const destData = {
     image: "images/quad-biking-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Half-Day-Quad-Biking-Tour-At-Marrakech-Palm-600x600.webp",
     title: "Half-Day Quad Biking Tour At Marrakech Palm Grove",
-    tag: "3 Hours · Every day · Private Experience",
-    price: "$70",
-    groupPrice: "$49", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
-    duration: "3 hours",
+    tag: "1 Hours · Every day · Private Experience",
+    pricing: {
+      person: 20,   // sheet: 1 person = 20
+      transport: { type: 'options', private: { amount: 25, per: 'trip', from: true }, group: { amount: 10, per: 'person' } }, // sheet: private transport from 25 / group pickup 10
+    },
+    duration: "1 hours",
     distance: "15 km from Marrakech center",
     description:
       "Get your adrenaline pumping with a thrilling quad bike adventure through the Marrakech palm groves. Race across desert trails, splash through dry riverbeds, and discover hidden Berber villages while enjoying stunning views of the Atlas Mountains.",
@@ -635,9 +667,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Exhilarating-Outdoor-Excursion-Half-day-Adventure-Buggy-Tour-in-Marrakeach-600x600.webp",
     title: "Half-Day Adventure Buggy Tour In Marrakech Outdoor",
     tag: "3 Hours · Every day · Private Experience",
-    price: "$150",
-    groupPrice: "$105", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 40,   // sheet: 1 person = 40
+      transport: { type: 'contact' }, // sheet: transport not included: contact us
+    },
     duration: "3 hours",
     distance: "20 km from Marrakech center",
     description:
@@ -664,9 +697,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Sunset-Camel-Ride-With-Dinner-At-Agafay-Desert-600x600.webp",
     title: "Quad Biking & Sunset Camel Ride With Dinner At Agafay Desert",
     tag: "5 Hours · Every day · Private Experience",
-    price: "$96",
-    groupPrice: "$67", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 30,   // sheet: 1 person = 30
+      transport: { type: 'options', private: { amount: 50, per: 'trip', from: true }, group: { amount: 10, per: 'person' } }, // sheet: private transport from 50 / group pickup 10
+    },
     duration: "5 hours",
     distance: "40 km from Marrakech",
     description:
@@ -697,9 +731,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Quad-Or-Buggy-Tour-In-Agafay-Desert-With-Lunch-600x600.webp",
     title: "Camel Ride & Quad Or Buggy Tour In Agafay Desert With Lunch",
     tag: "7 Hours · Every day · Private Experience",
-    price: "$90",
-    groupPrice: "$63", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 35,   // sheet: 1 person = 35
+      transport: { type: 'options', private: { amount: 50, per: 'trip', from: true }, group: { amount: 10, per: 'person' } }, // sheet: private transport from 50 / group pickup 10
+    },
     duration: "7 hours",
     distance: "40 km from Marrakech",
     description:
@@ -730,9 +765,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Marrakech-Haff-Day-Hot-Air-Balloon-Flight-600x600.webp",
     title: "Marrakech Half-Day Hot Air Balloon Flight",
     tag: "5 Hours · Every day · Private Experience",
-    price: "$135",
-    groupPrice: "$94", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 70,   // sheet: 1 person = 70
+      transport: { type: 'contact' }, // sheet: transport not included: contact us
+    },
     duration: "5 hours (flight ~1 hour)",
     distance: "Pickup from your hotel/riad",
     description:
@@ -759,9 +795,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Half-Day-Horseback-Riding-Tour-In-Marrakech-600x600.webp",
     title: "Half-Day Horseback Riding Tour In Marrakech Outdoor",
     tag: "4 Hours · Every day · Private Experience",
-    price: "$50",
-    groupPrice: "$35", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 45,   // sheet: 1 person = 45
+      transport: { type: 'contact' }, // sheet: transport not included: contact us
+    },
     duration: "4 hours",
     distance: "15 km from Marrakech center",
     description:
@@ -788,9 +825,10 @@ const destData = {
     wpFallback: WP_BASE + "/2019/08/Free-Fall-Parachute-Jump-Over-Marrakech-Atlas-Mountains-600x600.webp",
     title: "Free Fall Parachute Jump Over Marrakech Atlas Mountains",
     tag: "Half-Day · Every day · Private Experience",
-    price: "$110",
-    groupPrice: "$77", // PLACEHOLDER — edit with your real group price (use null if no group option)
-    oldPrice: null,
+    pricing: {
+      person: 65,   // sheet: 1 person = 65
+      transport: { type: 'contact' }, // sheet: transport not included: contact us
+    },
     duration: "Half day (flight + jump)",
     distance: "Pickup from your hotel/riad",
     description:

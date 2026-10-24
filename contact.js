@@ -46,7 +46,8 @@
   const params = new URLSearchParams(location.search);
   const tripId = params.get('trip');
   const d = D[tripId];
-  const type = d ? (params.get('type') === 'group' && d.groupPrice ? 'group' : 'private') : '';
+  const FP = window.FE_PRICING;   // pricing.js: how every product is priced
+  const type = d && FP ? FP.safeType(d, params.get('type')) : '';
   const rawPeople = parseInt(params.get('people'), 10) || 0;
   const people = d ? Math.min(20, Math.max(MIN_TRIP_PEOPLE, rawPeople)) : Math.min(20, Math.max(0, rawPeople));
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : '';
@@ -65,42 +66,36 @@
   if (people) $('people').value = people;
   if (date) $('date').value = date;
 
-  // Prices are stored in US dollars; show them in the visitor's currency (currency.js)
-  const FE = window.FE_CURRENCY || {
-    isBase: true, toLocal: (u) => Math.round(u), format: (n) => '$' + Math.round(n), usd: (n) => '$' + Math.round(n),
-  };
   let autoMsg = ''; // the message we wrote ourselves, so we only replace it if the visitor hasn't edited it
+  let tripCtx = { transport: '', details: '' }; // extra facts about the chosen trip, sent with the request
 
   function applyTrip() {
-    const unitUsd = num(type === 'group' ? d.groupPrice : d.price);
-    const n = people || MIN_TRIP_PEOPLE;
-    const total = FE.format(FE.toLocal(unitUsd) * n);
-    const totalFull = FE.isBase ? total : `${total} (about ${FE.usd(unitUsd * n)} USD)`; // what we email to you
-    const label = type === 'group' ? 'group' : 'private';
-    $('travel_style').value = label;
-    $('estimated_total').value = people ? totalFull : '';
+    const q = FP.quote(d, { type, adults: people || MIN_TRIP_PEOPLE, children: 0, transport: params.get('transport') });
+    $('travel_style').value = q.kind === 'trip' ? q.type : '';
+    $('estimated_total').value = people ? q.totalFull : '';
+    tripCtx = { transport: q.transport, details: people ? q.details : '' };
 
     const pretty = date ? new Date(date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-    const bits = [`${label.charAt(0).toUpperCase() + label.slice(1)} trip`];
+    const bits = [];
+    if (q.kind === 'trip') bits.push(q.type === 'group' ? 'Group trip' : 'Private trip');
     if (people) bits.push(`${people} ${people === 1 ? 'adult' : 'adults'}`);
     if (pretty) bits.push(pretty);
-    if (people) bits.push(`estimated total ${total}`);
+    if (people) bits.push(`estimated total ${q.totalLabel}`);
 
     const box = $('requestSummary');
     box.innerHTML = `<p class="text-sm font-semibold text-ink/70">Your request</p>
       <p class="mt-1 font-display text-lg font-bold leading-snug">${esc(d.title)}</p>
       <p class="mt-1 text-sm text-ink/80">${esc(bits.join(', '))}</p>
-      <a href="trip.html?id=${encodeURIComponent(tripId)}&type=${label}" class="mt-2 inline-block text-sm font-semibold underline underline-offset-4 hover:text-brand">Change trip or options</a>`;
+      <a href="trip.html?id=${encodeURIComponent(tripId)}${q.kind === 'trip' ? '&type=' + q.type : ''}" class="mt-2 inline-block text-sm font-semibold underline underline-offset-4 hover:text-brand">Change trip or options</a>`;
     box.hidden = false;
 
     const msg = $('message');
-    const text = `Hi! I'd like to book "${d.title}" as a ${label} trip` +
-      (people ? ` for ${people} ${people === 1 ? 'adult' : 'adults'}` : '') +
-      (pretty ? ` on ${pretty}` : '') + '.' + (people ? ` Estimated total: ${totalFull}.` : '');
+    const text = `Hi! I'd like to book "${d.title}"` + (people ? ` ${q.requestText}` : '') +
+      (pretty ? ` on ${pretty}` : '') + '.' + (people ? ` Estimated total: ${q.totalFull}.` : '');
     if (!msg.value.trim() || msg.value === autoMsg) msg.value = text;
     autoMsg = text;
   }
-  if (d) {
+  if (d && FP) {
     applyTrip();
     window.addEventListener('fe:currency', applyTrip);
   }
@@ -187,6 +182,8 @@
       adults_count: adults || '',
       notes: $('message').value.trim(),
       estimated_total: $('estimated_total').value,
+      transport_choice: tripCtx.transport,
+      price_details: tripCtx.details,
       page_url: location.href,
       website: form.elements.website ? form.elements.website.value : '', // spam trap
     };

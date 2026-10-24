@@ -125,7 +125,10 @@ $children       = (int)clean($input['children_count'] ?? '0', 3);
 $pickup         = clean($input['pickup_location'] ?? '', 300);
 $pickupMapLink  = safeUrl(clean($input['pickup_map_link'] ?? '', 500));
 $notes          = clean($input['notes'] ?? '', 2000);
-$estimatedTotal = clean($input['estimated_total'] ?? '', 80);
+$estimatedTotal = clean($input['estimated_total'] ?? '', 120);
+$transportChoice = strtolower(clean($input['transport_choice'] ?? '', 10));
+if (!in_array($transportChoice, ['group', 'private', 'none'], true)) { $transportChoice = ''; }
+$priceDetails   = clean($input['price_details'] ?? '', 800); // every price line, as plain text
 $pageUrl        = safeUrl(clean($input['page_url'] ?? '', 300));
 $startPlace     = clean($input['start_place'] ?? 'Marrakech', 100) ?: 'Marrakech';
 $endPlace       = clean($input['end_place'] ?? '', 150) ?: $tripDest;
@@ -172,7 +175,12 @@ if ($travelers === '') {
 } else {
     $rows[] = ['Travelers', '<strong>' . h($travelers) . ' (' . $totalCustomers . ' total)</strong>'];
 }
+if ($transportChoice !== '') {
+    $transportNames = ['group' => 'Group pickup', 'private' => 'Private transport', 'none' => 'No transport needed'];
+    $rows[] = ['Transport', '<strong>' . h($transportNames[$transportChoice]) . '</strong>'];
+}
 if ($estimatedTotal !== '') { $rows[] = ['Estimated Total', '<strong>' . h($estimatedTotal) . '</strong>']; }
+if ($priceDetails !== '') { $rows[] = ['Price Details', nl2br(h($priceDetails))]; }
 if ($pickup !== '' || $pickupMapLink !== '') {
     $loc = '';
     if ($pickup !== '' && safeUrl($pickup) === '') { $loc .= '<strong>' . h($pickup) . '</strong>'; }
@@ -334,7 +342,8 @@ try {
         : 'New message from ' . preg_replace('/[\r\n]+/', ' ', $customerName);
     $mail->Body = $body;
     $mail->AltBody = $title . ' ' . $bookingRef . "\n" . $customerName . ' / ' . $customerPhone . ' / ' . $customerEmail . "\n"
-        . $tripDest . ' / ' . $bookingDate . ' / ' . ($travelers !== '' ? $travelers : 'travelers not specified') . "\n" . $notes;
+        . $tripDest . ' / ' . $bookingDate . ' / ' . ($travelers !== '' ? $travelers : 'travelers not specified') . "\n"
+        . ($estimatedTotal !== '' ? 'Estimated total: ' . $estimatedTotal . "\n" : '') . ($priceDetails !== '' ? $priceDetails . "\n" : '') . $notes;
     $mail->send();
 
     // Optional safety copy on disk, in case email is ever down (set 'log_file' in booking-config.php)
@@ -344,7 +353,7 @@ try {
             'ref' => $bookingRef, 'time' => date('c'), 'type' => $requestType, 'name' => $customerName, 'phone' => $customerPhone,
             'email' => $customerEmail, 'trip' => $tripDest, 'style' => $travelStyle, 'date' => $bookingDate,
             'adults' => $adults, 'children' => $children, 'pickup' => $pickup, 'map' => $pickupMapLink,
-            'total' => $estimatedTotal, 'notes' => $notes,
+            'total' => $estimatedTotal, 'transport' => $transportChoice, 'price_details' => $priceDetails, 'notes' => $notes,
         ], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
     }
 
