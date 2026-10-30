@@ -1,19 +1,9 @@
-// Booking: sends requests to booking.php, and draws the checkout (steps on the left, order summary
-// on the right) INSIDE the trip page. No pop-up window.
-//
-//   FE_BOOKING.send(payload)                        -> posts JSON to booking.php (also used by the contact form)
-//   FE_BOOKING.begin(container, getDetail, setDate) -> draws / refreshes the checkout in `container`
-//   FE_BOOKING.refresh()                            -> redraw the summary (e.g. after a currency change)
-//
-// Load it after app.js and BEFORE trip-page.js / contact.js.
+// ============================================
+// FUNNY EXCURSIONS — Updated Booking Script
+// ============================================
 (function () {
   'use strict';
 
-  // ═════════════════════════════════════════════════════════════════
-  //  Where booking.php lives. Same folder as the site: leave as is.
-  //  On another domain, write the full address, e.g. 'https://example.com/booking.php'
-  //  (and add your site to 'allowed_origins' in booking-config.php).
-  // ═════════════════════════════════════════════════════════════════
   const ENDPOINT = 'booking.php';
   const WA = '212632902094';
 
@@ -24,7 +14,6 @@
     return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
   };
 
-  // ───────────── talk to booking.php ─────────────
   function send(payload) {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 25000);
@@ -36,7 +25,7 @@
     })
       .then(async (res) => {
         let data = {};
-        try { data = await res.json(); } catch (e) { /* not JSON */ }
+        try { data = await res.json(); } catch (e) { }
         if (!res.ok || data.status !== 'success') {
           const err = new Error(data.message || 'HTTP ' + res.status);
           err.code = data.code || ''; err.status = res.status;
@@ -46,6 +35,7 @@
       })
       .finally(() => clearTimeout(timer));
   }
+
   const errorText = (err) => {
     if (err.code === 'min_adults') return 'At least 2 adults are needed for this trip.';
     if (err.code === 'phone') return 'Please check your phone number.';
@@ -54,13 +44,14 @@
     return "We couldn't send your request. Please try again, or send it on WhatsApp instead.";
   };
 
-  // ───────────── the checkout ─────────────
   const ICON_BACK = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
   const ICON_WA = '<svg class="h-5 w-5 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
   const STEP_NAMES = ['Your details', 'Date and pickup', 'Review'];
 
   let root = null, getDetail = null, setDate = null, form = null;
   let cur = 0, sent = false, busy = false, autoDate = '';
+  let mapInstance = null, mapMarker = null;
+
   const $ = (id) => document.getElementById(id);
   const fillAll = (sel, fn) => root.querySelectorAll(sel).forEach(fn);
 
@@ -78,7 +69,6 @@
 
     <div class="mt-8 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
 
-      <!-- steps -->
       <div class="order-2 lg:order-1 lg:col-span-7">
         <div id="ckFormCard" class="rounded-3xl bg-white p-6 shadow-xl shadow-black/5 ring-1 ring-line sm:p-8">
           <form id="bkForm" novalidate>
@@ -98,11 +88,21 @@
 
             <div data-bk="1" class="step-pane mt-8" hidden>
               <h2 class="font-display text-2xl font-bold tracking-tight">Date and pickup</h2>
-              <p class="mt-1 text-sm text-slate2">Tell us when you travel and where we pick you up.</p>
+              <p class="mt-1 text-sm text-slate2">Tell us when you travel and select your exact pickup location on the map below.</p>
               <div class="mt-5 grid gap-5">
                 <div><label class="lbl" for="bkDate">Travel date *</label><input class="field" id="bkDate" type="date" required></div>
-                <div><label class="lbl" for="bkPickup">Pickup place *</label><input class="field" id="bkPickup" type="text" maxlength="300" placeholder="Hotel or riad name, or an address in Marrakech" required></div>
-                <div><label class="lbl" for="bkMap">Google Maps link <span class="font-normal text-slate2">(optional)</span></label><input class="field" id="bkMap" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/..."><p class="mt-1.5 text-xs text-slate2">In Google Maps, tap Share and paste the link here. It helps our driver find you.</p></div>
+                
+                <div>
+                  <label class="lbl" for="bkPickup">Pickup place * (Select on map)</label>
+                  <div id="interactive-pickup-map" style="width: 100%; height: 280px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top: 6px; margin-bottom: 8px; z-index: 5;"></div>
+                  <input class="field" id="bkPickup" type="text" required readonly placeholder="Click on the map above to select location" style="background-color: #f8fafc; cursor: not-allowed;">
+                </div>
+
+                <div>
+                  <label class="lbl" for="bkMap">Google Maps link <span class="font-normal text-slate2">(Auto-generated from map)</span></label>
+                  <input class="field" id="bkMap" type="url" readonly placeholder="Will be filled automatically from the map" style="background-color: #f8fafc; cursor: not-allowed;">
+                </div>
+
                 <div><label class="lbl" for="bkNotes">Anything we should know? <span class="font-normal text-slate2">(optional)</span></label><textarea class="field" id="bkNotes" maxlength="1500" placeholder="Food needs, children's ages, arrival time..."></textarea></div>
               </div>
             </div>
@@ -111,7 +111,7 @@
               <h2 class="font-display text-2xl font-bold tracking-tight">Review and send</h2>
               <p class="mt-1 text-sm text-slate2">Check everything. You can still change anything.</p>
               <div id="bkReview" class="mt-5 space-y-4"></div>
-              <p class="mt-5 text-sm leading-relaxed text-slate2">No payment online. We confirm the details with you first. By sending this request you agree to our <a href="privacy.html" class="font-semibold text-ink underline underline-offset-4">Privacy Policy</a>.</p>
+              <p class="mt-5 text-sm leading-relaxed text-slate2">No payment online. We confirm the details with you first.</p>
               <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this empty <input type="text" id="bkWebsite" tabindex="-1" autocomplete="off"></label></div>
               <div id="bkError" role="alert" hidden class="mt-5 rounded-2xl bg-brand-50 p-4 text-sm">
                 <p id="bkErrorText" class="font-semibold text-ink"></p>
@@ -127,12 +127,11 @@
           </form>
         </div>
 
-        <!-- after sending -->
         <div id="bkDone" hidden class="rounded-3xl bg-white p-8 text-center shadow-xl shadow-black/5 ring-1 ring-line sm:p-12">
           <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sun text-ink"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
           <h2 class="mt-5 font-display text-3xl font-bold tracking-tight">Booking request sent</h2>
           <p id="bkRefLine" class="mt-2 text-lg" hidden>Your reference: <strong id="bkRef"></strong></p>
-          <p class="mx-auto mt-3 max-w-md leading-relaxed text-slate2">Thank you! We'll confirm the details with you within a few hours, by WhatsApp or email. For anything urgent, message us directly.</p>
+          <p class="mx-auto mt-3 max-w-md leading-relaxed text-slate2">Thank you! We'll confirm the details with you within a few hours.</p>
           <div class="mt-7 flex flex-wrap justify-center gap-3">
             <a id="bkDoneWa" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold ring-2 ring-ink/15 hover:bg-mist">${ICON_WA} Message us on WhatsApp</a>
             <button type="button" data-checkout-back class="rounded-full bg-brand px-8 py-3 font-semibold text-white hover:bg-brand-600">Back to the trip</button>
@@ -140,33 +139,17 @@
         </div>
       </div>
 
-      <!-- order summary: on top on phones, a sticky ticket on desktop -->
       <div class="order-1 lg:order-2 lg:col-span-5">
-        <details class="rounded-2xl bg-white ring-1 ring-line lg:hidden">
-          <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-4"><span class="font-semibold">Your booking</span><span data-ck-total class="font-display text-xl font-bold"></span></summary>
-          <div class="border-t border-line p-4">
-            <p data-ck-title class="font-display text-lg font-bold leading-snug"></p>
-            <dl data-ck-rows class="mt-4 space-y-3 text-sm"></dl>
-            <p data-ck-notes class="mt-4 text-xs leading-relaxed text-slate2"></p>
-            <button type="button" data-checkout-back class="mt-3 text-sm font-semibold underline underline-offset-4 hover:text-brand">Change trip options</button>
-          </div>
-        </details>
-
-        <div class="ticket hidden lg:sticky lg:top-24 lg:block" aria-label="Your booking">
+        <div class="ticket lg:sticky lg:top-24" aria-label="Your booking">
           <div class="ticket-top bg-white p-6 pb-8">
             <div class="flex gap-4">
               <img data-ck-thumb alt="" class="h-20 w-20 shrink-0 rounded-2xl bg-mist object-cover">
               <div class="min-w-0"><p class="text-xs text-slate2">Your booking</p><p data-ck-title class="mt-0.5 font-display text-lg font-bold leading-snug"></p></div>
             </div>
             <dl data-ck-rows class="mt-5 space-y-3 text-sm"></dl>
-            <button type="button" data-checkout-back class="mt-5 text-sm font-semibold underline underline-offset-4 hover:text-brand">Change trip options</button>
           </div>
           <div class="ticket-bottom bg-mist p-6 pt-8">
             <div class="flex items-end justify-between gap-4"><p class="text-sm text-slate2">Estimated total</p><p data-ck-total class="font-display text-3xl font-bold leading-none"></p></div>
-            <p data-ck-notes class="mt-3 text-xs leading-relaxed text-slate2"></p>
-            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-slate2">
-              <li>No payment online</li><li>We confirm the details with you first</li><li>We reply within a few hours</li>
-            </ul>
           </div>
         </div>
       </div>
@@ -185,7 +168,58 @@
     $('bkDate').addEventListener('input', () => { autoDate = ''; if (setDate) setDate($('bkDate').value); renderSummary(); });
   }
 
-  // ── order summary (both copies: phone + desktop) ──
+
+
+  function initMapIfNeeded() {
+    setTimeout(() => {
+      if ($('interactive-pickup-map') && !mapInstance && typeof L !== 'undefined') {
+        mapInstance = L.map('interactive-pickup-map').setView([31.6295, -7.9811], 13); // مركز مراكش
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_49p9_1_e1ac0887eaa65f424499a59d', {
+          attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+          maxZoom: 20
+        }).addTo(mapInstance);
+
+        if (typeof GeoSearch !== 'undefined' && GeoSearch.OpenStreetMapProvider) {
+          const provider = new GeoSearch.OpenStreetMapProvider({
+            params: { 'accept-language': 'en,fr,ar', countrycodes: 'ma' }
+          });
+          const searchControl = new GeoSearch.GeoSearchControl({
+            provider: provider,
+            style: 'bar',
+            showMarker: false,
+            autoClose: true,
+            searchLabel: 'Search hotel, riad or area...'
+          });
+          mapInstance.addControl(searchControl);
+        }
+
+        function updateLocation(lat, lng) {
+          lat = parseFloat(lat).toFixed(6);
+          lng = parseFloat(lng).toFixed(6);
+
+          if (mapMarker) { mapInstance.removeLayer(mapMarker); }
+          mapMarker = L.marker([lat, lng]).addTo(mapInstance);
+
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          
+          $('bkPickup').value = mapsUrl;
+          if ($('bkMap')) { $('bkMap').value = mapsUrl; }
+        }
+
+        mapInstance.on('click', function(e) {
+          updateLocation(e.latlng.lat, e.latlng.lng);
+        });
+
+        mapInstance.on('geosearch/showlocation', function(result) {
+          updateLocation(result.location.y, result.location.x);
+        });
+      } else if (mapInstance) {
+        mapInstance.invalidateSize();
+      }
+    }, 200);
+  }
+
   function renderSummary() {
     const d = getDetail(), date = $('bkDate').value;
     const row = (k, v, muted) => `<div class="flex items-baseline justify-between gap-4"><dt class="text-slate2">${k}</dt><dd class="text-right font-semibold ${muted ? 'font-normal text-slate2' : ''}">${v}</dd></div>`;
@@ -193,20 +227,36 @@
     if (d.styleRow) rows.push(row(d.styleRow[0], esc(d.styleRow[1])));
     rows.push(row('Date', date ? esc(pretty(date)) : 'Choose it in step 2', !date));
     d.lines.forEach((l) => rows.push(row(esc(l.label), esc(l.value), l.muted)));
-    if (d.children > 0) rows.push(row(`${d.children} ${d.children === 1 ? 'child' : 'children'}`, 'Travelling with you', true));
-    const notes = d.notes.slice();
-    if (d.converted) notes.push('Converted at an approximate rate. We confirm the final amount with you.');
     fillAll('[data-ck-rows]', (el) => { el.innerHTML = rows.join(''); });
     fillAll('[data-ck-total]', (el) => { el.textContent = d.totalText; });
     fillAll('[data-ck-title]', (el) => { el.textContent = d.title; });
-    fillAll('[data-ck-notes]', (el) => { el.textContent = notes.join(' '); el.hidden = !notes.length; });
-    fillAll('[data-ck-thumb]', (el) => { el.src = d.image; el.dataset.fallback = d.fallback || ''; el.alt = d.title; });
-    root.dataset.m = d.type;
+    
+    // تحديث وتأمين جلب صورة الرحلة والـ fallback
+    fillAll('[data-ck-thumb]', (el) => {
+      if (d && d.image) {
+        el.src = d.image;
+      }
+      if (d && d.fallback) {
+        el.dataset.fallback = d.fallback;
+      }
+      el.alt = d && d.title ? d.title : 'Trip image';
+    });
   }
 
   function show(n, focus) {
     cur = n;
     form.querySelectorAll('[data-bk]').forEach((p) => { p.hidden = parseInt(p.dataset.bk, 10) !== cur; });
+    
+    if (cur === 1) {
+      // التأكد من تهيئة الخريطة وتحديث أبعادها بعد إظهار الخطوة
+      setTimeout(() => {
+        initMapIfNeeded();
+        if (mapInstance) {
+          mapInstance.invalidateSize();
+        }
+      }, 150);
+    }
+
     form.querySelectorAll('[data-dot]').forEach((li, i) => {
       const dot = li.querySelector('.dot');
       dot.className = 'dot grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors ' +
@@ -223,25 +273,25 @@
     if (focus) {
       const first = form.querySelector(`[data-bk="${cur}"] input:not([type=hidden]), [data-bk="${cur}"] textarea`);
       if (first && cur < 2) first.focus({ preventScroll: true });
-      const top = form.getBoundingClientRect().top + window.scrollY - 100;
-      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
     }
   }
 
   function stepValid(i) {
     const pane = form.querySelector(`[data-bk="${i}"]`);
-    if (i === 0) {
-      const phone = $('bkPhone');
-      phone.setCustomValidity(/\d{6,}/.test(phone.value.replace(/\D/g, '')) || !phone.value ? '' : 'Please enter a valid phone number.');
+    if (i === 1) {
+      if (!$('bkPickup').value) {
+        alert('Please select your pickup location on the map.');
+        return false;
+      }
     }
-    for (const f of pane.querySelectorAll('input, textarea')) {
+    for (const f of pane.querySelectorAll('input:not([readonly]), textarea')) {
       if (!f.checkValidity()) { f.reportValidity(); return false; }
     }
     return true;
   }
+
   function next() { if (stepValid(cur) && cur < 2) show(cur + 1, true); }
 
-  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const val = (id) => $(id).value.trim();
   function values() {
     return { name: val('bkName'), email: val('bkEmail'), phone: val('bkPhone'), date: val('bkDate'), pickup: val('bkPickup'), map: val('bkMap'), notes: val('bkNotes') };
@@ -253,7 +303,6 @@
     $('bkReview').innerHTML = `
       <div class="rounded-2xl bg-mist p-5">
         <p class="font-display text-lg font-bold leading-snug">${esc(d.title)}</p>
-        <p class="mt-1 text-sm text-slate2">${esc(cap(d.requestText))}. Estimated total ${esc(d.totalText)}.</p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-line">
         <div class="flex items-start justify-between gap-3"><p class="font-semibold">Your details</p><button type="button" data-bk-edit="0" class="shrink-0 text-sm font-semibold underline underline-offset-4 hover:text-brand">Edit</button></div>
@@ -266,17 +315,14 @@
         <div class="flex items-start justify-between gap-3"><p class="font-semibold">Date and pickup</p><button type="button" data-bk-edit="1" class="shrink-0 text-sm font-semibold underline underline-offset-4 hover:text-brand">Edit</button></div>
         <dl class="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
           ${item('Travel date', esc(pretty(v.date)))}
-          ${item('Pickup', esc(v.pickup) + (v.map ? ' <span class="font-normal text-slate2">(map link added)</span>' : ''))}
-          ${v.notes ? `<div class="sm:col-span-2">${item('Notes', esc(v.notes))}</div>` : ''}
+          ${item('Pickup Location Map Link', `<a href="${esc(v.map)}" target="_blank" class="text-brand underline">${esc(v.map)}</a>`)}
         </dl>
       </div>`;
   }
 
-  // The same request as a WhatsApp message (used if sending fails, and after success)
   function whatsappText(v, ref) {
     const d = getDetail();
-    return `Hi! ${ref ? `I just sent booking request ${ref}. ` : ''}I'd like to book "${d.title}" ${d.requestText} on ${pretty(v.date)}. Estimated total: ${d.totalFull}. ` +
-      `Name: ${v.name}. Phone: ${v.phone}. Email: ${v.email}. Pickup: ${v.pickup}${v.map ? ' (' + v.map + ')' : ''}.${v.notes ? ' Notes: ' + v.notes : ''}`;
+    return `Hi! ${ref ? `I just sent booking request ${ref}. ` : ''}I'd like to book "${d.title}" on ${pretty(v.date)}. Name: ${v.name}. Phone: ${v.phone}. Google Maps Link: ${v.map}`;
   }
   const waLink = (text) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
 
@@ -289,14 +335,12 @@
       request_type: 'booking',
       customer_name: v.name, customer_phone: v.phone, customer_email: v.email,
       trip_id: d.id, trip_destination: d.title,
-      travel_style: d.kind === 'trip' ? d.type : '',   // Private / Group (trips only)
-      transport_choice: d.transport || '',            // activities: group / private / none
-      price_details: d.priceDetails || '',            // every price line, as plain text for your email
+      travel_style: d.kind === 'trip' ? d.type : '',
       booking_date: pretty(v.date),
       adults_count: d.adults, children_count: d.children,
       pickup_location: v.pickup, pickup_map_link: v.map, notes: v.notes,
       estimated_total: d.totalFull, page_url: d.pageUrl,
-      website: $('bkWebsite').value, // spam trap: stays empty for real visitors
+      website: $('bkWebsite').value,
     };
     busy = true;
     const btn = $('bkSubmit'), label = btn.textContent;
@@ -313,44 +357,32 @@
       $('bkRef').textContent = res.reference || '';
       $('bkDoneWa').href = waLink(whatsappText(v, res.reference));
       window.scrollTo(0, 0);
-      $('ckHeading').focus({ preventScroll: true });
     } catch (err) {
       $('bkErrorText').textContent = errorText(err);
       $('bkErrorWa').href = waLink(whatsappText(v, ''));
       $('bkError').hidden = false;
-      $('bkError').scrollIntoView({ block: 'nearest' });
     } finally {
       busy = false; btn.disabled = false; btn.textContent = label;
     }
   }
 
-  function resetAfterSent() {
-    form.reset();
-    $('ckFormCard').hidden = false; $('bkDone').hidden = true;
-    $('ckHeading').textContent = 'Complete your booking'; $('ckIntro').hidden = false;
-    sent = false; cur = 0; autoDate = '';
-  }
-
-  // Draw (or refresh) the checkout inside `container`.
-  //   getDetail() -> the current trip + options (price in the visitor's currency)
-  //   setDate(iso) -> called when the visitor picks a date here, so the trip page stays in sync
   function begin(container, detailFn, dateFn) {
     getDetail = detailFn; setDate = dateFn;
     if (!root || root !== container || !form) { root = container; build(); cur = 0; sent = false; autoDate = ''; }
-    else if (sent) resetAfterSent();
     const d = getDetail();
     const date = $('bkDate');
     date.min = todayISO();
     if (d.date && (!date.value || date.value === autoDate)) { date.value = d.date; autoDate = d.date; }
-    $('bkError').hidden = true;
     renderSummary();
     show(cur, false);
   }
+
   function refresh() {
     if (!root || !form || !getDetail) return;
     renderSummary();
     if (cur === 2 && !sent) renderReview();
   }
+
   function focusHeading() { const h = $('ckHeading'); if (h) h.focus({ preventScroll: true }); }
 
   window.FE_BOOKING = { endpoint: ENDPOINT, send, begin, refresh, focusHeading };

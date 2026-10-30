@@ -13,9 +13,9 @@ return [
     'smtp_host'     => 'smtp.gmail.com',
     'smtp_port'     => '587',
     'smtp_secure'   => 'tls',                 // 'tls' (port 587), 'ssl' (port 465) or 'none'
-    'smtp_username' => 'your-address@gmail.com',
-    'smtp_password' => 'PASTE-A-NEW-APP-PASSWORD-HERE',
-    'mail_to'       => 'where-bookings-arrive@example.com',
+    'smtp_username' => 'moumad2022@gmail.com',
+    'smtp_password' => 'lmaj dpeb umpz aqnp',
+    'mail_to'       => 'moumad2022@gmail.com',
     'mail_from_name'=> 'Funny Excursions',
 
     // Only needed if the website and booking.php are on DIFFERENT domains:
