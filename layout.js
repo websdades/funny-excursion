@@ -10,6 +10,7 @@
     ['excursions.html', 'Excursions'],
     ['desert-tours.html', 'Desert tours'],
     ['activities.html', 'Activities'],
+    ['blog.html', 'Blog'],
     ['transfers.html', 'Transfers'],
     ['about.html', 'About us'],
   ];
@@ -86,7 +87,7 @@
             '</ul>' +
           '</div>' +
           '<div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">' +
-            col('Explore', [['excursions.html', 'Day trips'], ['desert-tours.html', 'Desert tours'], ['activities.html', 'Activities']]) +
+            col('Explore', [['excursions.html', 'Day trips'], ['desert-tours.html', 'Desert tours'], ['activities.html', 'Activities'], ['blog.html', 'Travel blog']]) +
             col('Company', [['about.html', 'About us'], ['contact.html', 'Contact and booking']]) +
             col('Follow', [
               ['https://web.facebook.com/funnyexcursions', 'Facebook'],
