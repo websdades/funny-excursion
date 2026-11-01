@@ -4,7 +4,7 @@
   'use strict';
   var PHONE_1 = '+212 632-902094', PHONE_2 = '+212 707-591335', WA = '212632902094';
   var page = location.pathname.split('/').pop() || 'index.html';
-  // Pages with no French twin (404, thank-you, privacy, about) add <body data-no-fr> to hide the FR links
+  // Pages with no French/Spanish twin (404, thank-you, privacy, about) add <body data-no-fr> to hide the language links
   var noFr = document.body.hasAttribute('data-no-fr');
   var NAV = [
     ['excursions.html', 'Excursions'],
@@ -44,6 +44,21 @@
     '</div>';
   }
 
+  // ── Language switcher dropdown (matches currency menu style) ──
+  function langMenu() {
+    return '<div class="relative" id="langWrap">' +
+      '<button type="button" id="langBtn" class="flex h-10 items-center gap-1 rounded-full px-2.5 text-sm font-semibold text-ink ring-1 ring-line transition-colors hover:ring-ink sm:gap-1.5 sm:px-3" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Choose language">' +
+        '<span id="langLabel">EN</span>' +
+        '<svg class="hidden h-3.5 w-3.5 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</button>' +
+      '<ul id="langMenu" role="menu" aria-label="Choose your language" hidden class="absolute right-0 top-12 z-50 w-44 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line">' +
+        '<li role="none"><a href="' + page + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>English</span> <span class="text-slate2">(EN)</span></a></li>' +
+        '<li role="none"><a href="fr/' + page + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Français</span> <span class="text-slate2">(FR)</span></a></li>' +
+        '<li role="none"><a href="es/' + page + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Español</span> <span class="text-slate2">(ES)</span></a></li>' +
+      '</ul>' +
+    '</div>';
+  }
+
   var header =
     '<header class="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">' +
       '<nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main">' +
@@ -53,7 +68,7 @@
         '<div class="hidden items-center gap-1 lg:flex">' + NAV.map(function (i) { return navLink(i, false); }).join('') + '</div>' +
         '<div class="flex items-center gap-2">' +
           currencyMenu() +
-          (noFr ? '' : '<a href="fr/' + page + '" class="hidden rounded-full px-3 py-2 text-sm font-semibold text-slate2 hover:text-ink sm:inline-flex" aria-label="Passer au français">FR</a>') +
+          (noFr ? '' : langMenu()) +
           '<a href="contact.html" class="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white sm:px-5 transition-colors hover:bg-brand-600">Book now</a>' +
           '<button id="menuToggle" type="button" class="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-mist lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">' +
             '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
@@ -62,7 +77,11 @@
       '</nav>' +
       '<div id="mobileNav" hidden class="border-t border-line bg-white px-4 pb-4 pt-2 lg:hidden">' +
         NAV.map(function (i) { return navLink(i, true); }).join('') +
-        (noFr ? '' : '<a href="fr/' + page + '" class="block rounded-xl px-4 py-3 text-base font-medium text-slate2">Français</a>') +
+        (noFr ? '' : '<div class="mt-3 border-t border-line pt-3 flex gap-2">' +
+                     '<a href="' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">EN</a>' +
+                     '<a href="fr/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">FR</a>' +
+                     '<a href="es/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">ES</a>' +
+                     '</div>') +
       '</div>' +
     '</header>';
 
@@ -156,6 +175,22 @@
         b.querySelector('.cur-check').innerHTML = on ? CHECK : '';
       });
     });
+  }
+
+  // Language menu behaviour
+  var langBtn = document.getElementById('langBtn'), langMenuEl = document.getElementById('langMenu');
+  if (langBtn && langMenuEl) {
+    var langOpen = function (open, focus) {
+      langMenuEl.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+      if (open && focus !== false) {
+        var firstItem = langMenuEl.querySelector('a');
+        if (firstItem) firstItem.focus();
+      }
+    };
+    langBtn.addEventListener('click', function () { langOpen(langMenuEl.hidden); });
+    langBtn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); langOpen(true); } });
+    document.addEventListener('click', function (e) { if (!langMenuEl.hidden && !e.target.closest('#langWrap')) langOpen(false); });
   }
 
   // Mobile menu
