@@ -363,9 +363,9 @@
       <h1 class="font-display text-4xl font-bold tracking-tight">Nous n'avons pas trouvé ce voyage</h1>
       <p class="mt-3 text-lg text-slate2">Le lien est peut-être incomplet. Choisissez un voyage dans nos listes.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="fr/excursions.html" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-600">Excursions d'une journée</a>
-        <a href="fr/desert-tours.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink hover:bg-sun-600">Circuits dans le désert</a>
-        <a href="fr/activities.html" class="rounded-full px-7 py-3.5 font-semibold ring-2 ring-ink/15 hover:bg-mist">Activités</a>
+        <a href="excursions.html" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-600">Excursions d'une journée</a>
+        <a href="desert-tours.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink hover:bg-sun-600">Circuits dans le désert</a>
+        <a href="activities.html" class="rounded-full px-7 py-3.5 font-semibold ring-2 ring-ink/15 hover:bg-mist">Activités</a>
       </div></div>`;
   }
 
