@@ -1,7 +1,7 @@
 // Pricing: the ONE place that knows how each product is priced and how a total is worked out.
 // Cards, the trip page, the checkout and the contact form all ask this file, so they always agree.
 //
-//   Excursions and desert tours:  Private = one price for the whole trip.  Group = a price per person.
+//   Excursions and desert tours:  Private = one price for the whole trip (or scaled). Group = a price per person.
 //   Activities:                   a price per person, plus a transport choice (free, group pickup, private, or "contact us").
 //
 // The numbers live in destinations.js (they come from your price sheet).
@@ -71,13 +71,28 @@
     if (k === 'trip') {
       const o = type === 'group' ? pr(d).group : pr(d).private;
       const u = L(o.amount);
+      
       if (o.per === 'person') {
+        // حساب السعر بالنسبة للشخص الواحد
         lines.push({ label: `${adults} adults × ${f(u)}`, value: f(u * adults) });
         local += u * adults; base += o.amount * adults;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
-        lines.push({ label: 'Private trip', value: f(u) });
-        local += u; base += o.amount;
+        
+        let privateMultiplier = 1;
+        if (adults > MIN_ADULTS) {
+        
+          privateMultiplier = 1 + ((adults - MIN_ADULTS) * 0.25); 
+        }
+
+        const adjustedU = Math.round(u * (o.per === 'scaled' ? (adults / MIN_ADULTS) : privateMultiplier));
+        const adjustedBase = Math.round(o.amount * (o.per === 'scaled' ? (adults / MIN_ADULTS) : privateMultiplier));
+
+        lines.push({ label: `Private trip (${who(adults, kids)})`, value: f(adjustedU) });
+        local += adjustedU; 
+        base += adjustedBase;
+        
+        if (kids > 0) notes.push(CHILD_NOTE);
       }
     } else {
       const u = L(pr(d).person);
