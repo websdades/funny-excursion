@@ -69,8 +69,20 @@
         local += u * adults; base += o.amount * adults;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
-        lines.push({ label: 'Viaje privado', value: f(u) });
-        local += u; base += o.amount;
+        // تعديل حساب السعر للرحلات الخاصة (Private) ليتفاعل مع عدد الأشخاص
+        let privateMultiplier = 1;
+        if (adults > MIN_ADULTS) {
+          privateMultiplier = 1 + ((adults - MIN_ADULTS) * 0.25); // نسبة الزيادة لكل شخص إضافي فوق الحد الأدنى
+        }
+
+        const adjustedU = Math.round(u * (o.per === 'scaled' ? (adults / MIN_ADULTS) : privateMultiplier));
+        const adjustedBase = Math.round(o.amount * (o.per === 'scaled' ? (adults / MIN_ADULTS) : privateMultiplier));
+
+        lines.push({ label: `Viaje privado (${who(adults, kids)})`, value: f(adjustedU) });
+        local += adjustedU; 
+        base += adjustedBase;
+        
+        if (kids > 0) notes.push(CHILD_NOTE);
       }
     } else {
       const u = L(pr(d).person);
