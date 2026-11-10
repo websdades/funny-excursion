@@ -12,7 +12,7 @@
   //  Taux approximatifs d'août 2026. Modifiez-les à tout moment ;
   //  tous les prix du site se mettront à jour automatiquement.
   // ═════════════════════════════════════════════════════════════════════
-  var RATES = { USD: 1, EUR: 0.87, GBP: 0.74, MAD: 9.3 };   // pour 1 dollar US
+  var RATES = { USD: 1.12, EUR: 1, GBP: 0.84, MAD: 10.5 };  // pour 1 dollar US
 
   // ═════════════════════════════════════════════════════════════════
   //  MODIFIER ICI — la devise dans laquelle les prix de destinations.js sont rédigés.
@@ -20,7 +20,7 @@
   //  'EUR' = ils sont en euros, etc. Les visiteurs choisissant la même devise
   //  verront vos chiffres exacts ; les autres verront une conversion.
   // ═════════════════════════════════════════════════════════════════
-  var BASE = 'USD';
+  var BASE = 'EUR';
 
   // Order = ordre dans le menu de l'en-tête.
   // step = les prix sont arrondis au multiple le plus proche (MAD par 5, ex: 548.7 devient 550 MAD).

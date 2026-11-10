@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var RATES = { USD: 1, EUR: 0.87, GBP: 0.74, MAD: 9.3 };   // por 1 dólar US
-  var BASE = 'USD';
+  var RATES = { USD: 1.12, EUR: 1, GBP: 0.84, MAD: 10.5 };  // por 1 dólar US
+  var BASE = 'EUR';
 
   var LIST = [
     { code: 'MAD', name: 'Dirham', symbol: 'MAD', after: true, step: 5 },

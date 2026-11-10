@@ -12,7 +12,7 @@
   //  Approximate rates from August 2026. Change them whenever you like;
   //  every price on the site updates by itself.
   // ═════════════════════════════════════════════════════════════════════
-  var RATES = { USD: 1, EUR: 0.87, GBP: 0.74, MAD: 9.3 };   // per 1 US dollar
+  var RATES = { USD: 1.12, EUR: 1, GBP: 0.84, MAD: 10.5 };   // per 1 US dollar
 
   // ═════════════════════════════════════════════════════════════════
   //  EDIT HERE — the currency the prices in destinations.js are written in.
@@ -20,7 +20,7 @@
   //  'EUR' = they are euros, and so on. Visitors who choose the same currency
   //  see your exact numbers; everyone else sees a conversion.
   // ═════════════════════════════════════════════════════════════════
-  var BASE = 'USD';
+  var BASE = 'EUR';
 
   // Order = order in the header menu.
   // step = prices are rounded to the nearest multiple of this (MAD by 5, so 548.7 shows as 550 MAD).
