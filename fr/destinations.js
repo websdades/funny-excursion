@@ -49,7 +49,7 @@ const destData = {
     title: "Excursion d'une journée dans la vallée de l'Ourika et ses cascades",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 80, per: 'trajet' },
+      private: { amount: 40, per: 'trajet' },
       group: { amount: 12, per: 'personne' },
     },
     duration: "7–8 heures",
@@ -79,7 +79,7 @@ const destData = {
     title: "Excursion d'une journée aux 3 vallées et villages berbères",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 90, per: 'trajet' },
+      private: { amount: 45, per: 'trajet'},
       group: null,
     },
     duration: "8 heures",
@@ -114,7 +114,7 @@ const destData = {
     title: "Excursion d'une journée dans la vallée d'Imlil et Kasbah du Toubkal",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 80, per: 'trajet' },
+      private: { amount: 40, per: 'trajet' },
       group: { amount: 12, per: 'personne' },
     },
     duration: "8 heures",
@@ -144,8 +144,8 @@ const destData = {
     title: "Excursion d'une journée à la Kasbah d'Aït Ben Haddou",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 120, per: 'trajet' },
-      group: null,
+      private: { amount: 60, per: 'trajet'},
+      group: { amount: 20, per: 'personne'},
     },
     duration: "10–11 heures",
     distance: "190 km de Marrakech",
@@ -179,7 +179,7 @@ const destData = {
     title: "Excursion d'une journée aux cascades d'Ouzoud",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 120, per: 'trajet' },
+      private: { amount: 60, per: 'trajet' },
       group: { amount: 20, per: 'personne' },
     },
     duration: "9–10 heures",
@@ -214,7 +214,7 @@ const destData = {
     title: "Excursion d'une journée à Agadir",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 150, per: 'trajet' },
+      private: { amount: 75, per: 'trajet' },
       group: null,
     },
     duration: "10–11 heures",
@@ -244,7 +244,7 @@ const destData = {
     title: "Paradis du Safran et Jardin Anima",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 80, per: 'trajet' },
+      private: { amount: 40, per: 'trajet' },
       group: null,
     },
     duration: "6–7 heures",
@@ -279,7 +279,7 @@ const destData = {
     title: "Activités dans le désert d'Agafay",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 170, per: 'trajet' },
+      private: { amount: 85, per: 'trajet' },
       group: { amount: 30, per: 'personne' },
     },
     duration: "6–7 heures",

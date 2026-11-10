@@ -49,7 +49,7 @@ const destData = {
     title: "Excursión al Valle de Ourika y sus Cascadas",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 80, per: 'trip' },
+      private: { amount: 40, per: 'trip' },
       group: { amount: 12, per: 'person' },
     },
     duration: "7–8 horas",
@@ -79,7 +79,7 @@ const destData = {
     title: "Excursión a los 3 Valles y Pueblos Bereberes",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 90, per: 'trip' },
+      private: { amount: 45, per: 'trip' },
       group: null,
     },
     duration: "8 horas",
@@ -114,7 +114,7 @@ const destData = {
     title: "Excursión al Valle de Imlil y Kasbah de Toubkal",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 80, per: 'trip' },
+      private: { amount: 40, per: 'trip' },
       group: { amount: 12, per: 'person' },
     },
     duration: "8 horas",
@@ -144,8 +144,8 @@ const destData = {
     title: "Excursión a la Kasbah de Ait Ben Haddou",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 120, per: 'trip' },
-      group: null,
+      private: { amount: 60, per: 'trip' },
+      group: { amount: 20, per: 'person' },
     },
     duration: "10–11 horas",
     distance: "190 km desde Marrakech",
@@ -179,7 +179,7 @@ const destData = {
     title: "Excursión a las Cascadas de Ouzoud",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 120, per: 'trip' },
+      private: { amount: 60, per: 'trip' },
       group: { amount: 20, per: 'person' },
     },
     duration: "9–10 horas",
@@ -214,7 +214,7 @@ const destData = {
     title: "Excursión de un día a la Ciudad de Agadir",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 150, per: 'trip' },
+      private: { amount: 75, per: 'trip' },
       group: null,
     },
     duration: "10–11 horas",
@@ -279,7 +279,7 @@ const destData = {
     title: "Actividades en el Desierto de Agafay",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 170, per: 'trip' },
+      private: { amount: 85, per: 'trip' },
       group: { amount: 30, per: 'person' },
     },
     duration: "6–7 horas",

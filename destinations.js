@@ -66,7 +66,7 @@ const destData = {
     title: "Full Day Trip To Ourika Valley Waterfalls",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 80, per: 'trip' },   // sheet: PRIVATE 80
+      private: { amount: 40, per: 'trip' },   // sheet: PRIVATE 80
       group: { amount: 12, per: 'person' }, // sheet: GROUP 12
     },
     duration: "7–8 hours",
@@ -96,7 +96,7 @@ const destData = {
     title: "Full Day Trip To 3 Valleys & Berber Villages",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 90, per: 'trip' },   // sheet: PRIVATE 90
+      private: { amount: 45, per: 'trip' },   // sheet: PRIVATE 90
       group: null,                               // sheet: GROUP -  (no group option)
     },
     duration: "8 hours",
@@ -131,7 +131,7 @@ const destData = {
     title: "Full Day Trip To Imlil Valley & Toubkal Kasbah",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 80, per: 'trip' },   // sheet: PRIVATE 80
+      private: { amount: 40, per: 'trip' },   // sheet: PRIVATE 80
       group: { amount: 12, per: 'person' }, // sheet: GROUP 12
     },
     duration: "8 hours",
@@ -161,8 +161,8 @@ const destData = {
     title: "Full Day Trip To Ait Ben Haddou Kasbah",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 120, per: 'trip' },   // sheet: PRIVATE 120
-      group: null,                               // sheet: GROUP -  (no group option)
+      private: { amount: 60, per: 'trip' },   // sheet: PRIVATE 120
+       group: { amount: 20, per: 'person' },                              // sheet: GROUP -  (no group option)
     },
     duration: "10–11 hours",
     distance: "190 km from Marrakech",
@@ -196,7 +196,7 @@ const destData = {
     title: "Full Day Trip To Ouzoud Waterfalls",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 120, per: 'trip' },   // sheet: PRIVATE 120
+      private: { amount: 60, per: 'trip' },   // sheet: PRIVATE 120
       group: { amount: 20, per: 'person' }, // sheet: GROUP 20
     },
     duration: "9–10 hours",
@@ -231,7 +231,7 @@ const destData = {
     title: "Full Day Trip To Agadir City",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 150, per: 'trip' },   // sheet: PRIVATE 150
+      private: { amount: 75, per: 'trip' },   // sheet: PRIVATE 150
       group: null,                               // sheet: GROUP -  (no group option)
     },
     duration: "10–11 hours",
@@ -261,7 +261,7 @@ const destData = {
     title: "Safran Paradise & Anima Garden",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 80, per: 'trip' },   // sheet: PRIVATE 80
+      private: { amount: 40, per: 'trip' },   // sheet: PRIVATE 80
       group: null,                               // sheet: GROUP -  (no group option)
     },
     duration: "6–7 hours",
@@ -296,7 +296,7 @@ const destData = {
     title: "Agafay Desert Activities",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 170, per: 'trip' },   // sheet: PRIVATE 170
+      private: { amount: 85, per: 'trip' },   // sheet: PRIVATE 170
       group: { amount: 30, per: 'person' }, // sheet: GROUP 30
     },
     duration: "6–7 hours",
