@@ -32,7 +32,7 @@ const destData = {
     title: "Full Day Trip To Essaouira Mogador",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
-      private: { amount: 120, per: 'trip' },   // sheet: PRIVATE 120
+      private: { amount: 60, per: 'trip' },   // sheet: PRIVATE 120
       group: { amount: 15, per: 'person' }, // sheet: GROUP 15
     },
     duration: "8–9 hours",
@@ -51,6 +51,7 @@ const destData = {
       "Professional English-speaking driver",
       "Hotel/riad pickup & drop-off in Marrakech",
       "Free time to explore at your own pace",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: [
       "Lunch & drinks",
@@ -84,6 +85,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided trek to the waterfalls",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
   },
@@ -113,6 +115,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided village walks",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: [
       "Lunch & drinks",
@@ -147,6 +150,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided walk in Imlil village",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
   },
@@ -176,6 +180,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided walk through the kasbah",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: [
       "Lunch & drinks",
@@ -210,6 +215,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided walk to the waterfalls",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: [
       "Lunch & drinks",
@@ -244,6 +250,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Free time to explore the beach & souk",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
   },
@@ -273,6 +280,7 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Garden entrance fees",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: [
       "Lunch & drinks",
@@ -309,6 +317,7 @@ const destData = {
       "Camel ride (45 min)",
       "Quad biking (1 hour)",
       "Berber lunch in desert camp",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
     notIncluded: [
       "Drinks during lunch",
@@ -346,6 +355,7 @@ const destData = {
       "1 night accommodation in Skoura (hotel/riad)",
       "Dinner & breakfast at accommodation",
       "Hotel/riad pickup & drop-off in Marrakech",
+      
     ],
     notIncluded: [
       "Lunches (day 1 & day 2)",
@@ -382,6 +392,7 @@ const destData = {
       "Camel trek (1 hour each way)",
       "Dinner & breakfast at the camp",
       "Hotel/riad pickup & drop-off in Marrakech",
+      
     ],
     notIncluded: [
       "Lunches (day 1 & day 2)",
@@ -455,6 +466,7 @@ const destData = {
       "Camel trek in Merzouga (1 hour each way)",
       "Dinners & breakfasts as per itinerary",
       "Hotel pickup in Marrakech & drop-off in Fes",
+      
     ],
     notIncluded: [
       "Lunches (all days)",
@@ -492,6 +504,7 @@ const destData = {
       "Camel trek in Erg Chegaga",
       "All dinners & breakfasts as per itinerary",
       "Hotel/riad pickup & drop-off in Marrakech",
+      
     ],
     notIncluded: [
       "Lunches (all days)",
@@ -530,6 +543,7 @@ const destData = {
       "Professional English-speaking local guide",
       "Hotel/riad pickup & drop-off",
       "Entrance fees to Majorelle Garden & Bahia Palace",
+      
     ],
     notIncluded: [
       "Lunch & drinks",
@@ -562,6 +576,7 @@ const destData = {
       "Professional English-speaking local guide",
       "Hotel/riad pickup & drop-off",
       "Entrance fees to Bahia Palace & Saadian Tombs",
+      
     ],
     notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
   },
@@ -584,6 +599,7 @@ const destData = {
       "Spectacular Fantasia equestrian show",
       "Belly dancing & fire performances",
       "Traditional Gnawa & Berber music",
+      
       "Atmospheric setting in a Berber-style camp",
     ],
     includes: [
@@ -591,6 +607,7 @@ const destData = {
       "Full Moroccan dinner (multiple courses)",
       "All entertainment shows",
       "Mint tea & Moroccan pastries",
+     
     ],
     notIncluded: [
       "Alcoholic drinks (available for purchase)",
@@ -621,6 +638,7 @@ const destData = {
       "Spectacular sunset over the Atlas Mountains",
       "Dress in traditional Tuareg robes for photos",
       "Mint tea & Moroccan pastries in a Berber tent",
+      
       "Panoramic views of the Palmeraie",
     ],
     includes: [
@@ -628,6 +646,7 @@ const destData = {
       "Camel & experienced handler",
       "Traditional Tuareg robes for the ride",
       "Mint tea & pastries",
+      
     ],
     notIncluded: ["Personal expenses", "Tips (optional)"],
   },
@@ -658,6 +677,7 @@ const destData = {
       "Helmet, goggles & gloves",
       "Professional guide",
       "Safety briefing",
+      
     ],
     notIncluded: ["Drinks & snacks", "Personal expenses", "Tips (optional)"],
   },
@@ -688,6 +708,7 @@ const destData = {
       "Helmet, goggles & gloves",
       "Professional guide",
       "Safety briefing & instruction",
+      
     ],
     notIncluded: ["Drinks & snacks", "Personal expenses", "Tips (optional)"],
   },
@@ -752,6 +773,7 @@ const destData = {
       "Camel ride",
       "Berber lunch",
       "All safety equipment & guides",
+     
     ],
     notIncluded: [
       "Drinks (other than water)",
@@ -786,6 +808,7 @@ const destData = {
       "Professional pilot (English/French)",
       "Traditional Berber breakfast",
       "Flight certificate",
+      
     ],
     notIncluded: ["Personal expenses", "Tips (optional)"],
   },
@@ -816,6 +839,7 @@ const destData = {
       "Helmet & riding equipment",
       "Professional riding guide",
       "Safety briefing",
+      
     ],
     notIncluded: ["Drinks & snacks", "Personal expenses", "Tips (optional)"],
   },
@@ -846,6 +870,7 @@ const destData = {
       "All parachute equipment",
       "Safety briefing & training",
       "Jump certificate",
+  
     ],
     notIncluded: [
       "Video & photos package (optional, ~$50)",

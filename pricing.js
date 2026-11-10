@@ -79,7 +79,7 @@
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
         
-        let privateMultiplier = 1;
+        let privateMultiplier = 2;
         if (adults > MIN_ADULTS) {
         
           privateMultiplier = 1 + ((adults - MIN_ADULTS) * 0.25); 
