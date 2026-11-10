@@ -1,11 +1,11 @@
-// Pricing: the ONE place that knows how each product is priced and how a total is worked out (FR).
+// Tarification : l'unique endroit qui définit le prix de chaque produit et calcule le total.
 (function () {
   'use strict';
 
   const FE = window.FE_CURRENCY || {
     isBase: true, toLocal: (n) => Math.round(n), format: (n) => '$' + Math.round(n), baseText: (n) => '$' + Math.round(n) + ' USD',
   };
-  const MIN_ADULTS = 2; // Minimum 2 adultes pour les excursions et activités
+  const MIN_ADULTS = 2; // Minimum pour les excursions et circuits
 
   const pr = (d) => d.pricing || {};
   const kind = (d) => (pr(d).person != null ? 'activity' : 'trip');
@@ -15,7 +15,7 @@
   const L = (base) => FE.toLocal(base);
   const f = (n) => FE.format(n);
   const transport = (d) => pr(d).transport || { type: 'none' };
-  const CHILD_NOTE = "Le total indiqué concerne les adultes. Nous confirmerons les tarifs des enfants avec vous.";
+  const CHILD_NOTE = "Le total est pour les adultes. Nous confirmons les prix pour enfants avec vous.";
 
   function headline(d, type) {
     if (kind(d) === 'activity') return { base: pr(d).person, per: 'person' };
@@ -32,9 +32,9 @@
     const t = transport(d);
     if (t.type !== 'options') return [];
     return [
-      { key: 'group', label: 'Ramassage en groupe', desc: 'Partagé avec d\'autres voyageurs', base: t.group.amount, per: 'person', from: !!t.group.from },
+      { key: 'group', label: 'Prise en charge en groupe', desc: 'Partagée avec d\'autres voyageurs', base: t.group.amount, per: 'person', from: !!t.group.from },
       { key: 'private', label: 'Transport privé', desc: 'Votre propre véhicule', base: t.private.amount, per: 'trip', from: !!t.private.from },
-      { key: 'none', label: 'Aucun transport nécessaire', desc: 'Je m\'organise par moi-même', base: 0, per: 'trip', from: false },
+      { key: 'none', label: 'Pas de transport nécessaire', desc: "Je m'en occupe moi-même", base: 0, per: 'trip', from: false },
     ];
   }
   const defaultTransport = (d) => (transport(d).type === 'options' ? 'group' : '');
@@ -43,7 +43,7 @@
     const t = transport(d);
     if (t.type === 'free') return 'Transport gratuit';
     if (t.type === 'contact') return 'Transport sur demande';
-    if (t.type === 'options') return `Ramassage en groupe dès ${f(L(t.group.amount))} par personne`;
+    if (t.type === 'options') return `Prise en charge à partir de ${f(L(t.group.amount))} par personne`;
     return '';
   }
 
@@ -51,31 +51,39 @@
 
   function quote(d, sel) {
     sel = sel || {};
-    const adults = Math.max(MIN_ADULTS, parseInt(sel.adults, 10) || MIN_ADULTS);
+    const k = kind(d);
+    const minAdults = k === 'activity' ? 1 : MIN_ADULTS;
+    const adults = Math.max(minAdults, parseInt(sel.adults, 10) || minAdults);
     const kids = Math.max(0, parseInt(sel.children, 10) || 0);
     const type = safeType(d, sel.type);
-    const k = kind(d);
     const lines = [], notes = [];
     let local = 0, base = 0, approx = false, transportKey = '';
 
     if (k === 'trip') {
       const o = type === 'group' ? pr(d).group : pr(d).private;
       const u = L(o.amount);
+      
       if (o.per === 'person') {
         lines.push({ label: `${adults} adultes × ${f(u)}`, value: f(u * adults) });
         local += u * adults; base += o.amount * adults;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
-        // تصحيح وتعديل حساب السعر للرحلات الخاصة (Private) ليتفاعل مع عدد الأشخاص
-        let privateMultiplier = 1;
-        if (adults > MIN_ADULTS) {
-          privateMultiplier = 1 + ((adults - MIN_ADULTS) * 0.25); // نسبة الزيادة لكل شخص إضافي فوق الحد الأدنى (يمكنك تعديلها)
+        let adjustedU = u;
+        let adjustedBase = o.amount;
+
+        if (o.per === 'scaled') {
+          adjustedU = Math.round(u * (adults / MIN_ADULTS));
+          adjustedBase = Math.round(o.amount * (adults / MIN_ADULTS));
+        } else {
+          let extraAdults = adults - MIN_ADULTS;
+          let pricePerExtraPerson = u * 0.35;
+          adjustedU = Math.round((u * MIN_ADULTS) + (pricePerExtraPerson * extraAdults));
+          
+          let baseExtraPerson = o.amount * 0.35;
+          adjustedBase = Math.round((o.amount * MIN_ADULTS) + (baseExtraPerson * extraAdults));
         }
 
-        const adjustedU = Math.round(u * (o.per === 'scaled' ? (adults / MIN_ADULTS) : privateMultiplier));
-        const adjustedBase = Math.round(o.amount * (o.per === 'scaled' ? (adults / MIN_ADULTS) : privateMultiplier));
-
-        lines.push({ label: `Voyage privé (${who(adults, kids)})`, value: f(adjustedU) });
+        lines.push({ label: `Circuit privé (${who(adults, kids)})`, value: f(adjustedU) });
         local += adjustedU; 
         base += adjustedBase;
         
@@ -86,23 +94,24 @@
       lines.push({ label: `${adults} adultes × ${f(u)}`, value: f(u * adults) });
       local += u * adults; base += pr(d).person * adults;
       if (kids > 0) notes.push(CHILD_NOTE);
+      
       const t = transport(d);
       if (t.type === 'free') {
         lines.push({ label: 'Transport', value: 'Gratuit' });
       } else if (t.type === 'contact') {
         lines.push({ label: 'Transport', value: 'Non inclus', muted: true });
-        notes.push('Le transport n\'est pas inclus. Contactez-nous pour l\'organiser.');
+        notes.push('Le transport n\'est pas inclus. Contactez-nous et nous l\'organiserons.');
       } else if (t.type === 'options') {
         transportKey = safeTransport(d, sel.transport);
         if (transportKey === 'group') {
           const tu = L(t.group.amount);
-          lines.push({ label: `Ramassage en groupe : ${adults} × ${f(tu)}`, value: f(tu * adults) });
+          lines.push({ label: `Prise en charge en groupe : ${adults} × ${f(tu)}`, value: f(tu * adults) });
           local += tu * adults; base += t.group.amount * adults;
         } else if (transportKey === 'private') {
           const tu = L(t.private.amount);
           lines.push({ label: 'Transport privé', value: (t.private.from ? 'à partir de ' : '') + f(tu) });
           local += tu; base += t.private.amount;
-          if (t.private.from) { approx = true; notes.push(`Le transport privé commence à partir de ${f(tu)}. Nous confirmerons le montant exact avec vous.`); }
+          if (t.private.from) { approx = true; notes.push(`Le transport privé commence à ${f(tu)}. Nous vous confirmerons le montant exact.`); }
         } else {
           lines.push({ label: 'Transport', value: 'Non requis', muted: true });
         }
@@ -113,15 +122,15 @@
     const totalLabel = approx ? 'à partir de ' + totalText : totalText;
     const totalFull = FE.isBase ? totalLabel : `${totalLabel} (environ ${FE.baseText(base)})`;
     const whoText = who(adults, kids);
-    const tWords = { group: 'avec ramassage en groupe', private: 'avec transport privé', none: 'sans transport' }[transportKey] || '';
+    const tWords = { group: 'avec prise en charge en groupe', private: 'avec transport privé', none: 'sans transport' }[transportKey] || '';
     const requestText = k === 'trip'
-      ? `en tant que voyage ${type === 'group' ? 'en groupe' : 'privé'} pour ${whoText}`
+      ? `en voyage ${type === 'group' ? 'en groupe' : 'privé'} pour ${whoText}`
       : `pour ${whoText}${tWords ? ' ' + tWords : ''}`;
     return {
       kind: k, type, adults, children: kids, transport: transportKey,
       lines, notes, approx, totalLocal: local, totalText, totalLabel, totalBase: base, totalFull,
       whoText, requestText,
-      details: lines.map((l) => `${l.label} : ${l.value}`).concat(notes).join('\n'),
+      details: lines.map((l) => `${l.label}: ${l.value}`).concat(notes).join('\n'),
     };
   }
 

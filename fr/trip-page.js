@@ -1,5 +1,4 @@
-// Page de produit unique dynamique — trip.html?id=essaouira&type=group&people=2&date=2026-12-01
-// Affiche les détails complets avec le ticket de réservation à côté. Pas de fichiers HTML par produit.
+// Page de produit dynamique unique — trip.html?id=essaouira&type=group&people=2&date=2026-12-01
 (function () {
   'use strict';
 
@@ -8,11 +7,10 @@
   const SITE = 'https://funny-excursions.com/';
 
   const MODES = {
-    private: { label: 'Privé', blurb: 'Votre propre véhicule et chauffeur-guide. Vous fixez le rythme. Un seul prix pour tout le trajet.' },
+    private: { label: 'Privé', blurb: 'Votre propre véhicule et chauffeur-guide. Vous fixez le rythme. Un seul prix pour tout le voyage.' },
     group: { label: 'Groupe', blurb: 'Partagez le voyage avec d\'autres voyageurs. Le prix est par personne.' },
   };
 
-  // Même ordre que les pages de listes (utilisé pour les fil d'Ariane et "plus de voyages")
   const LISTS = {
     excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
     tours: ['ouarzazate2', 'zagora2', 'merzouga3', 'fes4', 'chegaga5'],
@@ -24,14 +22,16 @@
     activities: { name: 'Activités', href: 'activities.html' },
   };
 
-  // ── helpers ──
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FP = window.FE_PRICING; // pricing.js : comment chaque produit est tarifié
+  const FP = window.FE_PRICING; 
   const hasGroup = (d) => FP.hasGroup(d);
   const isActivity = (d) => FP.kind(d) === 'activity';
-  // Chaque voyage, activité et circuit nécessite au moins 2 voyageurs
-  const MIN_PEOPLE = 2, MAX_PEOPLE = 20;
-  const clampPeople = (n) => Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, n || MIN_PEOPLE));
+  
+  // Minimum de personnes : 1 pour les activités, 2 pour les excursions et circuits
+  const getMinPeople = (d) => (isActivity(d) ? 1 : 2);
+  const MAX_PEOPLE = 20;
+  const clampPeople = (n, d) => Math.min(MAX_PEOPLE, Math.max(getMinPeople(d), n || getMinPeople(d)));
+
   const today = () => {
     const t = new Date();
     return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
@@ -42,17 +42,15 @@
   };
   const readStore = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const writeStore = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  // Les prix proviennent de votre feuille dans une seule devise ; currency.js les affiche dans la devise du visiteur
+  
   const FE = window.FE_CURRENCY || {
     code: 'USD', isBase: true,
     toLocal: (u) => Math.round(u), format: (n) => '$' + Math.round(n), price: (u) => '$' + Math.round(u),
     diff: (a, b) => '$' + Math.round(a - b), usd: (n) => '$' + Math.round(n),
   };
-  let animate = true; // L'animation d'entrée s'exécute une seule fois, pas à chaque changement de devise
-  // Les activités n'ont pas de choix Privé/Groupe, leur URL ne comporte donc pas de "type"
+  let animate = true; 
   const tripUrl = (id, type) => `trip.html?id=${encodeURIComponent(id)}` + (FP.kind(D[id]) === 'trip' ? `&type=${type}` : '');
 
-  // ── icônes ──
   const ic = (paths, cls) => `<svg class="${cls || 'h-5 w-5'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const ICON = {
     clock: ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
@@ -67,7 +65,6 @@
     wa: '<svg class="h-5 w-5 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
   };
 
-  // Rayons de soleil du logo, utilisés discrètement derrière le titre
   const sun = (() => {
     let rays = '';
     for (let i = 0; i < 16; i++) {
@@ -77,22 +74,18 @@
     return `<svg viewBox="0 0 400 400" class="pointer-events-none absolute -right-20 -top-24 hidden w-72 opacity-90 sm:block lg:right-8 lg:w-80" aria-hidden="true"><g stroke="#F8B810" stroke-width="13" stroke-linecap="round">${rays}</g><circle cx="200" cy="200" r="74" fill="#F8B810"/></svg>`;
   })();
 
-  // Si une image locale est manquante, utiliser la copie WordPress
   document.addEventListener('error', (e) => {
     const t = e.target;
     if (t && t.tagName === 'IMG' && t.dataset.fallback && !t.dataset.tried) { t.dataset.tried = '1'; t.src = t.dataset.fallback; }
   }, true);
 
-  // ── état ──
   const params = new URLSearchParams(location.search);
-  const st = { id: '', type: 'private', people: 2, children: 0, transport: '', date: '' }; // people = adultes
+  const st = { id: '', type: 'private', people: 2, children: 0, transport: '', date: '' }; 
   const root = document.getElementById('trip-root');
 
-  // ── blocs de construction ──
   const img = (d, cls, eager) =>
     `<img src="${esc(d.image)}" data-fallback="${esc(d.wpFallback || '')}" alt="${esc(d.title)}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
-  // Excursions : le choix Privé / Groupe, chacun avec son propre prix et mode de facturation
   function tile(type, d) {
     const h = FP.headlineText(d, type);
     return `<button type="button" class="mode-tile compact" data-opt="${type}" data-v="${type}" aria-pressed="${st.type === type}">
@@ -101,11 +94,10 @@
       <span class="text-xs text-slate2">${h.per}</span></button>`;
   }
 
-  // Activités : mode de transport (gratuit, prise en charge groupe, transport privé, sur demande)
   function transportBlock(d) {
     const t = d.pricing.transport || { type: 'none' };
     if (t.type === 'free') {
-      return `<div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><span class="font-semibold">Transport</span><span class="font-semibold">Inclus</span></div>`;
+      return `<div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><span class="font-semibold">Transport</span><span class="font-semibold">Gratuit</span></div>`;
     }
     if (t.type === 'contact') {
       return `<div class="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm"><p class="font-semibold">Transport</p><p class="mt-0.5 text-slate2">Non inclus dans le prix. Contactez-nous pour l'organiser.</p></div>`;
@@ -137,17 +129,18 @@
 
   function ticket(d) {
     const act = isActivity(d);
-    const intro = act ? 'Le prix est par personne.' : (hasGroup(d) ? 'Comment souhaitez-vous voyager ?' : 'Ce voyage s\'effectue en formule privée.');
+    const minP = getMinPeople(d);
+    const intro = act ? 'Le prix est par personne.' : (hasGroup(d) ? 'Comment souhaitez-vous voyager ?' : 'Ce voyage est proposé en excursion privée.');
     const choose = act
       ? transportBlock(d)
       : `<div class="mt-4 grid ${hasGroup(d) ? 'grid-cols-2' : 'grid-cols-1'} gap-3" role="group" aria-labelledby="travelStyleLabel">${tile('private', d)}${hasGroup(d) ? tile('group', d) : ''}</div>
         <p class="mt-3 min-h-[2.5rem] text-sm leading-snug text-slate2"><span class="p-private">${MODES.private.blurb}</span><span class="p-group">${MODES.group.blurb}</span></p>`;
     return `<div id="book" class="ticket ${animate ? 'rise' : ''} scroll-mt-24" style="--d:.15s" role="region" aria-label="Réserver ce voyage">
       <div class="ticket-top bg-white p-6 pb-8 sm:p-7 sm:pb-9">
-        <h2 class="font-display text-2xl font-bold tracking-tight">Réserver ce voyage</h2>
+        <h2 class="font-display text-2xl font-bold tracking-tight">Réserver</h2>
         <p class="mt-1 text-sm text-slate2" id="travelStyleLabel">${intro}</p>
         ${choose}
-        ${stepper('Adultes', `Minimum ${MIN_PEOPLE}`, 'data-people', 'pCount', st.people, 'Moins d\'adultes', 'Plus d\'adultes', act ? 5 : 4)}
+        ${stepper('Adultes', `Minimum ${minP}`, 'data-people', 'pCount', st.people, 'Moins d\'adultes', 'Plus d\'adultes', act ? 5 : 4)}
         ${stepper('Enfants', 'Facultatif', 'data-kids', 'kCount', st.children, 'Moins d\'enfants', 'Plus d\'enfants', 3)}
         <label class="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
           <span class="text-sm font-semibold">Date</span>
@@ -162,10 +155,10 @@
           <p id="bTotal" class="font-display text-4xl font-bold leading-none" aria-live="polite"></p>
         </div>
         <div id="quoteNotes" class="mt-3 space-y-1 text-xs leading-relaxed text-slate2"></div>
-        <button type="button" id="bReq" class="cta-mode mt-5 block w-full rounded-full px-6 py-4 text-center font-semibold">Réserver en privé</button>
+        <button type="button" id="bReq" class="cta-mode mt-5 block w-full rounded-full px-6 py-4 text-center font-semibold">Réserver le voyage privé</button>
         <a id="bWa" href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-center font-semibold ring-2 ring-ink/10 transition-colors hover:ring-ink/30">${ICON.wa} Réserver sur WhatsApp</a>
-        <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Les prix sont convertis à un taux approximatif. Nous confirmons le montant exact avec vous.</p>
-        <p class="mt-4 text-center text-xs leading-relaxed text-slate2">Aucun paiement en ligne. Nous confirmons les détails avec vous d'abord.</p>
+        <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Les prix sont convertis à un taux approximatif. Nous confirmons le montant final avec vous.</p>
+        <p class="mt-4 text-center text-xs leading-relaxed text-slate2">Pas de paiement en ligne. Nous confirmons les détails avec vous d'abord.</p>
       </div>
     </div>`;
   }
@@ -173,11 +166,11 @@
   function facts(d) {
     const t = (d.pricing && d.pricing.transport) || { type: 'none' };
     const last = isActivity(d)
-      ? [ICON.car, 'Transport', { free: 'Gratuit', options: 'Prise en charge groupe ou privé', contact: 'Sur demande', none: 'Nous consulter' }[t.type]]
+      ? [ICON.car, 'Transport', { free: 'Gratuit', options: 'Prise en charge en groupe ou privée', contact: 'Sur demande', none: 'Nous consulter' }[t.type]]
       : [ICON.users, 'Style de voyage', hasGroup(d) ? 'Privé ou groupe' : 'Privé uniquement'];
     const rows = [
       [ICON.clock, 'Durée', d.duration],
-      [ICON.pin, 'Lieu de départ', d.distance],
+      [ICON.pin, 'Lieu', d.distance],
       [ICON.cal, 'Départs', /every day/i.test(d.tag || '') ? 'Tous les jours' : 'Nous consulter pour les dates'],
       last,
     ];
@@ -207,14 +200,13 @@
     }).join('');
   }
 
-  // Les choix actuels requis par le module de tarification
   const selection = () => ({ type: st.type, adults: st.people, children: st.children, transport: st.transport });
 
-  // ── calculs de réservation + liens (synchronise également la barre mobile et l'URL) ──
   function updateBooking() {
     const d = D[st.id];
     if (!d) return;
     const act = isActivity(d);
+    const minP = getMinPeople(d);
     const q = FP.quote(d, selection());
     root.dataset.m = st.type;
     root.querySelectorAll('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === st.type)));
@@ -223,7 +215,7 @@
     document.getElementById('kCount').textContent = st.children;
     root.querySelector('[data-kids="-1"]').disabled = st.children <= 0;
     root.querySelector('[data-kids="1"]').disabled = st.children >= MAX_PEOPLE;
-    root.querySelector('[data-people="-1"]').disabled = st.people <= MIN_PEOPLE;
+    root.querySelector('[data-people="-1"]').disabled = st.people <= minP;
     root.querySelector('[data-people="1"]').disabled = st.people >= MAX_PEOPLE;
 
     document.getElementById('quoteLines').innerHTML = q.lines.map((l) =>
@@ -233,7 +225,7 @@
 
     const msg = `Bonjour ! Je souhaite réserver "${d.title}" ${q.requestText}${st.date ? ' le ' + st.date : ''}. Total estimé : ${q.totalFull}.`;
     document.getElementById('bWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    document.getElementById('bReq').textContent = act ? 'Réserver cette activité' : (st.type === 'group' ? 'Réserver une place en groupe' : 'Réserver en privé');
+    document.getElementById('bReq').textContent = act ? 'Réserver cette activité' : (st.type === 'group' ? 'Réserver une place en groupe' : 'Réserver le voyage privé');
 
     const barPrice = document.getElementById('barPrice');
     if (barPrice) {
@@ -244,7 +236,7 @@
     const note = document.getElementById('curNote');
     if (note) note.hidden = FE.isBase;
     root.querySelectorAll('[data-rel]').forEach((a) => { a.href = tripUrl(a.dataset.rel, st.type); });
-    // Conserve les choix dans la barre d'adresse pour maintenir l'état lors d'un rechargement ou partage
+    
     const dateInput = document.getElementById('bDate');
     if (dateInput && dateInput.value !== st.date) dateInput.value = st.date;
     try {
@@ -258,7 +250,6 @@
     } catch (e) {}
   }
 
-  // Tout ce dont le formulaire de réservation (booking.js) a besoin, dans la devise du visiteur
   function bookingDetail() {
     const d = D[st.id];
     const q = FP.quote(d, selection());
@@ -273,13 +264,12 @@
     };
   }
 
-  // ── Paiement / Réservation : s'effectue sur CETTE page. La vue voyage est remplacée par une vue de paiement ──
   let checkoutOpen = false, pushed = false, savedY = 0;
   function ensureViews() {
     if (!document.getElementById('tripView')) root.innerHTML = '<div id="tripView"></div><div id="checkoutView" hidden></div>';
   }
   function showCheckout(push) {
-    if (!window.FE_BOOKING || !window.FE_BOOKING.begin) { // Si booking.js est absent : redirection vers la page de contact
+    if (!window.FE_BOOKING || !window.FE_BOOKING.begin) {
       location.href = `contact.html?trip=${encodeURIComponent(st.id)}&type=${st.type}&people=${st.people}${st.date ? '&date=' + st.date : ''}`;
       return;
     }
@@ -316,7 +306,6 @@
     else if (checkoutOpen) { pushed = false; showTrip(); }
   });
 
-  // ── SEO : titre, description, balises sociales, données structurées ──
   function setMeta(id, d, cat) {
     document.title = `${d.title} | Funny Excursions`;
     const desc = d.description.length > 155 ? d.description.slice(0, 154).replace(/\s+\S*$/, '') + '…' : d.description;
@@ -325,7 +314,7 @@
       if (!el && make) { el = document.createElement(make.tag); Object.keys(make.attrs).forEach((k) => el.setAttribute(k, make.attrs[k])); document.head.appendChild(el); }
       if (el) el.setAttribute(attr, val);
     };
-    const url = `${SITE}fr/trip.html?id=${encodeURIComponent(id)}`;
+    const url = `${SITE}trip.html?id=${encodeURIComponent(id)}`;
     set('meta[name="description"]', 'content', desc);
     set('meta[property="og:title"]', 'content', document.title);
     set('meta[property="og:description"]', 'content', desc);
@@ -334,11 +323,12 @@
     set('link[rel="canonical"]', 'href', url, { tag: 'link', attrs: { rel: 'canonical' } });
 
     const cur = FE.base || 'USD';
+    const minP = getMinPeople(d);
     const offer = (name, price, perPerson) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
-      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: MIN_PEOPLE } } : {});
+      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: minP } } : {});
     const offers = isActivity(d)
       ? [offer('Par personne', d.pricing.person, true)]
-      : [offer('Privé (prix par trajet)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('Groupe (prix par personne)', d.pricing.group.amount, true)] : []);
+      : [offer('Privé (prix par voyage)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('Groupe (prix par personne)', d.pricing.group.amount, true)] : []);
     const ld = [{
       '@context': 'https://schema.org', '@type': 'TouristTrip', name: d.title, description: d.description, image: SITE + d.image,
       touristType: isActivity(d) ? undefined : (hasGroup(d) ? ['Privé', 'Groupe'] : ['Privé']),
@@ -346,8 +336,8 @@
       offers,
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + 'fr/index.html' },
-        { '@type': 'ListItem', position: 2, name: cat.name, item: SITE + 'fr/' + cat.href },
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE },
+        { '@type': 'ListItem', position: 2, name: cat.name, item: SITE + cat.href },
         { '@type': 'ListItem', position: 3, name: d.title },
       ],
     }];
@@ -357,14 +347,13 @@
     document.head.appendChild(s);
   }
 
-  // ── pages ──
   function renderNotFound() {
     root.innerHTML = `<div class="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
       <h1 class="font-display text-4xl font-bold tracking-tight">Nous n'avons pas trouvé ce voyage</h1>
       <p class="mt-3 text-lg text-slate2">Le lien est peut-être incomplet. Choisissez un voyage dans nos listes.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="excursions.html" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-600">Excursions d'une journée</a>
-        <a href="desert-tours.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink hover:bg-sun-600">Circuits dans le désert</a>
+        <a href="excursions.html" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-600">Excursions</a>
+        <a href="desert-tours.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink hover:bg-sun-600">Circuits désert</a>
         <a href="activities.html" class="rounded-full px-7 py-3.5 font-semibold ring-2 ring-ink/15 hover:bg-mist">Activités</a>
       </div></div>`;
   }
@@ -378,7 +367,7 @@
       st.id = id;
       st.type = FP.safeType(d, params.get('type') || (readStore('fe_mode') === 'group' ? 'group' : 'private'));
       st.transport = FP.safeTransport(d, params.get('transport'));
-      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10));
+      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10), d);
       st.date = params.get('date') || '';
       st.children = Math.min(MAX_PEOPLE, Math.max(0, parseInt(params.get('children'), 10) || 0));
       setMeta(id, d, cat);
@@ -391,7 +380,7 @@
       <section class="relative overflow-hidden bg-white">
         ${sun}
         <div class="relative mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-          <nav aria-label="Fil d'Ariane" class="text-sm text-slate2"><a href="fr/index.html" class="hover:underline">Accueil</a> / <a href="fr/${cat.href}" class="hover:underline">${esc(cat.name)}</a></nav>
+          <nav aria-label="Fil d'Ariane" class="text-sm text-slate2"><a href="index.html" class="hover:underline">Accueil</a> / <a href="${cat.href}" class="hover:underline">${esc(cat.name)}</a></nav>
           <div class="mt-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
             <h1 class="max-w-4xl text-balance font-display text-3xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl">${esc(d.title)}</h1>
             <button type="button" id="shareBtn" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-line transition-colors hover:ring-ink">${ICON.share}<span id="shareLabel">Partager</span></button>
@@ -430,7 +419,7 @@
             </section>
 
             <section class="on-dark zellige mt-12 flex flex-col gap-5 rounded-3xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-              <div><h2 class="font-display text-xl font-bold">Des questions sur ce voyage ?</h2><p class="mt-1 text-white/70">Nous répondons sur WhatsApp, de jour comme de nuit.</p></div>
+              <div><h2 class="font-display text-xl font-bold">Des questions sur ce voyage ?</h2><p class="mt-1 text-white/70">Nous répondons sur WhatsApp, jour et nuit.</p></div>
               <a href="https://wa.me/${WA}?text=${encodeURIComponent('Bonjour ! J\'ai une question concernant "' + d.title + '".')}" target="_blank" rel="noopener" class="shrink-0 rounded-full bg-sun px-7 py-3.5 text-center font-semibold text-ink transition-colors hover:bg-sun-600">Discuter avec nous</a>
             </section>
           </div>
@@ -442,8 +431,8 @@
       <section class="bg-mist" aria-labelledby="more-h">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="more-h" class="font-display text-3xl font-bold tracking-tight">Plus de ${esc(cat.name.toLowerCase())} au départ de Marrakech</h2>
-            <a href="fr/${cat.href}" class="font-semibold text-brand underline underline-offset-4 hover:text-brand-600">Tout voir</a>
+            <h2 id="more-h" class="font-display text-3xl font-bold tracking-tight">Plus de ${esc(cat.name.toLowerCase())} depuis Marrakech</h2>
+            <a href="${cat.href}" class="font-semibold text-brand underline underline-offset-4 hover:text-brand-600">Tout voir</a>
           </div>
           <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">${relatedCards(id, cat)}</div>
         </div>
@@ -459,7 +448,6 @@
     if (keep) window.scrollTo(0, scrollY);
     animate = false;
 
-    // Masquer la barre téléphonique lorsque le ticket lui-même est à l'écran
     const bar = document.getElementById('mobileBar'), book = document.getElementById('book');
     if (bar && book && 'IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
@@ -468,7 +456,6 @@
     }
   }
 
-  // ── événements ──
   document.addEventListener('click', (e) => {
     if (!st.id) return;
     const op = e.target.closest('[data-opt]');
@@ -481,7 +468,8 @@
     if (kk) { st.children = Math.min(MAX_PEOPLE, Math.max(0, st.children + parseInt(kk.dataset.kids, 10))); updateBooking(); return; }
     const pp = e.target.closest('[data-people]');
     if (pp) {
-      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10));
+      const d = D[st.id];
+      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10), d);
       writeStore('fe_people', String(st.people));
       updateBooking();
       return;
@@ -503,7 +491,6 @@
     if (checkoutOpen && window.FE_BOOKING) window.FE_BOOKING.refresh();
   });
 
-  // ── démarrage ──
   const id = params.get('id') || decodeURIComponent(location.hash.slice(1));
   if (root) {
     if (id) { render(id); if (location.hash === '#checkout' && D[id]) showCheckout(false); }

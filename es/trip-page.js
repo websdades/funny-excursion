@@ -1,5 +1,4 @@
 // Página de producto dinámica única — trip.html?id=essaouira&type=group&people=2&date=2026-12-01
-// Renderiza todos los detalles con la tarjeta de reserva al lado. Sin archivos HTML individuales por producto.
 (function () {
   'use strict';
 
@@ -8,11 +7,10 @@
   const SITE = 'https://funny-excursions.com/';
 
   const MODES = {
-    private: { label: 'Privado', blurb: 'Tu propio vehículo y conductor-guía. Tú marcas el ritmo. Un precio fijo para todo el viaje.' },
-    group: { label: 'En grupo', blurb: 'Comparte el viaje con otros viajeros. El precio es por persona.' },
+    private: { label: 'Privado', blurb: 'Su propio vehículo y chófer-guía. Usted marca el ritmo. Un precio para todo el viaje.' },
+    group: { label: 'Grupo', blurb: 'Comparta el viaje con otros viajeros. El precio es por persona.' },
   };
 
-  // Mismo orden que en las páginas de listados (usado para migas de pan y "más viajes")
   const LISTS = {
     excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
     tours: ['ouarzazate2', 'zagora2', 'merzouga3', 'fes4', 'chegaga5'],
@@ -20,18 +18,20 @@
   };
   const CATS = {
     excursions: { name: 'Excursiones', href: 'excursions.html' },
-    tours: { name: 'Rutas por el desierto', href: 'desert-tours.html' },
+    tours: { name: 'Tours por el desierto', href: 'desert-tours.html' },
     activities: { name: 'Actividades', href: 'activities.html' },
   };
 
-  // ── Funciones auxiliares ──
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FP = window.FE_PRICING; // pricing.js: cómo se calcula el precio de cada producto
+  const FP = window.FE_PRICING; 
   const hasGroup = (d) => FP.hasGroup(d);
   const isActivity = (d) => FP.kind(d) === 'activity';
-  // Cada viaje, actividad y tour requiere al menos 2 viajeros
-  const MIN_PEOPLE = 2, MAX_PEOPLE = 20;
-  const clampPeople = (n) => Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, n || MIN_PEOPLE));
+  
+  // Mínimo de personas: 1 para actividades, 2 para excursiones y tours
+  const getMinPeople = (d) => (isActivity(d) ? 1 : 2);
+  const MAX_PEOPLE = 20;
+  const clampPeople = (n, d) => Math.min(MAX_PEOPLE, Math.max(getMinPeople(d), n || getMinPeople(d)));
+
   const today = () => {
     const t = new Date();
     return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
@@ -42,17 +42,15 @@
   };
   const readStore = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const writeStore = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  // Los precios provienen de la hoja en una sola moneda; currency.js los muestra en la moneda del visitante
+  
   const FE = window.FE_CURRENCY || {
     code: 'USD', isBase: true,
     toLocal: (u) => Math.round(u), format: (n) => '$' + Math.round(n), price: (u) => '$' + Math.round(u),
     diff: (a, b) => '$' + Math.round(a - b), usd: (n) => '$' + Math.round(n),
   };
-  let animate = true; // La animación de entrada se reproduce una vez, no de nuevo cuando cambia la moneda
-  // Las actividades no tienen opción Privado/Grupal, por lo que su enlace no incluye "type"
+  let animate = true; 
   const tripUrl = (id, type) => `trip.html?id=${encodeURIComponent(id)}` + (FP.kind(D[id]) === 'trip' ? `&type=${type}` : '');
 
-  // ── Iconos ──
   const ic = (paths, cls) => `<svg class="${cls || 'h-5 w-5'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const ICON = {
     clock: ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
@@ -67,7 +65,6 @@
     wa: '<svg class="h-5 w-5 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
   };
 
-  // Rayos de sol del logotipo, colocados discretamente detrás del título
   const sun = (() => {
     let rays = '';
     for (let i = 0; i < 16; i++) {
@@ -77,22 +74,18 @@
     return `<svg viewBox="0 0 400 400" class="pointer-events-none absolute -right-20 -top-24 hidden w-72 opacity-90 sm:block lg:right-8 lg:w-80" aria-hidden="true"><g stroke="#F8B810" stroke-width="13" stroke-linecap="round">${rays}</g><circle cx="200" cy="200" r="74" fill="#F8B810"/></svg>`;
   })();
 
-  // Si falta una imagen local, usar la copia de WordPress
   document.addEventListener('error', (e) => {
     const t = e.target;
     if (t && t.tagName === 'IMG' && t.dataset.fallback && !t.dataset.tried) { t.dataset.tried = '1'; t.src = t.dataset.fallback; }
   }, true);
 
-  // ── Estado ──
   const params = new URLSearchParams(location.search);
-  const st = { id: '', type: 'private', people: 2, children: 0, transport: '', date: '' }; // people = adultos
+  const st = { id: '', type: 'private', people: 2, children: 0, transport: '', date: '' }; 
   const root = document.getElementById('trip-root');
 
-  // ── Componentes de construcción ──
   const img = (d, cls, eager) =>
     `<img src="${esc(d.image)}" data-fallback="${esc(d.wpFallback || '')}" alt="${esc(d.title)}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
-  // Viajes: la opción Privado / Grupo, cada una con su propio precio y formato
   function tile(type, d) {
     const h = FP.headlineText(d, type);
     return `<button type="button" class="mode-tile compact" data-opt="${type}" data-v="${type}" aria-pressed="${st.type === type}">
@@ -101,26 +94,25 @@
       <span class="text-xs text-slate2">${h.per}</span></button>`;
   }
 
-  // Actividades: ¿cómo deseas llegar? (gratis / recogida en grupo / transporte privado / contáctanos)
   function transportBlock(d) {
     const t = d.pricing.transport || { type: 'none' };
     if (t.type === 'free') {
-      return `<div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><span class="font-semibold">Transporte</span><span class="font-semibold">Gratuito</span></div>`;
+      return `<div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><span class="font-semibold">Transport</span><span class="font-semibold">Gratis</span></div>`;
     }
     if (t.type === 'contact') {
-      return `<div class="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm"><p class="font-semibold">Transporte</p><p class="mt-0.5 text-slate2">No incluido en el precio. Contáctanos y lo organizaremos.</p></div>`;
+      return `<div class="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm"><p class="font-semibold">Transporte</p><p class="mt-0.5 text-slate2">No incluido en el precio. Contáctenos para organizarlo.</p></div>`;
     }
     if (t.type !== 'options') return '';
     const choices = FP.transportChoices(d).map((c) => {
       const amount = FE.format(FE.toLocal(c.base));
-      const price = c.key === 'none' ? 'Sin cargo' : `+${c.from ? 'desde ' : ''}${amount}`;
+      const price = c.key === 'none' ? 'Gratis' : `+${c.from ? 'desde ' : ''}${amount}`;
       const per = c.key === 'none' ? '' : ` <span class="font-sans text-xs font-normal text-slate2">${c.per === 'person' ? 'por persona' : 'por viaje'}</span>`;
       return `<button type="button" class="mode-tile compact w-full" data-transport="${c.key}" data-v="private" aria-pressed="${st.transport === c.key}">
         <span class="t">${c.label}</span>
         <span class="font-display text-xl font-bold leading-none text-ink">${esc(price)}${per}</span>
         <span class="text-xs text-slate2">${esc(c.desc)}</span></button>`;
     }).join('');
-    return `<p id="transportLabel" class="mt-5 text-sm font-semibold">¿Cómo quieres llegar?</p>
+    return `<p id="transportLabel" class="mt-5 text-sm font-semibold">¿Cómo desea llegar?</p>
       <div class="mt-2 grid gap-2" role="group" aria-labelledby="transportLabel">${choices}</div>`;
   }
 
@@ -137,17 +129,18 @@
 
   function ticket(d) {
     const act = isActivity(d);
-    const intro = act ? 'El precio es por persona.' : (hasGroup(d) ? '¿Cómo deseas viajar?' : 'Este viaje se realiza en formato privado.');
+    const minP = getMinPeople(d);
+    const intro = act ? 'El precio es por persona.' : (hasGroup(d) ? '¿Cómo desea viajar?' : 'Este viaje se realiza de forma privada.');
     const choose = act
       ? transportBlock(d)
       : `<div class="mt-4 grid ${hasGroup(d) ? 'grid-cols-2' : 'grid-cols-1'} gap-3" role="group" aria-labelledby="travelStyleLabel">${tile('private', d)}${hasGroup(d) ? tile('group', d) : ''}</div>
         <p class="mt-3 min-h-[2.5rem] text-sm leading-snug text-slate2"><span class="p-private">${MODES.private.blurb}</span><span class="p-group">${MODES.group.blurb}</span></p>`;
     return `<div id="book" class="ticket ${animate ? 'rise' : ''} scroll-mt-24" style="--d:.15s" role="region" aria-label="Reservar este viaje">
       <div class="ticket-top bg-white p-6 pb-8 sm:p-7 sm:pb-9">
-        <h2 class="font-display text-2xl font-bold tracking-tight">Reserva este viaje</h2>
+        <h2 class="font-display text-2xl font-bold tracking-tight">Reservar</h2>
         <p class="mt-1 text-sm text-slate2" id="travelStyleLabel">${intro}</p>
         ${choose}
-        ${stepper('Adultos', `Mínimo ${MIN_PEOPLE}`, 'data-people', 'pCount', st.people, 'Menos adultos', 'Más adultos', act ? 5 : 4)}
+        ${stepper('Adultos', `Mínimo ${minP}`, 'data-people', 'pCount', st.people, 'Menos adultos', 'Más adultos', act ? 5 : 4)}
         ${stepper('Niños', 'Opcional', 'data-kids', 'kCount', st.children, 'Menos niños', 'Más niños', 3)}
         <label class="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
           <span class="text-sm font-semibold">Fecha</span>
@@ -164,8 +157,8 @@
         <div id="quoteNotes" class="mt-3 space-y-1 text-xs leading-relaxed text-slate2"></div>
         <button type="button" id="bReq" class="cta-mode mt-5 block w-full rounded-full px-6 py-4 text-center font-semibold">Reservar viaje privado</button>
         <a id="bWa" href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-center font-semibold ring-2 ring-ink/10 transition-colors hover:ring-ink/30">${ICON.wa} Reservar por WhatsApp</a>
-        <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Los precios se convierten a una tasa aproximada. Confirmaremos el importe final contigo.</p>
-        <p class="mt-4 text-center text-xs leading-relaxed text-slate2">Sin pago online. Primero confirmamos los detalles contigo.</p>
+        <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Los precios se convierten a un tipo de cambio aproximado. Confirmamos el importe final con usted.</p>
+        <p class="mt-4 text-center text-xs leading-relaxed text-slate2">Sin pago online. Confirmamos los detalles con usted primero.</p>
       </div>
     </div>`;
   }
@@ -173,12 +166,12 @@
   function facts(d) {
     const t = (d.pricing && d.pricing.transport) || { type: 'none' };
     const last = isActivity(d)
-      ? [ICON.car, 'Transporte', { free: 'Gratuito', options: 'Recogida en grupo o privada', contact: 'Bajo petición', none: 'Consúltanos' }[t.type]]
-      : [ICON.users, 'Tipo de viaje', hasGroup(d) ? 'Privado o en grupo' : 'Solo privado'];
+      ? [ICON.car, 'Transporte', { free: 'Gratis', options: 'Recogida en grupo o privada', contact: 'Bajo petición', none: 'Consúltenos' }[t.type]]
+      : [ICON.users, 'Estilo de viaje', hasGroup(d) ? 'Privado o en grupo' : 'Solo privado'];
     const rows = [
       [ICON.clock, 'Duración', d.duration],
-      [ICON.pin, 'Distancia', d.distance],
-      [ICON.cal, 'Salidas', /every day/i.test(d.tag || '') ? 'Todos los días' : 'Consúltanos fechas'],
+      [ICON.pin, 'Lugar', d.distance],
+      [ICON.cal, 'Salidas', /every day/i.test(d.tag || '') ? 'Todos los días' : 'Consúltenos las fechas'],
       last,
     ];
     return `<dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 rounded-2xl bg-mist p-5 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-line sm:p-0">${rows.map((r) =>
@@ -207,14 +200,13 @@
     }).join('');
   }
 
-  // Las selecciones actuales según el módulo de precios
   const selection = () => ({ type: st.type, adults: st.people, children: st.children, transport: st.transport });
 
-  // ── Cálculo de reservas y enlaces (mantiene sincronizada la barra de teléfono y la URL) ──
   function updateBooking() {
     const d = D[st.id];
     if (!d) return;
     const act = isActivity(d);
+    const minP = getMinPeople(d);
     const q = FP.quote(d, selection());
     root.dataset.m = st.type;
     root.querySelectorAll('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === st.type)));
@@ -223,7 +215,7 @@
     document.getElementById('kCount').textContent = st.children;
     root.querySelector('[data-kids="-1"]').disabled = st.children <= 0;
     root.querySelector('[data-kids="1"]').disabled = st.children >= MAX_PEOPLE;
-    root.querySelector('[data-people="-1"]').disabled = st.people <= MIN_PEOPLE;
+    root.querySelector('[data-people="-1"]').disabled = st.people <= minP;
     root.querySelector('[data-people="1"]').disabled = st.people >= MAX_PEOPLE;
 
     document.getElementById('quoteLines').innerHTML = q.lines.map((l) =>
@@ -231,7 +223,7 @@
     document.getElementById('bTotal').textContent = q.totalLabel;
     document.getElementById('quoteNotes').innerHTML = q.notes.map((n) => `<p>${esc(n)}</p>`).join('');
 
-    const msg = `¡Hola! Me gustaría reservar "${d.title}" ${q.requestText}${st.date ? ' para el ' + st.date : ''}. Total estimado: ${q.totalFull}.`;
+    const msg = `¡Hola! Me gustaría reservar "${d.title}" ${q.requestText}${st.date ? ' el ' + st.date : ''}. Total estimado: ${q.totalFull}.`;
     document.getElementById('bWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     document.getElementById('bReq').textContent = act ? 'Reservar esta actividad' : (st.type === 'group' ? 'Reservar plaza en grupo' : 'Reservar viaje privado');
 
@@ -244,7 +236,7 @@
     const note = document.getElementById('curNote');
     if (note) note.hidden = FE.isBase;
     root.querySelectorAll('[data-rel]').forEach((a) => { a.href = tripUrl(a.dataset.rel, st.type); });
-    // Mantener las opciones en la barra de direcciones para conservar la selección al recargar o compartir
+    
     const dateInput = document.getElementById('bDate');
     if (dateInput && dateInput.value !== st.date) dateInput.value = st.date;
     try {
@@ -258,13 +250,12 @@
     } catch (e) {}
   }
 
-  // Todo lo que necesita el formulario de reserva (booking.js), en la moneda del visitante
   function bookingDetail() {
     const d = D[st.id];
     const q = FP.quote(d, selection());
     return {
       id: st.id, title: d.title, kind: q.kind, type: q.type, adults: q.adults, children: q.children, transport: q.transport, date: st.date,
-      styleRow: q.kind === 'trip' ? ['Tipo de viaje', q.type === 'group' ? 'En grupo' : 'Privado'] : null,
+      styleRow: q.kind === 'trip' ? ['Estilo de viaje', q.type === 'group' ? 'Grupo' : 'Privado'] : null,
       lines: q.lines, notes: q.notes,
       totalText: q.totalLabel, totalFull: q.totalFull, converted: !FE.isBase,
       whoText: q.whoText, requestText: q.requestText, priceDetails: q.details,
@@ -273,13 +264,12 @@
     };
   }
 
-  // ── Checkout: Ocurre en ESTA misma página. La vista del viaje se cambia por la vista de pago ──
   let checkoutOpen = false, pushed = false, savedY = 0;
   function ensureViews() {
     if (!document.getElementById('tripView')) root.innerHTML = '<div id="tripView"></div><div id="checkoutView" hidden></div>';
   }
   function showCheckout(push) {
-    if (!window.FE_BOOKING || !window.FE_BOOKING.begin) { // Si booking.js no está cargado, redirigir a la página de contacto
+    if (!window.FE_BOOKING || !window.FE_BOOKING.begin) {
       location.href = `contact.html?trip=${encodeURIComponent(st.id)}&type=${st.type}&people=${st.people}${st.date ? '&date=' + st.date : ''}`;
       return;
     }
@@ -290,7 +280,7 @@
     document.getElementById('tripView').hidden = true;
     document.getElementById('checkoutView').hidden = false;
     document.body.classList.remove('has-bar');
-    document.title = `Completa tu reserva | ${D[st.id].title} | Funny Excursions`;
+    document.title = `Complete su reserva | ${D[st.id].title} | Funny Excursions`;
     if (push && location.hash !== '#checkout') {
       try { history.pushState({ fe: 'checkout' }, '', location.pathname + location.search + '#checkout'); pushed = true; } catch (e) {}
     }
@@ -303,11 +293,11 @@
     document.getElementById('checkoutView').hidden = true;
     document.body.classList.add('has-bar');
     document.title = `${D[st.id].title} | Funny Excursions`;
-    updateBooking(); // El ticket muestra cualquier fecha seleccionada en el checkout
+    updateBooking();
     window.scrollTo(0, savedY);
   }
   function leaveCheckout() {
-    if (pushed) { pushed = false; history.back(); } // El botón Atrás del navegador y nuestro enlace hacen lo mismo
+    if (pushed) { pushed = false; history.back(); }
     else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} showTrip(); }
   }
   window.addEventListener('popstate', () => {
@@ -316,7 +306,6 @@
     else if (checkoutOpen) { pushed = false; showTrip(); }
   });
 
-  // ── SEO: Título, descripción, etiquetas sociales, datos estructurados ──
   function setMeta(id, d, cat) {
     document.title = `${d.title} | Funny Excursions`;
     const desc = d.description.length > 155 ? d.description.slice(0, 154).replace(/\s+\S*$/, '') + '…' : d.description;
@@ -325,7 +314,7 @@
       if (!el && make) { el = document.createElement(make.tag); Object.keys(make.attrs).forEach((k) => el.setAttribute(k, make.attrs[k])); document.head.appendChild(el); }
       if (el) el.setAttribute(attr, val);
     };
-    const url = `${SITE}es/trip.html?id=${encodeURIComponent(id)}`;
+    const url = `${SITE}trip.html?id=${encodeURIComponent(id)}`;
     set('meta[name="description"]', 'content', desc);
     set('meta[property="og:title"]', 'content', document.title);
     set('meta[property="og:description"]', 'content', desc);
@@ -334,20 +323,21 @@
     set('link[rel="canonical"]', 'href', url, { tag: 'link', attrs: { rel: 'canonical' } });
 
     const cur = FE.base || 'USD';
+    const minP = getMinPeople(d);
     const offer = (name, price, perPerson) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
-      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: MIN_PEOPLE } } : {});
+      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: minP } } : {});
     const offers = isActivity(d)
       ? [offer('Por persona', d.pricing.person, true)]
-      : [offer('Privado (precio por viaje)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('En grupo (precio por persona)', d.pricing.group.amount, true)] : []);
+      : [offer('Privado (precio por viaje)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('Grupo (precio por persona)', d.pricing.group.amount, true)] : []);
     const ld = [{
       '@context': 'https://schema.org', '@type': 'TouristTrip', name: d.title, description: d.description, image: SITE + d.image,
-      touristType: isActivity(d) ? undefined : (hasGroup(d) ? ['Privado', 'En grupo'] : ['Privado']),
+      touristType: isActivity(d) ? undefined : (hasGroup(d) ? ['Privado', 'Grupo'] : ['Privado']),
       provider: { '@type': 'TravelAgency', name: 'Funny Excursions', url: SITE, telephone: '+212632902094' },
       offers,
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE + 'es/' },
-        { '@type': 'ListItem', position: 2, name: cat.name, item: SITE + 'es/' + cat.href },
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE },
+        { '@type': 'ListItem', position: 2, name: cat.name, item: SITE + cat.href },
         { '@type': 'ListItem', position: 3, name: d.title },
       ],
     }];
@@ -357,14 +347,13 @@
     document.head.appendChild(s);
   }
 
-  // ── Páginas de error y renderizado ──
   function renderNotFound() {
     root.innerHTML = `<div class="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
       <h1 class="font-display text-4xl font-bold tracking-tight">No pudimos encontrar ese viaje</h1>
-      <p class="mt-3 text-lg text-slate2">Es posible que el enlace esté incompleto. Elige un viaje desde nuestras listas.</p>
+      <p class="mt-3 text-lg text-slate2">El enlace puede estar incompleto. Elija un viaje de nuestras listas.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="excursions.html" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-600">Excursiones</a>
-        <a href="desert-tours.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink hover:bg-sun-600">Rutas por el desierto</a>
+        <a href="desert-tours.html" class="rounded-full bg-sun px-7 py-3.5 font-semibold text-ink hover:bg-sun-600">Tours por el desierto</a>
         <a href="activities.html" class="rounded-full px-7 py-3.5 font-semibold ring-2 ring-ink/15 hover:bg-mist">Actividades</a>
       </div></div>`;
   }
@@ -378,7 +367,7 @@
       st.id = id;
       st.type = FP.safeType(d, params.get('type') || (readStore('fe_mode') === 'group' ? 'group' : 'private'));
       st.transport = FP.safeTransport(d, params.get('transport'));
-      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10));
+      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10), d);
       st.date = params.get('date') || '';
       st.children = Math.min(MAX_PEOPLE, Math.max(0, parseInt(params.get('children'), 10) || 0));
       setMeta(id, d, cat);
@@ -408,12 +397,12 @@
             ${facts(d)}
 
             <section class="mt-12" aria-labelledby="about-h">
-              <h2 id="about-h" class="font-display text-2xl font-bold tracking-tight">Sobre este viaje</h2>
+              <h2 id="about-h" class="font-display text-2xl font-bold tracking-tight">Acerca de este viaje</h2>
               <p class="mt-4 max-w-[66ch] text-lg leading-relaxed text-ink/80">${esc(d.description)}</p>
             </section>
 
             <section class="mt-12" aria-labelledby="hl-h">
-              <h2 id="hl-h" class="font-display text-2xl font-bold tracking-tight">Puntos destacados</h2>
+              <h2 id="hl-h" class="font-display text-2xl font-bold tracking-tight">Lo más destacado</h2>
               <ul class="mt-4 divide-y divide-line border-y border-line">${(d.highlights || []).map((h) =>
                 `<li class="flex gap-4 py-4 text-lg leading-snug"><span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sun-50 text-sun-600">${ICON.star}</span><span>${esc(h)}</span></li>`).join('')}</ul>
             </section>
@@ -430,7 +419,7 @@
             </section>
 
             <section class="on-dark zellige mt-12 flex flex-col gap-5 rounded-3xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-              <div><h2 class="font-display text-xl font-bold">¿Tienes dudas sobre este viaje?</h2><p class="mt-1 text-white/70">Respondemos por WhatsApp, día y noche.</p></div>
+              <div><h2 class="font-display text-xl font-bold">¿Tiene preguntas sobre este viaje?</h2><p class="mt-1 text-white/70">Respondemos por WhatsApp, día y noche.</p></div>
               <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola! Tengo una pregunta sobre "' + d.title + '".')}" target="_blank" rel="noopener" class="shrink-0 rounded-full bg-sun px-7 py-3.5 text-center font-semibold text-ink transition-colors hover:bg-sun-600">Chatear con nosotros</a>
             </section>
           </div>
@@ -459,7 +448,6 @@
     if (keep) window.scrollTo(0, scrollY);
     animate = false;
 
-    // Ocultar la barra de teléfono mientras el ticket esté visible en pantalla
     const bar = document.getElementById('mobileBar'), book = document.getElementById('book');
     if (bar && book && 'IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
@@ -468,7 +456,6 @@
     }
   }
 
-  // ── Eventos ──
   document.addEventListener('click', (e) => {
     if (!st.id) return;
     const op = e.target.closest('[data-opt]');
@@ -481,7 +468,8 @@
     if (kk) { st.children = Math.min(MAX_PEOPLE, Math.max(0, st.children + parseInt(kk.dataset.kids, 10))); updateBooking(); return; }
     const pp = e.target.closest('[data-people]');
     if (pp) {
-      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10));
+      const d = D[st.id];
+      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10), d);
       writeStore('fe_people', String(st.people));
       updateBooking();
       return;
@@ -503,7 +491,6 @@
     if (checkoutOpen && window.FE_BOOKING) window.FE_BOOKING.refresh();
   });
 
-  // ── Inicio ──
   const id = params.get('id') || decodeURIComponent(location.hash.slice(1));
   if (root) {
     if (id) { render(id); if (location.hash === '#checkout' && D[id]) showCheckout(false); }

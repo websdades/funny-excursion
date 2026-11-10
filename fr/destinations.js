@@ -15,7 +15,7 @@ const destData = {
     title: "Excursion d'une journée à Essaouira (Mogador)",
     tag: "1 Jour · Tous les jours · Visite privée",
     pricing: {
-      private: { amount: 120, per: 'trajet' },
+      private: { amount: 60, per: 'trajet' },
       group: { amount: 15, per: 'personne' },
     },
     duration: "8–9 heures",

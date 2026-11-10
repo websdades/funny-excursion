@@ -15,7 +15,7 @@ const destData = {
     title: "Excursión de un día a Essaouira Mogador",
     tag: "1 Día · Todos los días · Tour Privado",
     pricing: {
-      private: { amount: 120, per: 'trip' },
+      private: { amount: 60, per: 'trip' },
       group: { amount: 15, per: 'person' },
     },
     duration: "8–9 horas",
