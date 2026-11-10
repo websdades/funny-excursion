@@ -34,6 +34,7 @@ const destData = {
       "Chauffeur professionnel parlant anglais/français",
       "Prise en charge et retour à l'hôtel/riad à Marrakech",
       "Temps libre pour explorer à votre rythme",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: [
       "Déjeuner et boissons",
@@ -67,6 +68,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Randonnée guidée vers les cascades",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
   },
@@ -96,6 +98,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Promenades guidées dans les villages",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: [
       "Déjeuner et boissons",
@@ -130,6 +133,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Marche guidée dans le village d'Imlil",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
   },
@@ -159,6 +163,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Visite guidée de la kasbah",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: [
       "Déjeuner et boissons",
@@ -193,6 +198,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Marche guidée vers les cascades",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: [
       "Déjeuner et boissons",
@@ -227,6 +233,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Temps libre pour profiter de la plage et du souk",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
   },
@@ -256,6 +263,7 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Frais d'entrée aux jardins",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: [
       "Déjeuner et boissons",
@@ -292,6 +300,7 @@ const destData = {
       "Balade à dromadaire (45 min)",
       "Location de quad (1 heure)",
       "Déjeuner berbère au campement",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
     notIncluded: [
       "Boissons pendant le déjeuner",

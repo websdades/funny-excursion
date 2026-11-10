@@ -34,6 +34,7 @@ const destData = {
       "Conductor profesional de habla hispana/inglesa",
       "Recogida y regreso en tu hotel o riad en Marrakech",
       "Tiempo libre para explorar a tu ritmo",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: [
       "Almuerzo y bebidas",
@@ -67,6 +68,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Excursión guiada a las cascadas",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
   },
@@ -96,6 +98,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseos guiados por los pueblos",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: [
       "Almuerzo y bebidas",
@@ -130,6 +133,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseo guiado por el pueblo de Imlil",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
   },
@@ -159,6 +163,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseo guiado por la kasbah",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: [
       "Almuerzo y bebidas",
@@ -193,6 +198,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseo guiado a las cascadas",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: [
       "Almuerzo y bebidas",
@@ -227,6 +233,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Tiempo libre para explorar la playa y el zoco",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
   },
@@ -256,6 +263,7 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Entradas a los jardines",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: [
       "Almuerzo y bebidas",
@@ -292,6 +300,7 @@ const destData = {
       "Paseo en camello (45 min)",
       "Ruta en quad (1 hora)",
       "Almuerzo bereber en el campamento",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
     notIncluded: [
       "Bebidas durante el almuerzo",
