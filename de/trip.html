@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reisedetails | Funny Ausflüge</title>
+<meta name="description" content="Buchen Sie Ihre Tagestour, Wüstentour oder Aktivität ab Marrakesch mit Funny Ausflüge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funny-excursions.com/de/trip.html">
+<meta property="og:title" content="Reisedetails | Funny Ausflüge">
+<meta property="og:description" content="Buchen Sie Ihre Tagestour, Wüstentour oder Aktivität ab Marrakesch mit Funny Ausflüge.">
+<meta property="og:locale" content="de_DE">
+<link rel="canonical" href="https://funny-excursions.com/de/trip.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tw-config.js"></script>
+<link rel="stylesheet" href="../site.css">
+
+<!-- Leaflet & GeoSearch CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.8.0/dist/geosearch.css" />
+
+<link rel="alternate" hreflang="en" href="https://funny-excursions.com/trip.html" />
+<link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/trip.html" />
+<link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/trip.html" />
+<link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/trip.html" />
+<link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/" />
+</head>
+<body class="bg-white">
+<a href="#main-content" class="sr-only z-50 rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Zum Hauptinhalt springen</a>
+<div id="site-header" class="h-16"></div>
+
+<main id="main-content">
+  <div id="trip-root">
+    <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8" role="status" aria-label="Reisedetails werden geladen">
+      <div class="h-4 w-44 animate-pulse rounded bg-mist"></div>
+      <div class="mt-5 h-10 w-full max-w-2xl animate-pulse rounded-xl bg-mist sm:h-14"></div>
+      <div class="mt-10 grid gap-10 pb-16 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <div class="aspect-[16/10] animate-pulse rounded-3xl bg-mist"></div>
+          <div class="mt-6 h-24 animate-pulse rounded-2xl bg-mist"></div>
+          <div class="mt-10 space-y-3"><div class="h-4 w-full animate-pulse rounded bg-mist"></div><div class="h-4 w-11/12 animate-pulse rounded bg-mist"></div><div class="h-4 w-9/12 animate-pulse rounded bg-mist"></div></div>
+        </div>
+        <div class="lg:col-span-5"><div class="h-[36rem] animate-pulse rounded-[1.75rem] bg-mist"></div></div>
+      </div>
+    </div>
+    <noscript><p class="px-4 pb-16 text-center text-lg text-slate2">Bitte aktivieren Sie JavaScript, um dieses Reiseangebot anzusehen, oder <a href="contact.html" class="font-semibold text-brand underline">kontaktieren Sie uns</a> für eine Buchung.</p></noscript>
+  </div>
+</main>
+
+<section class="bg-mist" aria-labelledby="nl-title">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+    <div>
+      <h2 id="nl-title" class="font-display text-3xl font-bold tracking-tight text-ink">Reisetipps und saisonale Angebote für Marokko</h2>
+      <p class="mt-3 max-w-md text-slate2">Einmal im Monat: Die besten Reisezeiten, praktische Packtipps und exklusive Preisvorteile für unsere Wüstentouren.</p>
+    </div>
+    <div>
+      <form class="newsletter-form flex flex-col gap-3 sm:flex-row" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="hidden"><label>Dieses Feld leer lassen: <input name="bot-field"></label></p>
+        <label class="sr-only" for="nl-email">E-Mail-Adresse</label>
+        <input id="nl-email" type="email" name="email" required placeholder="ihre@email.de" class="min-w-0 flex-1 rounded-full border border-line bg-white px-5 py-3.5 text-ink placeholder:text-slate2/70">
+        <button type="submit" class="rounded-full bg-ink px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand disabled:opacity-60">Abonnieren</button>
+      </form>
+      <p class="newsletter-status mt-3 text-sm" role="status" aria-live="polite"></p>
+      <p class="mt-2 text-sm text-slate2">Wir respektieren Ihre Privatsphäre. Abmeldung jederzeit möglich. <a href="privacy.html" class="underline underline-offset-2">Datenschutzerklärung</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="destinations.js"></script>
+<script src="currency.js"></script>
+<script src="pricing.js"></script>
+<script src="layout.js"></script>
+<!-- Leaflet & GeoSearch JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-geosearch@3.8.0/dist/bundle.min.js"></script>
+<script src="booking.js"></script>
+<script src="trip-page.js"></script>
+</body>
+</html>

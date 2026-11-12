@@ -13,6 +13,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = (p) => parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0;
   const MIN_TRIP_PEOPLE = 2; // trips, tours and activities (transfers and car rental can be 1)
+  // Activities (priced per person) can be booked by 1 person; trips and tours need 2
+  const minFor = (item) => (item && window.FE_PRICING && window.FE_PRICING.kind(item) === 'activity' ? 1 : MIN_TRIP_PEOPLE);
   const sym = (p) => String(p).replace(/[0-9.,\s]/g, '') || '$';
 
   // Same order as the listing pages
@@ -49,7 +51,7 @@
   const FP = window.FE_PRICING;   // pricing.js: how every product is priced
   const type = d && FP ? FP.safeType(d, params.get('type')) : '';
   const rawPeople = parseInt(params.get('people'), 10) || 0;
-  const people = d ? Math.min(20, Math.max(MIN_TRIP_PEOPLE, rawPeople)) : Math.min(20, Math.max(0, rawPeople));
+  const people = d ? Math.min(20, Math.max(minFor(d), rawPeople)) : Math.min(20, Math.max(0, rawPeople));
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : '';
 
   const today = new Date();
@@ -70,7 +72,7 @@
   let tripCtx = { transport: '', details: '' }; // extra facts about the chosen trip, sent with the request
 
   function applyTrip() {
-    const q = FP.quote(d, { type, adults: people || MIN_TRIP_PEOPLE, children: 0, transport: params.get('transport') });
+    const q = FP.quote(d, { type, adults: people || minFor(d), children: 0, transport: params.get('transport') });
     $('travel_style').value = q.kind === 'trip' ? q.type : '';
     $('estimated_total').value = people ? q.totalFull : '';
     tripCtx = { transport: q.transport, details: people ? q.details : '' };
@@ -106,11 +108,12 @@
     const opt = select.options[select.selectedIndex];
     const isTrip = !!(opt && opt.dataset.id);
     const v = parseInt(peopleInput.value, 10);
-    peopleInput.min = isTrip ? MIN_TRIP_PEOPLE : 1;
-    peopleInput.placeholder = isTrip ? `Minimum ${MIN_TRIP_PEOPLE}` : 'e.g. 2';
-    peopleHint.hidden = !isTrip;
-    peopleInput.setCustomValidity(isTrip && peopleInput.value !== '' && v < MIN_TRIP_PEOPLE
-      ? `Our trips and activities need at least ${MIN_TRIP_PEOPLE} adults.` : '');
+    const minP = isTrip ? minFor(D[opt.dataset.id]) : 1;
+    peopleInput.min = minP;
+    peopleInput.placeholder = isTrip ? `Minimum ${minP}` : 'e.g. 2';
+    peopleHint.hidden = !isTrip || minP < 2;
+    peopleInput.setCustomValidity(isTrip && peopleInput.value !== '' && v < minP
+      ? `Our trips and tours need at least ${minP} adults.` : '');
   }
   select.addEventListener('change', syncPeopleRule);
   peopleInput.addEventListener('input', syncPeopleRule);
@@ -175,7 +178,7 @@
       customer_name: $('name').value.trim(),
       customer_phone: $('phone').value.trim(),
       customer_email: $('email').value.trim(),
-      trip_id: tripChosen && adults >= MIN_TRIP_PEOPLE ? tripChosen : '', // lets the server enforce "at least 2 adults" for trips
+      trip_id: tripChosen && adults >= minFor(D[tripChosen]) ? tripChosen : '', // lets the server enforce "at least 2 adults" for trips
       trip_destination: select.value,
       travel_style: $('travel_style').value,
       booking_date: when ? new Date(when + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
@@ -204,7 +207,7 @@
         submit.textContent = label;
         showError(err.code === 'phone' ? 'Please check your phone number.'
           : err.code === 'email' ? 'Please check your email address.'
-          : err.code === 'min_adults' ? 'Our trips and activities need at least 2 adults.'
+          : err.code === 'min_adults' ? 'Our trips and tours need at least 2 adults.'
           : err.status === 429 ? 'Too many requests right now. Please wait a few minutes, or message us on WhatsApp.'
           : "We couldn't send your message. Please try again, or message us on WhatsApp.");
       });

@@ -59,6 +59,7 @@ function langMenu() {
       '<li role="none"><a href="/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>English</span> <span class="text-slate2">(EN)</span></a></li>' +
       '<li role="none"><a href="/fr/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Français</span> <span class="text-slate2">(FR)</span></a></li>' +
       '<li role="none"><a href="/es/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Español</span> <span class="text-slate2">(ES)</span></a></li>' +
+      '<li role="none"><a href="/de/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Deutsch</span> <span class="text-slate2">(DE)</span></a></li>' +
     '</ul>' +
   '</div>';
 }
@@ -85,6 +86,7 @@ function langMenu() {
                      '<a href="' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">EN</a>' +
                      '<a href="fr/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">FR</a>' +
                      '<a href="es/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">ES</a>' +
+                     '<a href="' + '/de/' + (/\/blogs\//.test(location.pathname) ? 'blog.html' : page) + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">DE</a>' +
                      '</div>') +
       '</div>' +
     '</header>';

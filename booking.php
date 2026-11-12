@@ -145,8 +145,11 @@ if ($customerEmail !== '' && !filter_var($customerEmail, FILTER_VALIDATE_EMAIL))
 }
 $adults = $adults === 0 ? 0 : max(1, min(50, $adults));
 $children = max(0, min(50, $children));
-if ($tripId !== '' && $adults < 2) { // every trip, tour and activity needs at least 2 adults
-    reply(400, ['status' => 'error', 'code' => 'min_adults', 'message' => 'At least 2 adults are required for this trip']);
+// Activities (priced per person) can be booked by a single adult. Keep this list in sync with the per-person items in destinations.js.
+$activityIds = ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute'];
+$minAdults = in_array($tripId, $activityIds, true) ? 1 : 2;
+if ($tripId !== '' && $adults < $minAdults) { // trips and tours need at least 2 adults, activities at least 1
+    reply(400, ['status' => 'error', 'code' => 'min_adults', 'message' => 'At least ' . $minAdults . ' adult(s) required for this trip']);
 }
 if (!in_array($travelStyle, ['private', 'group'], true)) { $travelStyle = ''; }
 $totalCustomers = $adults + $children;

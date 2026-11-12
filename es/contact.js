@@ -9,6 +9,8 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MIN_TRIP_PEOPLE = 2;
+  // Activities (priced per person) can be booked by 1 person; trips and tours need 2
+  const minFor = (item) => (item && window.FE_PRICING && window.FE_PRICING.kind(item) === 'activity' ? 1 : MIN_TRIP_PEOPLE);
 
   const GROUPS = [
     ['Excursiones de un día desde Marrakech', ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay']],
@@ -41,7 +43,7 @@
   const FP = window.FE_PRICING;
   const type = d && FP ? FP.safeType(d, params.get('type')) : '';
   const rawPeople = parseInt(params.get('people'), 10) || 0;
-  const people = d ? Math.min(20, Math.max(MIN_TRIP_PEOPLE, rawPeople)) : Math.min(20, Math.max(0, rawPeople));
+  const people = d ? Math.min(20, Math.max(minFor(d), rawPeople)) : Math.min(20, Math.max(0, rawPeople));
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : '';
 
   const today = new Date();
@@ -62,7 +64,7 @@
   let tripCtx = { transport: '', details: '' };
 
   function applyTrip() {
-    const q = FP.quote(d, { type, adults: people || MIN_TRIP_PEOPLE, children: 0, transport: params.get('transport') });
+    const q = FP.quote(d, { type, adults: people || minFor(d), children: 0, transport: params.get('transport') });
     $('travel_style').value = q.kind === 'trip' ? q.type : '';
     $('estimated_total').value = people ? q.totalFull : '';
     tripCtx = { transport: q.transport, details: people ? q.details : '' };
@@ -97,11 +99,12 @@
     const opt = select.options[select.selectedIndex];
     const isTrip = !!(opt && opt.dataset.id);
     const v = parseInt(peopleInput.value, 10);
-    peopleInput.min = isTrip ? MIN_TRIP_PEOPLE : 1;
-    peopleInput.placeholder = isTrip ? `Mínimo ${MIN_TRIP_PEOPLE}` : 'ej. 2';
-    peopleHint.hidden = !isTrip;
-    peopleInput.setCustomValidity(isTrip && peopleInput.value !== '' && v < MIN_TRIP_PEOPLE
-      ? `Nuestras excursiones y actividades requieren al menos ${MIN_TRIP_PEOPLE} adultos.` : '');
+    const minP = isTrip ? minFor(D[opt.dataset.id]) : 1;
+    peopleInput.min = minP;
+    peopleInput.placeholder = isTrip ? `Mínimo ${minP}` : 'ej. 2';
+    peopleHint.hidden = !isTrip || minP < 2;
+    peopleInput.setCustomValidity(isTrip && peopleInput.value !== '' && v < minP
+      ? `Nuestras excursiones y tours requieren al menos ${minP} adultos.` : '');
   }
   select.addEventListener('change', syncPeopleRule);
   peopleInput.addEventListener('input', syncPeopleRule);
@@ -164,7 +167,7 @@
       customer_name: $('name').value.trim(),
       customer_phone: $('phone').value.trim(),
       customer_email: $('email').value.trim(),
-      trip_id: tripChosen && adults >= MIN_TRIP_PEOPLE ? tripChosen : '',
+      trip_id: tripChosen && adults >= minFor(D[tripChosen]) ? tripChosen : '',
       trip_destination: select.value,
       travel_style: $('travel_style').value,
       booking_date: when ? new Date(when + 'T00:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
@@ -193,7 +196,7 @@
         submit.textContent = label;
         showError(err.code === 'phone' ? 'Por favor, verifica tu número de teléfono.'
           : err.code === 'email' ? 'Por favor, verifica tu correo electrónico.'
-          : err.code === 'min_adults' ? 'Nuestras excursiones requieren al menos 2 adultos.'
+          : err.code === 'min_adults' ? 'Nuestras excursiones y tours requieren al menos 2 adultos.'
           : err.status === 429 ? 'Demasiadas solicitudes por el momento. Espera unos minutos o escríbenos por WhatsApp.'
           : "No se ha podido enviar el mensaje. Inténtalo de nuevo o contáctanos por WhatsApp.");
       });
