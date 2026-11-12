@@ -91,7 +91,7 @@
   var header =
     '<header class="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">' +
       '<nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Principal">' +
-        '<a href="' + prefix + 'index.html" class="flex items-center" aria-label="Funny Excursions — inicio">' +
+        '<a href="index.html" class="flex items-center" aria-label="Funny Excursions — inicio">' +
           '<img src="' + prefix + 'images/logos/admin-ajax.png" alt="Funny Excursions" width="132" height="44" class="h-9 w-auto sm:h-11">' +
         '</a>' +
         '<div class="hidden items-center gap-1 lg:flex">' + NAV.map(function (i) { return navLink(i, false); }).join('') + '</div>' +
