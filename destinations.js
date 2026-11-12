@@ -51,12 +51,13 @@ const destData = {
       "Professional English-speaking driver",
       "Hotel/riad pickup & drop-off in Marrakech",
       "Free time to explore at your own pace",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
     notIncluded: [
       "Lunch & drinks",
       "Personal expenses & souvenirs",
       "Tips (optional)",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
   },
 
@@ -85,9 +86,9 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided trek to the waterfalls",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)","Optional local guide: €30 private or €35 per person in a group"],
   },
 
   troisvallees: {
@@ -115,13 +116,14 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided village walks",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
     notIncluded: [
       "Lunch & drinks",
       "Mule ride (optional, ~$10)",
       "Personal expenses",
       "Tips (optional)",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
   },
 
@@ -150,9 +152,9 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided walk in Imlil village",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)" , "Optional local guide: €30 private or €35 per person in a group",],
   },
 
   aitbenhaddou: {
@@ -180,13 +182,14 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided walk through the kasbah",
-      "Optional local guide: €30 private or €35 per person in a group",
+     
     ],
     notIncluded: [
       "Lunch & drinks",
       "Entrance fees (if any)",
       "Personal expenses",
       "Tips (optional)",
+       "Optional local guide: €30 private or €35 per person in a group",
     ],
   },
 
@@ -215,13 +218,14 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Guided walk to the waterfalls",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
     notIncluded: [
       "Lunch & drinks",
       "Boat ride at base of falls (optional, ~$5)",
       "Personal expenses",
       "Tips (optional)",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
   },
 
@@ -250,9 +254,9 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Free time to explore the beach & souk",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)", "Optional local guide: €30 private or €35 per person in a group",],
   },
 
   safran: {
@@ -280,13 +284,14 @@ const destData = {
       "English-speaking driver/guide",
       "Hotel/riad pickup & drop-off",
       "Garden entrance fees",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
     notIncluded: [
       "Lunch & drinks",
       "Saffron purchases",
       "Personal expenses",
       "Tips (optional)",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
   },
 
@@ -317,12 +322,13 @@ const destData = {
       "Camel ride (45 min)",
       "Quad biking (1 hour)",
       "Berber lunch in desert camp",
-      "Optional local guide: €30 private or €35 per person in a group",
+      
     ],
     notIncluded: [
       "Drinks during lunch",
       "Personal expenses",
       "Tips (optional)",
+      "Optional local guide: €30 private or €35 per person in a group",
     ],
   },
 
@@ -476,43 +482,7 @@ const destData = {
     ],
   },
 
-  chegaga5: {
-    image: "images/chegaga-600x768.webp",
-    wpFallback: WP_BASE + "/2019/08/5-Days-Tour-From-Marrakech-To-Zagora-Erg-Chegaga-Desert-600x768.webp",
-    title: "5 Days · Zagora Erg Chegaga Desert",
-    tag: "5 Days · 4 Nights · Every day · Private Tour",
-    pricing: {
-      private: { amount: 300, per: 'trip' },   // sheet: PRIVATE 300
-      group: { amount: 45, per: 'person' }, // sheet: GROUP 45
-    },
-    duration: "5 Days / 4 Nights",
-    distance: "Marrakech → Erg Chegaga → Marrakech",
-    description:
-      "The most immersive Sahara adventure. Venture deep into the wild Erg Chegaga dunes — larger and more remote than Merzouga. Cross dry lake beds, visit nomad camps, sleep under the stars in a luxury camp, and experience the true silence of the desert.",
-    highlights: [
-      "Cross Tizi nTichka & visit Ait Ben Haddou",
-      "Explore the Draa Valley — Moroccos longest river valley",
-      "Venture into wild Erg Chegaga dunes (300m high)",
-      "Visit a nomad family camp in the desert",
-      "Sleep in a luxury desert camp with private tents",
-      "Sunrise & sunset over the vast dune sea",
-      "Drive across the dry Iriki lake bed",
-    ],
-    includes: [
-      "Private 4x4 vehicle with driver-guide",
-      "4 nights accommodation (2 hotels + 2 desert camps)",
-      "Camel trek in Erg Chegaga",
-      "All dinners & breakfasts as per itinerary",
-      "Hotel/riad pickup & drop-off in Marrakech",
-      
-    ],
-    notIncluded: [
-      "Lunches (all days)",
-      "Drinks",
-      "Entrance fees to monuments",
-      "Tips (optional)",
-    ],
-  },
+
 
   // ═══════════════════════════════════════════
   // ACTIVITIES — CITY (activities.html)

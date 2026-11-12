@@ -34,12 +34,13 @@ const destData = {
       "Chauffeur professionnel parlant anglais/français",
       "Prise en charge et retour à l'hôtel/riad à Marrakech",
       "Temps libre pour explorer à votre rythme",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
     notIncluded: [
       "Déjeuner et boissons",
       "Dépenses personnelles et souvenirs",
       "Pourboires (facultatifs)",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
   },
 
@@ -68,9 +69,9 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Randonnée guidée vers les cascades",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+     
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)" ,  "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",],
   },
 
   troisvallees: {
@@ -98,13 +99,14 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Promenades guidées dans les villages",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
     notIncluded: [
       "Déjeuner et boissons",
       "Balade à mule (en option, ~10$)",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
   },
 
@@ -133,9 +135,9 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Marche guidée dans le village d'Imlil",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)","Guide local en option : 30 € en privé, ou 35 € par personne en groupe",],
   },
 
   aitbenhaddou: {
@@ -163,13 +165,14 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Visite guidée de la kasbah",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
     notIncluded: [
       "Déjeuner et boissons",
       "Frais d'entrée (le cas échéant)",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
   },
 
@@ -198,13 +201,14 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Marche guidée vers les cascades",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
     notIncluded: [
       "Déjeuner et boissons",
       "Balade en bateau au pied des cascades (en option, ~5$)",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
   },
 
@@ -233,9 +237,9 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Temps libre pour profiter de la plage et du souk",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)", "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",],
   },
 
   safran: {
@@ -263,13 +267,14 @@ const destData = {
       "Chauffeur/guide",
       "Prise en charge et retour à l'hôtel/riad",
       "Frais d'entrée aux jardins",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
     notIncluded: [
       "Déjeuner et boissons",
       "Achats de safran",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
   },
 
@@ -300,12 +305,13 @@ const destData = {
       "Balade à dromadaire (45 min)",
       "Location de quad (1 heure)",
       "Déjeuner berbère au campement",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      
     ],
     notIncluded: [
       "Boissons pendant le déjeuner",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
+      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
     ],
   },
 
@@ -456,42 +462,7 @@ const destData = {
     ],
   },
 
-  chegaga5: {
-    image: "images/chegaga-600x768.webp",
-    wpFallback: WP_BASE + "/2019/08/5-Days-Tour-From-Marrakech-To-Zagora-Erg-Chegaga-Desert-600x768.webp",
-    title: "5 Jours · Désert de Zagora et Erg Chegaga",
-    tag: "5 Jours · 4 Nuits · Tous les jours · Visite privée",
-    pricing: {
-      private: { amount: 300, per: 'trajet' },
-      group: { amount: 45, per: 'personne' },
-    },
-    duration: "5 Jours / 4 Nuits",
-    distance: "Marrakech → Erg Chegaga → Marrakech",
-    description:
-      "L'aventure saharienne la plus immersive. Aventurez-vous au cœur des dunes sauvages de l'Erg Chegaga, plus hautes et plus isolées que celles de Merzouga. Traversez des lacs asséchés, visitez des familles nomades et goûtez au véritable silence du désert.",
-    highlights: [
-      "Traversée du Tizi n'Tichka et visite d'Aït Ben Haddou",
-      "Exploration de la vallée du Drâa",
-      "Immersion dans les dunes sauvages de l'Erg Chegaga (300m de haut)",
-      "Visite d'un campement de nomades dans le désert",
-      "Nuit dans un camp de luxe avec tentes privatives",
-      "Lever et coucher du soleil sur la mer de dunes",
-      "Traversée du lit asséché du lac Iriki",
-    ],
-    includes: [
-      "Véhicule 4x4 privé avec chauffeur-guide",
-      "4 nuits d'hébergement (2 hôtels + 2 campements)",
-      "Randonnée à dromadaire à l'Erg Chegaga",
-      "Dîners et petits-déjeuners",
-      "Prise en charge et retour à l'hôtel/riad à Marrakech",
-    ],
-    notIncluded: [
-      "Déjeuners",
-      "Boissons",
-      "Frais d'entrée",
-      "Pourboires (facultatifs)",
-    ],
-  },
+
 
   // ═══════════════════════════════════════════
   // ACTIVITÉS — VILLE (activities.html)

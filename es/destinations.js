@@ -34,12 +34,13 @@ const destData = {
       "Conductor profesional de habla hispana/inglesa",
       "Recogida y regreso en tu hotel o riad en Marrakech",
       "Tiempo libre para explorar a tu ritmo",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
     notIncluded: [
       "Almuerzo y bebidas",
       "Gastos personales y souvenirs",
       "Propinas (opcional)",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
   },
 
@@ -68,9 +69,9 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Excursión guiada a las cascadas",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",],
   },
 
   troisvallees: {
@@ -98,13 +99,14 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseos guiados por los pueblos",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
     notIncluded: [
       "Almuerzo y bebidas",
       "Paseo en mula (opcional, ~$10)",
       "Gastos personales",
       "Propinas (opcional)",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
   },
 
@@ -133,9 +135,9 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseo guiado por el pueblo de Imlil",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",],
   },
 
   aitbenhaddou: {
@@ -163,13 +165,14 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseo guiado por la kasbah",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
     notIncluded: [
       "Almuerzo y bebidas",
       "Entradas (si las hubiera)",
       "Gastos personales",
       "Propinas (opcional)",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
   },
 
@@ -198,13 +201,14 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Paseo guiado a las cascadas",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
     notIncluded: [
       "Almuerzo y bebidas",
       "Paseo en barca en la base de las cascadas (opcional, ~$5)",
       "Gastos personales",
       "Propinas (opcional)",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
   },
 
@@ -233,9 +237,9 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Tiempo libre para explorar la playa y el zoco",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",],
   },
 
   safran: {
@@ -263,13 +267,14 @@ const destData = {
       "Conductor-guía",
       "Recogida y regreso en el hotel o riad",
       "Entradas a los jardines",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
     notIncluded: [
       "Almuerzo y bebidas",
       "Compras de azafrán",
       "Gastos personales",
       "Propinas (opcional)",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
   },
 
@@ -300,12 +305,13 @@ const destData = {
       "Paseo en camello (45 min)",
       "Ruta en quad (1 hora)",
       "Almuerzo bereber en el campamento",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      
     ],
     notIncluded: [
       "Bebidas durante el almuerzo",
       "Gastos personales",
       "Propinas (opcional)",
+      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
     ],
   },
 
@@ -456,42 +462,6 @@ const destData = {
     ],
   },
 
-  chegaga5: {
-    image: "images/chegaga-600x768.webp",
-    wpFallback: WP_BASE + "/2019/08/5-Days-Tour-From-Marrakech-To-Zagora-Erg-Chegaga-Desert-600x768.webp",
-    title: "5 Días · Desierto de Zagora y Erg Chegaga",
-    tag: "5 Días · 4 Noches · Todos los días · Tour Privado",
-    pricing: {
-      private: { amount: 300, per: 'trip' },
-      group: { amount: 45, per: 'person' },
-    },
-    duration: "5 Días / 4 Noches",
-    distance: "Marrakech → Erg Chegaga → Marrakech",
-    description:
-      "La aventura más inmersiva en el Sáhara. Adéntrate en las salvajes dunas de Erg Chegaga, más grandes y remotas que las de Merzouga. Cruza lagos secos, visita campamentos nómadas y experimenta el verdadero silencio del desierto.",
-    highlights: [
-      "Cruza Tizi n'Tichka y visita Ait Ben Haddou",
-      "Explora el Valle del Draa, el río más largo de Marruecos",
-      "Adéntrate en las salvajes dunas de Erg Chegaga (300m de altura)",
-      "Visita un campamento de una familia nómada en el desierto",
-      "Duerme en un campamento de lujo con tiendas privadas",
-      "Amanecer y atardecer sobre el vasto mar de dunas",
-      "Conduce a través del lecho seco del lago Iriki",
-    ],
-    includes: [
-      "Vehículo 4x4 privado con conductor-guía",
-      "4 noches de alojamiento (2 hoteles + 2 campamentos)",
-      "Paseo en camello en Erg Chegaga",
-      "Cenas y desayunos según el itinerario",
-      "Recogida y regreso en el hotel o riad en Marrakech",
-    ],
-    notIncluded: [
-      "Almuerzos (todos los días)",
-      "Bebidas",
-      "Entradas a monumentos",
-      "Propinas (opcional)",
-    ],
-  },
 
   // ═══════════════════════════════════════════
   // ACTIVIDADES — CIUDAD (activities.html)
