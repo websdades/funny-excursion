@@ -30,7 +30,7 @@
     { code: 'USD', name: 'Dollar', symbol: '$', step: 1 },
     { code: 'GBP', name: 'Livre', symbol: '£', step: 1 },
   ];
-  var DEFAULT = 'USD';
+  var DEFAULT = 'EUR';
   var EURO_REGIONS = 'AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK'.split(' ');
 
   var byCode = {};
