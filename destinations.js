@@ -38,7 +38,7 @@ const destData = {
     duration: "8–9 hours",
     distance: "175 km from Marrakech",
     description:
-      "Escape the heat of Marrakech for the cool Atlantic breeze of Essaouira. This laid-back coastal town — once known as Mogador — blends Portuguese, French, and Berber architecture into one of Morocco most charming destinations. Stroll the blue-shuttered streets, watch fishermen haul in the daily catch, and breathe in the fresh ocean air.",
+      "Escape the heat of Marrakech for the cool Atlantic breeze of Essaouira. This laid-back coastal town — once known as Mogador — blends Portuguese, French, and Berber architecture into one of Morocco’s most charming destinations. Stroll the blue-shuttered streets, watch fishermen haul in the daily catch, and breathe in the fresh ocean air.",
     highlights: [
       "Walk the UNESCO-listed medina walls & ramparts",
       "Explore the fishing harbor & enjoy fresh seafood lunch",
@@ -169,9 +169,9 @@ const destData = {
     duration: "10–11 hours",
     distance: "190 km from Marrakech",
     description:
-      "Cross the dramatic Tizi nTichka mountain pass to reach Ait Ben Haddou, Moroccos most famous kasbah and a UNESCO World Heritage site. This ancient fortified village has starred in countless films including Gladiator, Game of Thrones, and Lawrence of Arabia.",
+      "Cross the dramatic Tizi n’Tichka mountain pass to reach Ait Ben Haddou, Morocco’s most famous kasbah and a UNESCO World Heritage site. This ancient fortified village has starred in countless films including Gladiator, Game of Thrones, and Lawrence of Arabia.",
     highlights: [
-      "Cross Tizi nTichka pass (2,260m) in the High Atlas",
+      "Cross Tizi n’Tichka pass (2,260m) in the High Atlas",
       "Explore Ait Ben Haddou UNESCO kasbah on foot",
       "Walk across the ancient stone bridge",
       "Visit a traditional argan oil cooperative",
@@ -205,9 +205,9 @@ const destData = {
     duration: "9–10 hours",
     distance: "160 km from Marrakech",
     description:
-      "The Ouzoud Waterfalls are Moroccos highest and most spectacular cascades, plunging 110 meters into the El-Abid River gorge. Walk down winding paths to the base of the falls, spot Barbary macaques in the wild, and enjoy a riverside lunch surrounded by olive groves.",
+      "The Ouzoud Waterfalls are Morocco’s highest and most spectacular cascades, plunging 110 meters into the El-Abid River gorge. Walk down winding paths to the base of the falls, spot Barbary macaques in the wild, and enjoy a riverside lunch surrounded by olive groves.",
     highlights: [
-      "Moroccos highest waterfalls — 110m drop",
+      "Morocco’s highest waterfalls — 110m drop",
       "Walk to the base of the falls via scenic trails",
       "Spot wild Barbary macaques (monkeys)",
       "Lunch at a riverside restaurant with falls view",
@@ -241,7 +241,7 @@ const destData = {
     duration: "10–11 hours",
     distance: "250 km from Marrakech",
     description:
-      "Discover Agadir, Moroccos premier beach resort city. Rebuilt after the 1960 earthquake, Agadir offers a modern marina, a vast sandy beach, the historic Kasbah with panoramic views, and a bustling souk. Perfect for those wanting a relaxed coastal day with a mix of beach and culture.",
+      "Discover Agadir, Morocco’s premier beach resort city. Rebuilt after the 1960 earthquake, Agadir offers a modern marina, a vast sandy beach, the historic Kasbah with panoramic views, and a bustling souk. Perfect for those wanting a relaxed coastal day with a mix of beach and culture.",
     highlights: [
       "Relax on Agadirs 10km sandy beach",
       "Visit the historic Agadir Kasbah for city views",
@@ -350,7 +350,7 @@ const destData = {
     description:
       'Journey through the High Atlas to the "Door of the Desert." Visit the famous Ait Ben Haddou kasbah, explore the film studios of Ouarzazate, and spend the night in the lush Skoura palm oasis surrounded by ancient kasbahs and thousands of palm trees.',
     highlights: [
-      "Cross Tizi nTichka mountain pass (2,260m)",
+      "Cross Tizi n’Tichka mountain pass (2,260m)",
       "Explore Ait Ben Haddou UNESCO kasbah",
       "Visit Ouarzazate film studios",
       "Overnight in Skoura palm oasis",
@@ -385,7 +385,7 @@ const destData = {
     description:
       "A perfect introduction to the Sahara. Cross the Atlas Mountains, visit Ait Ben Haddou, and continue to Zagora for an overnight camel trek into the desert. Sleep in a traditional Berber tent under a blanket of stars and wake to a spectacular sunrise.",
     highlights: [
-      "Cross the High Atlas via Tizi nTichka",
+      "Cross the High Atlas via Tizi n’Tichka",
       "Visit Ait Ben Haddou kasbah",
       "Drive through the Draa Valley palm groves",
       "Camel trek into Zagora desert at sunset",
@@ -420,9 +420,9 @@ const destData = {
     duration: "3 Days / 2 Nights",
     distance: "560 km from Marrakech",
     description:
-      "The ultimate Sahara experience. Over three days youll cross mountain passes, visit ancient kasbahs, and ride a camel into the golden dunes of Erg Chebbi. Sleep under a million stars in a luxury Berber camp and wake to the most spectacular sunrise of your life.",
+      "The ultimate Sahara experience. Over three days you’ll cross mountain passes, visit ancient kasbahs, and ride a camel into the golden dunes of Erg Chebbi. Sleep under a million stars in a luxury Berber camp and wake to the most spectacular sunrise of your life.",
     highlights: [
-      "Cross Tizi nTichka pass (2,260m)",
+      "Cross Tizi n’Tichka pass (2,260m)",
       "Visit Ait Ben Haddou UNESCO kasbah",
       "Explore Todra Gorge canyon walls",
       "Sunset camel trek into Erg Chebbi dunes",
@@ -457,13 +457,13 @@ const destData = {
     duration: "4 Days / 3 Nights",
     distance: "Marrakech → Fes (one-way tour)",
     description:
-      "An epic journey from Marrakech to Fes through the Sahara. Cross the Atlas, sleep in the desert, explore ancient kasbahs, visit the Barbary macaques of the Middle Atlas cedar forests, and finish in the imperial city of Fes — Moroccos cultural capital.",
+      "An epic journey from Marrakech to Fes through the Sahara. Cross the Atlas, sleep in the desert, explore ancient kasbahs, visit the Barbary macaques of the Middle Atlas cedar forests, and finish in the imperial city of Fes — Morocco’s cultural capital.",
     highlights: [
-      "Cross Tizi nTichka & visit Ait Ben Haddou",
+      "Cross Tizi n’Tichka & visit Ait Ben Haddou",
       "Sleep in Erg Chebbi desert camp (Merzouga)",
       "Explore Todra Gorge & Dades Valley",
       "Visit the Barbary macaques in Azrou cedar forest",
-      "Arrive in Fes — Moroccos oldest imperial city",
+      "Arrive in Fes — Morocco’s oldest imperial city",
       "Panoramic drive through the Ziz Valley",
     ],
     includes: [
@@ -602,7 +602,7 @@ const destData = {
     duration: "2 hours",
     distance: "15 km from Marrakech center",
     description:
-      "Ride a camel through the serene palm groves of Marrakech as the sun sets behind the Atlas Mountains. Dressed in traditional blue Tuareg robes, youll experience an authentic camel trek followed by mint tea and Moroccan pastries in a Berber tent.",
+      "Ride a camel through the serene palm groves of Marrakech as the sun sets behind the Atlas Mountains. Dressed in traditional blue Tuareg robes, you’ll experience an authentic camel trek followed by mint tea and Moroccan pastries in a Berber tent.",
     highlights: [
       "1-hour camel ride through palm groves",
       "Spectacular sunset over the Atlas Mountains",

@@ -47,7 +47,7 @@
     diff: (a, b) => Math.round(a - b) + ' €', usd: (n) => Math.round(n) + ' €',
   };
   let animate = true;
-  const tripUrl = (id, type) => `trip.html?id=${encodeURIComponent(id)}` + (FP.kind(D[id]) === 'trip' ? `&type=${type}` : '');
+  const tripUrl = (id) => window.FE_ROUTES.trip(id);
 
   const ic = (paths, cls) => `<svg class="${cls || 'h-5 w-5'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const ICON = {
@@ -258,7 +258,7 @@
       totalText: q.totalLabel, totalFull: q.totalFull, converted: !FE.isBase,
       whoText: q.whoText, requestText: q.requestText, priceDetails: q.details,
       image: d.image, fallback: d.wpFallback || '',
-      pageUrl: location.origin + location.pathname.replace(/[^/]*$/, '') + 'trip.html?id=' + encodeURIComponent(st.id),
+      pageUrl: window.FE_ROUTES.abs(st.id),
     };
   }
 
@@ -305,6 +305,7 @@
   });
 
   function setMeta(id, d, cat) {
+    if (window.FE_PRERENDERED) return; // static head already correct
     document.title = `${d.title} | Funny Ausflüge`;
     const desc = d.description.length > 155 ? d.description.slice(0, 154).replace(/\s+\S*$/, '') + '…' : d.description;
     const set = (sel, attr, val, make) => {
@@ -312,7 +313,7 @@
       if (!el && make) { el = document.createElement(make.tag); Object.keys(make.attrs).forEach((k) => el.setAttribute(k, make.attrs[k])); document.head.appendChild(el); }
       if (el) el.setAttribute(attr, val);
     };
-    const url = `${SITE}de/trip.html?id=${encodeURIComponent(id)}`;
+    const url = window.FE_ROUTES.abs(id);
     set('meta[name="description"]', 'content', desc);
     set('meta[property="og:title"]', 'content', document.title);
     set('meta[property="og:description"]', 'content', desc);
@@ -487,9 +488,10 @@
     if (checkoutOpen && window.FE_BOOKING) window.FE_BOOKING.refresh();
   });
 
-  const id = params.get('id') || decodeURIComponent(location.hash.slice(1));
+  const id = window.FE_TRIP_ID || params.get('id') || decodeURIComponent(location.hash.slice(1));
   if (root) {
     if (id) { render(id); if (location.hash === '#checkout' && D[id]) showCheckout(false); }
     else renderNotFound();
   }
 })();
+/* fe-phase1 */

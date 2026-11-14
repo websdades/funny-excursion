@@ -1,323 +1,372 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Main pages (Spanish) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://funny-excursions.com/es/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/excursions.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/excursions.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/excursions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/excursions.html"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/desert-tours.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/desert-tours.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/desert-tours.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/desert-tours.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/desert-tours.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/desert-tours.html"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/activities.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/activities.html"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/transfers.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/transfers.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/transfers.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/transfers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/transfers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/transfers.html"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/about.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/about.html"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/contact.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/contact.html"/>
   </url>
-  <!-- Trips: one address per product (trip.html?id=...) -->
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=essaouira</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=ourika</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=troisvallees</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=imlil</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=aitbenhaddou</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=ouzoud</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=agadir</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=safran</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=agafay</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=ouarzazate2</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=zagora2</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=merzouga3</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=fes4</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=chegaga5</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=citytour</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=historictour</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=biking</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=fantasia</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=camelride</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=quad</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=buggy</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=agafaycombo</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=agafaylunch</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=balloon</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=jetski</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=horseback</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://funny-excursions.com/es/trip.html?id=parachute</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- Blog index & articles (Spanish) -->
   <url>
     <loc>https://funny-excursions.com/es/blog.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/blog.html"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/guia-desierto-agafay.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/privacy.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/privacy.html"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/excursions-desde-marrakech.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-essaouira-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/essaouira-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-essaouira-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-essaouira-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-essaouira-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/essaouira-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/que-hacer-en-marrakech-en-3-dias.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-valle-ourika-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/ourika-valley-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-vallee-ourika-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-valle-ourika-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-ourika-tal-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/ourika-valley-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/valle-de-ourika-guia.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-tres-valles-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/three-valleys-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-trois-vallees-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-tres-valles-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-drei-taeler-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/three-valleys-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/essaouira-desde-marrakech.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-imlil-alto-atlas-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/imlil-atlas-mountains-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-imlil-haut-atlas-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-imlil-alto-atlas-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-imlil-hoher-atlas-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/imlil-atlas-mountains-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/cascadas-ouzoud-guia.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-ait-ben-haddou-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/ait-ben-haddou-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-ait-ben-haddou-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-ait-ben-haddou-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-ait-ben-haddou-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/ait-ben-haddou-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/montanas-atlas-guia.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-cascadas-ouzoud-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/ouzoud-waterfalls-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-cascades-ouzoud-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-cascadas-ouzoud-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-ouzoud-wasserfaelle-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/ouzoud-waterfalls-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/guia-medina-marrakech.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-agadir-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/agadir-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-agadir-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-agadir-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-agadir-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/agadir-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/mejor-epoca-visitar-marrakech.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-azafran-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/saffron-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-safran-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-azafran-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-safran-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/saffron-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/que-llevar-maleta-marruecos.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-desierto-agafay-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/agafay-desert-day-trip-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/excursion-desert-agafay-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-desierto-agafay-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/ausflug-agafay-wueste-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/agafay-desert-day-trip-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/gastronomia-marroqui-platos.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-desierto-ouarzazate-2-dias-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/2-day-ouarzazate-desert-tour-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/circuit-desert-ouarzazate-2-jours-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-desierto-ouarzazate-2-dias-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/2-tage-wuestentour-ouarzazate-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/2-day-ouarzazate-desert-tour-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/excursiones-con-ninos-marrakech.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-desierto-zagora-2-dias-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/2-day-zagora-desert-tour-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/circuit-desert-zagora-2-jours-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-desierto-zagora-2-dias-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/2-tage-wuestentour-zagora-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/2-day-zagora-desert-tour-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/quad-marruecos-consejos-seguridad.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-desierto-merzouga-3-dias-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/3-day-merzouga-desert-tour-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/circuit-desert-merzouga-3-jours-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-desierto-merzouga-3-dias-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/3-tage-wuestentour-merzouga-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/3-day-merzouga-desert-tour-from-marrakech/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/paseo-en-dromedario-marruecos.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/excursion-desierto-4-dias-marrakech-fez/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/4-day-desert-tour-marrakech-to-fes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/circuit-desert-4-jours-marrakech-fes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-desierto-4-dias-marrakech-fez/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/4-tage-wuestentour-marrakesch-fes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/4-day-desert-tour-marrakech-to-fes/"/>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/imlil-y-alto-atlas.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/visita-guiada-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/marrakech-city-tour/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/visite-guidee-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/visita-guiada-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/stadtfuehrung-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/marrakech-city-tour/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/visita-historica-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/marrakech-historic-tour/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/visite-historique-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/visita-historica-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/historische-tour-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/marrakech-historic-tour/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/cena-espectaculo-fantasia-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/fantasia-dinner-show-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/diner-spectacle-fantasia-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/cena-espectaculo-fantasia-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/fantasia-dinner-show-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/fantasia-dinner-show-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/paseo-en-camello-palmeral-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/camel-ride-marrakech-palm-grove/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/balade-dromadaire-palmeraie-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/paseo-en-camello-palmeral-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/kamelritt-palmenhain-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/camel-ride-marrakech-palm-grove/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/quad-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/quad-biking-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/quad-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/quad-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/quad-tour-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/quad-biking-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/excursion-en-buggy-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/buggy-tour-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/balade-en-buggy-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/excursion-en-buggy-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/buggy-tour-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/buggy-tour-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/combo-desierto-agafay-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/agafay-desert-combo-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/combine-desert-agafay-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/combo-desierto-agafay-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/agafay-wueste-kombi-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/agafay-desert-combo-from-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/almuerzo-desierto-agafay-desde-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/agafay-desert-lunch-from-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/dejeuner-desert-agafay-depuis-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/almuerzo-desierto-agafay-desde-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/mittagessen-agafay-wueste-ab-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/agafay-desert-lunch-from-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/globo-aerostatico-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/hot-air-balloon-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/montgolfiere-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/globo-aerostatico-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/heissluftballon-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/hot-air-balloon-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/paseo-a-caballo-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/horseback-riding-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/balade-a-cheval-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/paseo-a-caballo-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/reiten-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/horseback-riding-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/paracaidismo-marrakech/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://funny-excursions.com/parachute-skydiving-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://funny-excursions.com/fr/parachute-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://funny-excursions.com/es/paracaidismo-marrakech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://funny-excursions.com/de/fallschirmspringen-marrakesch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://funny-excursions.com/parachute-skydiving-marrakech/"/>
   </url>
   <url>
     <loc>https://funny-excursions.com/es/blogs/ait-ben-haddou-guia.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-    <loc>https://funny-excursions.com/es/blogs/traslado-aeropuerto-marrakech.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
-    <loc>https://funny-excursions.com/es/blogs/presupuesto-viaje-marruecos-excursions.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://funny-excursions.com/es/blogs/cascadas-ouzoud-guia.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/essaouira-desde-marrakech.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/excursiones-con-ninos-marrakech.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/excursiones-desde-marrakech.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/gastronomia-marroqui-platos.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/guia-desierto-agafay.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/guia-medina-marrakech.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/imlil-y-alto-atlas.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/mejor-epoca-visitar-marrakech.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/montanas-atlas-guia.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/paseo-en-dromedario-marruecos.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/presupuesto-viaje-marruecos-excursiones.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/quad-marruecos-consejos-seguridad.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/que-hacer-en-marrakech-en-3-dias.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/que-llevar-maleta-marruecos.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/traslado-aeropuerto-marrakech.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://funny-excursions.com/es/blogs/valle-de-ourika-guia.html</loc>
+    <lastmod>2026-11-13</lastmod>
   </url>
 </urlset>

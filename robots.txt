@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+Disallow: /booking.php
+Disallow: /booking-config.php
+Disallow: /PHPMailer/
+
+# Tracking parameters. Do NOT block trip.html?id= : Google must crawl the old URLs to see the 301s.
+Disallow: /*?*utm_
+Disallow: /*?*gclid=
+Disallow: /*?*fbclid=
+
+Sitemap: https://funny-excursions.com/sitemap_index.xml

@@ -126,7 +126,7 @@
     return '<button type="button" data-open="' + id + '" class="go grid h-11 w-11 shrink-0 place-items-center rounded-full" tabindex="-1" aria-hidden="true">' + ARROW + '</button>';
   }
   function titleBtn(id, d, cls, light) {
-    return '<button type="button" data-open="' + id + '" class="text-left after:absolute after:inset-0 after:content-[\'\'] ' + (cls || '') + '">' + esc(d.title) + '</button>';
+    return '<a href="' + window.FE_ROUTES.trip(id) + '" data-open="' + id + '" class="text-left after:absolute after:inset-0 after:content-[\'\'] ' + (cls || '') + '">' + esc(d.title) + '</a>';
   }
   var ringCls = 'ring-1 ring-line transition-shadow hover:ring-brand/40 focus-within:ring-2 focus-within:ring-ink';
 
@@ -235,7 +235,8 @@
     var d = D[id];
     if (!d) return;
     var m = safeMode(d, type || mode);
-    var url = 'trip.html?id=' + encodeURIComponent(id) + (FP.kind(d) === 'trip' ? '&type=' + encodeURIComponent(m) : '');
+    try { localStorage.setItem('fe_mode', m); } catch (e) {}
+    var url = window.FE_ROUTES.trip(id);
     location.href = url;
   }
   // ── one delegated click handler ──
@@ -264,6 +265,8 @@
     }
     var open = t.closest('[data-open]');
     if (open) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
       var card = open.closest('article[data-id]');
       openTrip(open.dataset.open, card ? card.dataset.m : mode);
     }
@@ -307,7 +310,8 @@
   });
   // Deep link support: page.html#ourika → trip detail page
   var hash = decodeURIComponent(location.hash.slice(1));
-  if (D[hash] && location.pathname.indexOf('trip.html') === -1) {
+  if (D[hash] && location.pathname.indexOf('trip.html') === -1 && !window.FE_TRIP_ID) {
     openTrip(hash, mode);
   }
 })();
+/* fe-phase1 */

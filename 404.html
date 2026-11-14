@@ -2,12 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page Not Found | Funny Excursions</title>
 <meta name="description" content="The page you're looking for doesn't exist. Explore our excursions, desert tours, and activities in Morocco.">
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://funny-excursions.com/404.html">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +14,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="tw-config.js"></script>
 <link rel="stylesheet" href="site.css">
+<meta name="robots" content="noindex, follow">
 </head>
 <body class="bg-white" data-no-fr>
 <a href="#main-content" class="skip-link sr-only z-50 rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
@@ -47,7 +45,7 @@
 <script src="layout.js"></script>
 <script src="app.js"></script>
 <script>
-// <base href="/"> makes "#main-content" point at the home page, so aim the skip link at this page instead
+//makes "#main-content" point at the home page, so aim the skip link at this page instead
 (function () { var s = document.querySelector('.skip-link'); if (s) s.setAttribute('href', location.pathname + location.search + '#main-content'); })();
 </script>
 </body>

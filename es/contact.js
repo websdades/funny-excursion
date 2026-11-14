@@ -80,7 +80,7 @@
     box.innerHTML = `<p class="text-sm font-semibold text-ink/70">Tu solicitud</p>
       <p class="mt-1 font-display text-lg font-bold leading-snug">${esc(d.title)}</p>
       <p class="mt-1 text-sm text-ink/80">${esc(bits.join(', '))}</p>
-      <a href="trip.html?id=${encodeURIComponent(tripId)}${q.kind === 'trip' ? '&type=' + q.type : ''}" class="mt-2 inline-block text-sm font-semibold underline underline-offset-4 hover:text-brand">Modificar el viaje o las opciones</a>`;
+      <a href="${window.FE_ROUTES.trip(tripId)}" class="mt-2 inline-block text-sm font-semibold underline underline-offset-4 hover:text-brand">Modificar el viaje o las opciones</a>`;
     box.hidden = false;
 
     const msg = $('message');
@@ -204,3 +204,4 @@
 
   show(0, false);
 })();
+/* fe-phase1 */
