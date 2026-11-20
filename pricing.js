@@ -5,12 +5,17 @@
   const FE = window.FE_CURRENCY || {
     isBase: true, toLocal: (n) => Math.round(n), format: (n) => '$' + Math.round(n), baseText: (n) => '$' + Math.round(n) + ' USD',
   };
-  const MIN_ADULTS = 2; // الحد الأدنى للرحلات والجولات
+  const MIN_ADULTS = 2; // Minimum for private trips
 
   const pr = (d) => d.pricing || {};
   const kind = (d) => (pr(d).person != null ? 'activity' : 'trip');
   const hasGroup = (d) => kind(d) === 'trip' && !!pr(d).group;
   const safeType = (d, t) => (t === 'group' && hasGroup(d) ? 'group' : 'private');
+  const minAdultsFor = (d, type) => {
+    const k = kind(d);
+    if (k === 'activity') return 1;
+    return safeType(d, type) === 'group' ? 1 : MIN_ADULTS;
+  };
   const perText = (per) => (per === 'person' ? 'per person' : 'per trip');
   const L = (base) => FE.toLocal(base);
   const f = (n) => FE.format(n);
@@ -52,10 +57,10 @@
   function quote(d, sel) {
     sel = sel || {};
     const k = kind(d);
-    const minAdults = k === 'activity' ? 1 : MIN_ADULTS;
+    const type = safeType(d, sel.type);
+    const minAdults = minAdultsFor(d, type);
     const adults = Math.max(minAdults, parseInt(sel.adults, 10) || minAdults);
     const kids = Math.max(0, parseInt(sel.children, 10) || 0);
-    const type = safeType(d, sel.type);
     const lines = [], notes = [];
     let local = 0, base = 0, approx = false, transportKey = '';
 
@@ -64,13 +69,11 @@
       const u = L(o.amount);
       
       if (o.per === 'person') {
-        // الحساب الطبيعي باليورو لكل شخص (للجولات الجماعية أو التي تحسب بالفرد)
-        lines.push({ label: `${adults} adults × ${f(u)}`, value: f(u * adults) });
+        const adultWord = adults === 1 ? 'adult' : 'adults';
+        lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
         local += u * adults; base += o.amount * adults;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
-        // للرحلات الخاصة (Private Excursions & Tours):
-        // السعر يبدأ بسعر أساسي لشخصين، وكل شخص إضافي يزيد بنسبة معقولة وثابتة (مثلا 25% أو 30% من حصة الفرد) بدلاً من مضاعفة السعر الإجمالي بالكامل.
         let adjustedU = u;
         let adjustedBase = o.amount;
 
@@ -78,10 +81,8 @@
           adjustedU = Math.round(u * (adults / MIN_ADULTS));
           adjustedBase = Math.round(o.amount * (adults / MIN_ADULTS));
         } else {
-          // التعديل هنا: زيادة طبيعية وتدريجية لكل شخص إضافي فوق الحد الأدنى (شخصين)
-          let extraAdults = adults - MIN_ADULTS;
-          // سعر الشخصين الأساسي + ثمن عادل لكل شخص إضافي (بدون مضاعفة وهمية)
-          let pricePerExtraPerson = u * 0.35; // نسبة الشخص الإضافي
+          let extraAdults = Math.max(0, adults - MIN_ADULTS);
+          let pricePerExtraPerson = u * 0.35;
           adjustedU = Math.round((u * MIN_ADULTS) + (pricePerExtraPerson * extraAdults));
           
           let baseExtraPerson = o.amount * 0.35;
@@ -95,9 +96,9 @@
         if (kids > 0) notes.push(CHILD_NOTE);
       }
     } else {
-      // الأنشطة (Activities): تبدأ من شخص واحد وتتضاعف بشكل طبيعي تماماً كما طلبتم سابقاً
       const u = L(pr(d).person);
-      lines.push({ label: `${adults} adults × ${f(u)}`, value: f(u * adults) });
+      const adultWord = adults === 1 ? 'adult' : 'adults';
+      lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
       local += u * adults; base += pr(d).person * adults;
       if (kids > 0) notes.push(CHILD_NOTE);
       
@@ -141,7 +142,7 @@
   }
 
   window.FE_PRICING = {
-    MIN_ADULTS, kind, hasGroup, safeType, perText, headline, headlineText, sortKey,
+    MIN_ADULTS, kind, hasGroup, safeType, minAdultsFor, perText, headline, headlineText, sortKey,
     transportChoices, defaultTransport, safeTransport, transportHint, quote, who,
   };
 })();

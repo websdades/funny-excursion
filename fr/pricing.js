@@ -5,12 +5,17 @@
   const FE = window.FE_CURRENCY || {
     isBase: true, toLocal: (n) => Math.round(n), format: (n) => '$' + Math.round(n), baseText: (n) => '$' + Math.round(n) + ' USD',
   };
-  const MIN_ADULTS = 2; // Minimum pour les excursions et circuits
+  const MIN_ADULTS = 2; // Minimum pour les voyages privés
 
   const pr = (d) => d.pricing || {};
   const kind = (d) => (pr(d).person != null ? 'activity' : 'trip');
   const hasGroup = (d) => kind(d) === 'trip' && !!pr(d).group;
   const safeType = (d, t) => (t === 'group' && hasGroup(d) ? 'group' : 'private');
+  const minAdultsFor = (d, type) => {
+    const k = kind(d);
+    if (k === 'activity') return 1;
+    return safeType(d, type) === 'group' ? 1 : MIN_ADULTS;
+  };
   const perText = (per) => (per === 'person' ? 'par personne' : 'par voyage');
   const L = (base) => FE.toLocal(base);
   const f = (n) => FE.format(n);
@@ -19,8 +24,9 @@
 
   function headline(d, type) {
     if (kind(d) === 'activity') return { base: pr(d).person, per: 'person' };
-    const o = safeType(d, type) === 'group' ? pr(d).group : pr(d).private;
-    return { base: o.amount, per: o.per };
+    const safe = safeType(d, type);
+    const o = safe === 'group' ? pr(d).group : pr(d).private;
+    return { base: o.amount, per: safe === 'group' ? 'person' : o.per };
   }
   function headlineText(d, type) {
     const h = headline(d, type);
@@ -52,20 +58,24 @@
   function quote(d, sel) {
     sel = sel || {};
     const k = kind(d);
-    const minAdults = k === 'activity' ? 1 : MIN_ADULTS;
+    const type = safeType(d, sel.type);
+    const minAdults = minAdultsFor(d, type);
     const adults = Math.max(minAdults, parseInt(sel.adults, 10) || minAdults);
     const kids = Math.max(0, parseInt(sel.children, 10) || 0);
-    const type = safeType(d, sel.type);
     const lines = [], notes = [];
     let local = 0, base = 0, approx = false, transportKey = '';
 
     if (k === 'trip') {
       const o = type === 'group' ? pr(d).group : pr(d).private;
       const u = L(o.amount);
-      
-      if (o.per === 'person') {
-        lines.push({ label: `${adults} adultes × ${f(u)}`, value: f(u * adults) });
-        local += u * adults; base += o.amount * adults;
+      const adultWord = adults === 1 ? 'adulte' : 'adultes';
+
+      if (type === 'group' || o.per === 'person') {
+        const lineLocal = u * adults;
+        const lineBase = o.amount * adults;
+        lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(lineLocal) });
+        local += lineLocal;
+        base += lineBase;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
         let adjustedU = u;
@@ -75,26 +85,27 @@
           adjustedU = Math.round(u * (adults / MIN_ADULTS));
           adjustedBase = Math.round(o.amount * (adults / MIN_ADULTS));
         } else {
-          let extraAdults = adults - MIN_ADULTS;
-          let pricePerExtraPerson = u * 0.35;
+          const extraAdults = Math.max(0, adults - MIN_ADULTS);
+          const pricePerExtraPerson = u * 0.35;
           adjustedU = Math.round((u * MIN_ADULTS) + (pricePerExtraPerson * extraAdults));
-          
-          let baseExtraPerson = o.amount * 0.35;
+
+          const baseExtraPerson = o.amount * 0.35;
           adjustedBase = Math.round((o.amount * MIN_ADULTS) + (baseExtraPerson * extraAdults));
         }
 
         lines.push({ label: `Circuit privé (${who(adults, kids)})`, value: f(adjustedU) });
-        local += adjustedU; 
+        local += adjustedU;
         base += adjustedBase;
-        
+
         if (kids > 0) notes.push(CHILD_NOTE);
       }
     } else {
       const u = L(pr(d).person);
-      lines.push({ label: `${adults} adultes × ${f(u)}`, value: f(u * adults) });
+      const adultWord = adults === 1 ? 'adulte' : 'adultes';
+      lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
       local += u * adults; base += pr(d).person * adults;
       if (kids > 0) notes.push(CHILD_NOTE);
-      
+
       const t = transport(d);
       if (t.type === 'free') {
         lines.push({ label: 'Transport', value: 'Gratuit' });
@@ -135,7 +146,7 @@
   }
 
   window.FE_PRICING = {
-    MIN_ADULTS, kind, hasGroup, safeType, perText, headline, headlineText, sortKey,
+    MIN_ADULTS, kind, hasGroup, safeType, minAdultsFor, perText, headline, headlineText, sortKey,
     transportChoices, defaultTransport, safeTransport, transportHint, quote, who,
   };
 })();

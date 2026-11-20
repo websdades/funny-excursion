@@ -1,7 +1,7 @@
 // Preisberechnung für Funny Ausflüge (Deutsche Version).
 // Karten, Produktseite, Buchungsformular und Kontakt greifen auf diese Datei zu.
 //
-//   Ausflüge & Wüstentouren: Privat = Preis für 2 Personen (jede weitere Person +35 %). Gruppe = ein Preis pro Person.
+//   Ausflüge & Wüstentouren: Privat = Preis für 2 Personen (jede weitere Person +35 %). Gruppe = ein Preis pro Person (ab 1 Person).
 //   Aktivitäten: ein Preis pro Person + Transportoption (kostenlos, Gruppentransfer, Privattransfer oder auf Anfrage).
 //
 // Benötigt zuvor geladenes currency.js.
@@ -11,12 +11,17 @@
   const FE = window.FE_CURRENCY || {
     isBase: true, toLocal: (n) => Math.round(n), format: (n) => Math.round(n) + ' €', baseText: (n) => Math.round(n) + ' € EUR',
   };
-  const MIN_ADULTS = 2; // Mindestens 2 Erwachsene für Touren und Aktivitäten
+  const MIN_ADULTS = 2; // Mindestens 2 Erwachsene für Privattouren
 
   const pr = (d) => d.pricing || {};
   const kind = (d) => (pr(d).person != null ? 'activity' : 'trip');
   const hasGroup = (d) => kind(d) === 'trip' && !!pr(d).group;
   const safeType = (d, t) => (t === 'group' && hasGroup(d) ? 'group' : 'private');
+  const minAdultsFor = (d, type) => {
+    const k = kind(d);
+    if (k === 'activity') return 1;
+    return safeType(d, type) === 'group' ? 1 : MIN_ADULTS;
+  };
   const perText = (per) => (per === 'person' ? 'pro Person' : 'pro Fahrt');
   const L = (base) => FE.toLocal(base);
   const f = (n) => FE.format(n);
@@ -58,10 +63,10 @@
   function quote(d, sel) {
     sel = sel || {};
     const k = kind(d);
-    const minAdults = k === 'activity' ? 1 : MIN_ADULTS;
+    const type = safeType(d, sel.type);
+    const minAdults = minAdultsFor(d, type);
     const adults = Math.max(minAdults, parseInt(sel.adults, 10) || minAdults);
     const kids = Math.max(0, parseInt(sel.children, 10) || 0);
-    const type = safeType(d, sel.type);
     const lines = [], notes = [];
     let local = 0, base = 0, approx = false, transportKey = '';
 
@@ -69,7 +74,8 @@
       const o = type === 'group' ? pr(d).group : pr(d).private;
       const u = L(o.amount);
       if (o.per === 'person') {
-        lines.push({ label: `${adults} Erwachsene × ${f(u)}`, value: f(u * adults) });
+        const adultWord = adults === 1 ? 'Erwachsener' : 'Erwachsene';
+        lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
         local += u * adults; base += o.amount * adults;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
@@ -81,7 +87,7 @@
           adjustedU = Math.round(u * (adults / MIN_ADULTS));
           adjustedBase = Math.round(o.amount * (adults / MIN_ADULTS));
         } else {
-          const extraAdults = adults - MIN_ADULTS;
+          const extraAdults = Math.max(0, adults - MIN_ADULTS);
           adjustedU = Math.round((u * MIN_ADULTS) + (u * 0.35 * extraAdults));
           adjustedBase = Math.round((o.amount * MIN_ADULTS) + (o.amount * 0.35 * extraAdults));
         }
@@ -92,7 +98,8 @@
       }
     } else {
       const u = L(pr(d).person);
-      lines.push({ label: `${adults} Erwachsene × ${f(u)}`, value: f(u * adults) });
+      const adultWord = adults === 1 ? 'Erwachsener' : 'Erwachsene';
+      lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
       local += u * adults; base += pr(d).person * adults;
       if (kids > 0) notes.push(CHILD_NOTE);
       const t = transport(d);
@@ -135,7 +142,7 @@
   }
 
   window.FE_PRICING = {
-    MIN_ADULTS, kind, hasGroup, safeType, perText, headline, headlineText, sortKey,
+    MIN_ADULTS, kind, hasGroup, safeType, minAdultsFor, perText, headline, headlineText, sortKey,
     transportChoices, defaultTransport, safeTransport, transportHint, quote, who,
   };
 })();

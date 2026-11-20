@@ -1,4 +1,5 @@
 // Page de produit dynamique unique — trip.html?id=essaouira&type=group&people=2&date=2026-12-01
+// Affiche tous les détails avec le ticket de réservation juste à côté. Aucun fichier HTML par produit.
 (function () {
   'use strict';
 
@@ -11,6 +12,7 @@
     group: { label: 'Groupe', blurb: 'Partagez le voyage avec d\'autres voyageurs. Le prix est par personne.' },
   };
 
+  // Même ordre que sur les pages de liste (utilisé pour le fil d'Ariane et "plus de voyages")
   const LISTS = {
     excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
     tours: ['ouarzazate2', 'zagora2', 'merzouga3', 'fes4', 'chegaga5'],
@@ -22,15 +24,21 @@
     activities: { name: 'Activités', href: 'activities.html' },
   };
 
+  // ── helpers ──
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FP = window.FE_PRICING; 
+  const FP = window.FE_PRICING; // pricing.js : définit la tarification de chaque produit
   const hasGroup = (d) => FP.hasGroup(d);
   const isActivity = (d) => FP.kind(d) === 'activity';
   
-  // Minimum de personnes : 1 pour les activités, 2 pour les excursions et circuits
-  const getMinPeople = (d) => (isActivity(d) ? 1 : 2);
+  // Minimum de personnes : 1 pour les activités et voyages en groupe, 2 pour les voyages privés
+  const getMinPeople = (d, type) => (
+    isActivity(d) || (!isActivity(d) && FP.safeType(d, type) === 'group') ? 1 : 2
+  );
   const MAX_PEOPLE = 20;
-  const clampPeople = (n, d) => Math.min(MAX_PEOPLE, Math.max(getMinPeople(d), n || getMinPeople(d)));
+  const clampPeople = (n, d, type) => {
+    const minP = getMinPeople(d, type);
+    return Math.min(MAX_PEOPLE, Math.max(minP, n || minP));
+  };
 
   const today = () => {
     const t = new Date();
@@ -51,6 +59,7 @@
   let animate = true; 
   const tripUrl = (id) => window.FE_ROUTES.trip(id);
 
+  // ── icônes ──
   const ic = (paths, cls) => `<svg class="${cls || 'h-5 w-5'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const ICON = {
     clock: ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
@@ -100,13 +109,13 @@
       return `<div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><span class="font-semibold">Transport</span><span class="font-semibold">Gratuit</span></div>`;
     }
     if (t.type === 'contact') {
-      return `<div class="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm"><p class="font-semibold">Transport</p><p class="mt-0.5 text-slate2">Non inclus dans le prix. Contactez-nous pour l'organiser.</p></div>`;
+      return `<div class="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm"><p class="font-semibold">Transport</p><p class="mt-0.5 text-slate2">Non inclus dans le prix. Contactez-nous et nous l'organiserons.</p></div>`;
     }
     if (t.type !== 'options') return '';
     const choices = FP.transportChoices(d).map((c) => {
       const amount = FE.format(FE.toLocal(c.base));
       const price = c.key === 'none' ? 'Gratuit' : `+${c.from ? 'à partir de ' : ''}${amount}`;
-      const per = c.key === 'none' ? '' : ` <span class="font-sans text-xs font-normal text-slate2">${c.per === 'person' ? 'par personne' : 'par trajet'}</span>`;
+      const per = c.key === 'none' ? '' : ` <span class="font-sans text-xs font-normal text-slate2">${c.per === 'person' ? 'par personne' : 'par voyage'}</span>`;
       return `<button type="button" class="mode-tile compact w-full" data-transport="${c.key}" data-v="private" aria-pressed="${st.transport === c.key}">
         <span class="t">${c.label}</span>
         <span class="font-display text-xl font-bold leading-none text-ink">${esc(price)}${per}</span>
@@ -116,9 +125,10 @@
       <div class="mt-2 grid gap-2" role="group" aria-labelledby="transportLabel">${choices}</div>`;
   }
 
-  function stepper(title, sub, attr, out, val, minus, plus, mt) {
+  function stepper(title, sub, attr, out, val, minus, plus, mt, subId) {
+    const subAttr = subId ? ` id="${subId}"` : '';
     return `<div class="mt-${mt} flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 ring-1 ring-line">
-          <span><span class="block text-sm font-semibold">${title}</span><span class="block text-xs text-slate2">${sub}</span></span>
+          <span><span class="block text-sm font-semibold">${title}</span><span${subAttr} class="block text-xs text-slate2">${sub}</span></span>
           <span class="flex items-center gap-1">
             <button type="button" ${attr}="-1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="${minus}">&minus;</button>
             <output id="${out}" class="min-w-[2.25rem] text-center text-lg font-bold" aria-live="polite">${val}</output>
@@ -129,18 +139,18 @@
 
   function ticket(d) {
     const act = isActivity(d);
-    const minP = getMinPeople(d);
-    const intro = act ? 'Le prix est par personne.' : (hasGroup(d) ? 'Comment souhaitez-vous voyager ?' : 'Ce voyage est proposé en excursion privée.');
+    const minP = getMinPeople(d, st.type);
+    const intro = act ? 'Le prix est par personne.' : (hasGroup(d) ? 'Comment souhaitez-vous voyager ?' : 'Ce voyage est proposé en formule privée.');
     const choose = act
       ? transportBlock(d)
       : `<div class="mt-4 grid ${hasGroup(d) ? 'grid-cols-2' : 'grid-cols-1'} gap-3" role="group" aria-labelledby="travelStyleLabel">${tile('private', d)}${hasGroup(d) ? tile('group', d) : ''}</div>
         <p class="mt-3 min-h-[2.5rem] text-sm leading-snug text-slate2"><span class="p-private">${MODES.private.blurb}</span><span class="p-group">${MODES.group.blurb}</span></p>`;
     return `<div id="book" class="ticket ${animate ? 'rise' : ''} scroll-mt-24" style="--d:.15s" role="region" aria-label="Réserver ce voyage">
       <div class="ticket-top bg-white p-6 pb-8 sm:p-7 sm:pb-9">
-        <h2 class="font-display text-2xl font-bold tracking-tight">Réserver</h2>
+        <h2 class="font-display text-2xl font-bold tracking-tight">Réserver ce voyage</h2>
         <p class="mt-1 text-sm text-slate2" id="travelStyleLabel">${intro}</p>
         ${choose}
-        ${stepper('Adultes', `Minimum ${minP}`, 'data-people', 'pCount', st.people, 'Moins d\'adultes', 'Plus d\'adultes', act ? 5 : 4)}
+        ${stepper('Adultes', `Minimum ${minP}`, 'data-people', 'pCount', st.people, 'Moins d\'adultes', 'Plus d\'adultes', act ? 5 : 4, 'minAdultsSub')}
         ${stepper('Enfants', 'Facultatif', 'data-kids', 'kCount', st.children, 'Moins d\'enfants', 'Plus d\'enfants', 3)}
         <label class="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
           <span class="text-sm font-semibold">Date</span>
@@ -158,7 +168,7 @@
         <button type="button" id="bReq" class="cta-mode mt-5 block w-full rounded-full px-6 py-4 text-center font-semibold">Réserver le voyage privé</button>
         <a id="bWa" href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-center font-semibold ring-2 ring-ink/10 transition-colors hover:ring-ink/30">${ICON.wa} Réserver sur WhatsApp</a>
         <p id="curNote" hidden class="mt-4 text-center text-xs leading-relaxed text-slate2">Les prix sont convertis à un taux approximatif. Nous confirmons le montant final avec vous.</p>
-        <p class="mt-4 text-center text-xs leading-relaxed text-slate2">Pas de paiement en ligne. Nous confirmons les détails avec vous d'abord.</p>
+        <p class="mt-4 text-center text-xs leading-relaxed text-slate2">Aucun paiement en ligne. Nous confirmons d'abord les détails avec vous.</p>
       </div>
     </div>`;
   }
@@ -166,11 +176,11 @@
   function facts(d) {
     const t = (d.pricing && d.pricing.transport) || { type: 'none' };
     const last = isActivity(d)
-      ? [ICON.car, 'Transport', { free: 'Gratuit', options: 'Prise en charge en groupe ou privée', contact: 'Sur demande', none: 'Nous consulter' }[t.type]]
+      ? [ICON.car, 'Transport', { free: 'Gratuit', options: 'Prise en charge en groupe ou privé', contact: 'Sur demande', none: 'Nous consulter' }[t.type]]
       : [ICON.users, 'Style de voyage', hasGroup(d) ? 'Privé ou groupe' : 'Privé uniquement'];
     const rows = [
       [ICON.clock, 'Durée', d.duration],
-      [ICON.pin, 'Lieu', d.distance],
+      [ICON.pin, 'Accès', d.distance],
       [ICON.cal, 'Départs', /every day/i.test(d.tag || '') ? 'Tous les jours' : 'Nous consulter pour les dates'],
       last,
     ];
@@ -206,11 +216,14 @@
     const d = D[st.id];
     if (!d) return;
     const act = isActivity(d);
-    const minP = getMinPeople(d);
+    const minP = getMinPeople(d, st.type);
+    st.people = clampPeople(st.people, d, st.type);
     const q = FP.quote(d, selection());
     root.dataset.m = st.type;
     root.querySelectorAll('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === st.type)));
     root.querySelectorAll('[data-transport]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.transport === q.transport)));
+    const minSub = document.getElementById('minAdultsSub');
+    if (minSub) minSub.textContent = `Minimum ${minP}`;
     document.getElementById('pCount').textContent = st.people;
     document.getElementById('kCount').textContent = st.children;
     root.querySelector('[data-kids="-1"]').disabled = st.children <= 0;
@@ -324,12 +337,11 @@
     set('link[rel="canonical"]', 'href', url, { tag: 'link', attrs: { rel: 'canonical' } });
 
     const cur = FE.base || 'USD';
-    const minP = getMinPeople(d);
-    const offer = (name, price, perPerson) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
-      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: minP } } : {});
+    const offer = (name, price, modeType) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
+      modeType ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: getMinPeople(d, modeType) } } : {});
     const offers = isActivity(d)
-      ? [offer('Par personne', d.pricing.person, true)]
-      : [offer('Privé (prix par voyage)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('Groupe (prix par personne)', d.pricing.group.amount, true)] : []);
+      ? [offer('Par personne', d.pricing.person, 'group')]
+      : [offer('Privé (prix par voyage)', d.pricing.private.amount, null)].concat(hasGroup(d) ? [offer('Groupe (prix par personne)', d.pricing.group.amount, 'group')] : []);
     const ld = [{
       '@context': 'https://schema.org', '@type': 'TouristTrip', name: d.title, description: d.description, image: SITE + d.image,
       touristType: isActivity(d) ? undefined : (hasGroup(d) ? ['Privé', 'Groupe'] : ['Privé']),
@@ -368,7 +380,7 @@
       st.id = id;
       st.type = FP.safeType(d, params.get('type') || (readStore('fe_mode') === 'group' ? 'group' : 'private'));
       st.transport = FP.safeTransport(d, params.get('transport'));
-      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10), d);
+      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10), d, st.type);
       st.date = params.get('date') || '';
       st.children = Math.min(MAX_PEOPLE, Math.max(0, parseInt(params.get('children'), 10) || 0));
       setMeta(id, d, cat);
@@ -470,7 +482,7 @@
     const pp = e.target.closest('[data-people]');
     if (pp) {
       const d = D[st.id];
-      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10), d);
+      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10), d, st.type);
       writeStore('fe_people', String(st.people));
       updateBooking();
       return;

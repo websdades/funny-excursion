@@ -7,6 +7,26 @@ RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+(fr|es|de)/index\.html[\s?]
 RewriteRule ^(fr|es|de)/index\.html$ /$1/ [R=301,L]
 
+# German blog old French slugs -> native German slugs
+RewriteRule ^de/blogs/guide-desert-agafay\.html$ /de/blogs/agafay-wueste-reisefuehrer.html [R=301,L]
+RewriteRule ^de/blogs/excursions-depuis-marrakech\.html$ /de/blogs/tagesausfluege-ab-marrakesch.html [R=301,L]
+RewriteRule ^de/blogs/que-faire-a-marrakech-en-3-jours\.html$ /de/blogs/marrakesch-in-3-tagen.html [R=301,L]
+RewriteRule ^de/blogs/vallee-de-lourika-guide\.html$ /de/blogs/ourika-tal-ausflug-guide.html [R=301,L]
+RewriteRule ^de/blogs/essaouira-depuis-marrakech\.html$ /de/blogs/essaouira-ausflug-ab-marrakesch.html [R=301,L]
+RewriteRule ^de/blogs/cascades-ouzoud-guide\.html$ /de/blogs/ouzoud-wasserfaelle-guide.html [R=301,L]
+RewriteRule ^de/blogs/montagnes-atlas-guide\.html$ /de/blogs/atlasgebirge-ausfluege-marrakesch.html [R=301,L]
+RewriteRule ^de/blogs/guide-medina-marrakech\.html$ /de/blogs/medina-marrakesch-tipps.html [R=301,L]
+RewriteRule ^de/blogs/meilleure-periode-visiter-marrakech\.html$ /de/blogs/beste-reisezeit-marrakesch.html [R=301,L]
+RewriteRule ^de/blogs/que-mettre-valise-maroc\.html$ /de/blogs/packliste-marokko-urlaub.html [R=301,L]
+RewriteRule ^de/blogs/cuisine-marocaine-a-decouvrir\.html$ /de/blogs/marokkanische-kueche-spezialitaeten.html [R=301,L]
+RewriteRule ^de/blogs/excursion-avec-enfants-marrakech\.html$ /de/blogs/ausfluege-marrakesch-mit-kindern.html [R=301,L]
+RewriteRule ^de/blogs/quad-au-maroc-conseils-securite\.html$ /de/blogs/quad-fahren-marokko-sicherheit.html [R=301,L]
+RewriteRule ^de/blogs/balade-dromadaire-maroc\.html$ /de/blogs/kamelritt-marokko-tipps.html [R=301,L]
+RewriteRule ^de/blogs/imlil-et-haut-atlas\.html$ /de/blogs/imlil-hoher-atlas-wandern.html [R=301,L]
+RewriteRule ^de/blogs/ait-ben-haddou-guide\.html$ /de/blogs/ait-ben-haddou-reisefuehrer.html [R=301,L]
+RewriteRule ^de/blogs/transfert-aeroport-marrakech\.html$ /de/blogs/flughafentransfer-marrakesch-tipps.html [R=301,L]
+RewriteRule ^de/blogs/budget-voyage-maroc-excursions\.html$ /de/blogs/reisebudget-marokko-ausfluege.html [R=301,L]
+
 # Old parameter URLs -> clean URLs (the trailing "?" drops the old query string)
 RewriteCond %{QUERY_STRING} (^|&)id=essaouira(&|$)
 RewriteRule ^trip\.html$ /essaouira-day-trip-from-marrakech/? [R=301,L]

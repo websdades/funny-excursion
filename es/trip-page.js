@@ -27,10 +27,15 @@
   const hasGroup = (d) => FP.hasGroup(d);
   const isActivity = (d) => FP.kind(d) === 'activity';
   
-  // Mínimo de personas: 1 para actividades, 2 para excursiones y tours
-  const getMinPeople = (d) => (isActivity(d) ? 1 : 2);
+  // Mínimo de personas: 1 para actividades y viajes en grupo, 2 para viajes privados
+  const getMinPeople = (d, type) => (
+    isActivity(d) || (!isActivity(d) && FP.safeType(d, type) === 'group') ? 1 : 2
+  );
   const MAX_PEOPLE = 20;
-  const clampPeople = (n, d) => Math.min(MAX_PEOPLE, Math.max(getMinPeople(d), n || getMinPeople(d)));
+  const clampPeople = (n, d, type) => {
+    const minP = getMinPeople(d, type);
+    return Math.min(MAX_PEOPLE, Math.max(minP, n || minP));
+  };
 
   const today = () => {
     const t = new Date();
@@ -116,9 +121,10 @@
       <div class="mt-2 grid gap-2" role="group" aria-labelledby="transportLabel">${choices}</div>`;
   }
 
-  function stepper(title, sub, attr, out, val, minus, plus, mt) {
+  function stepper(title, sub, attr, out, val, minus, plus, mt, subId) {
+    const subAttr = subId ? ` id="${subId}"` : '';
     return `<div class="mt-${mt} flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 ring-1 ring-line">
-          <span><span class="block text-sm font-semibold">${title}</span><span class="block text-xs text-slate2">${sub}</span></span>
+          <span><span class="block text-sm font-semibold">${title}</span><span${subAttr} class="block text-xs text-slate2">${sub}</span></span>
           <span class="flex items-center gap-1">
             <button type="button" ${attr}="-1" class="grid h-10 w-10 place-items-center rounded-full text-xl font-semibold ring-1 ring-line transition-colors hover:bg-mist disabled:opacity-35" aria-label="${minus}">&minus;</button>
             <output id="${out}" class="min-w-[2.25rem] text-center text-lg font-bold" aria-live="polite">${val}</output>
@@ -129,7 +135,7 @@
 
   function ticket(d) {
     const act = isActivity(d);
-    const minP = getMinPeople(d);
+    const minP = getMinPeople(d, st.type);
     const intro = act ? 'El precio es por persona.' : (hasGroup(d) ? '¿Cómo desea viajar?' : 'Este viaje se realiza de forma privada.');
     const choose = act
       ? transportBlock(d)
@@ -140,7 +146,7 @@
         <h2 class="font-display text-2xl font-bold tracking-tight">Reservar</h2>
         <p class="mt-1 text-sm text-slate2" id="travelStyleLabel">${intro}</p>
         ${choose}
-        ${stepper('Adultos', `Mínimo ${minP}`, 'data-people', 'pCount', st.people, 'Menos adultos', 'Más adultos', act ? 5 : 4)}
+        ${stepper('Adultos', `Mínimo ${minP}`, 'data-people', 'pCount', st.people, 'Menos adultos', 'Más adultos', act ? 5 : 4, 'minAdultsSub')}
         ${stepper('Niños', 'Opcional', 'data-kids', 'kCount', st.children, 'Menos niños', 'Más niños', 3)}
         <label class="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
           <span class="text-sm font-semibold">Fecha</span>
@@ -206,11 +212,14 @@
     const d = D[st.id];
     if (!d) return;
     const act = isActivity(d);
-    const minP = getMinPeople(d);
+    const minP = getMinPeople(d, st.type);
+    st.people = clampPeople(st.people, d, st.type);
     const q = FP.quote(d, selection());
     root.dataset.m = st.type;
     root.querySelectorAll('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === st.type)));
     root.querySelectorAll('[data-transport]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.transport === q.transport)));
+    const minSub = document.getElementById('minAdultsSub');
+    if (minSub) minSub.textContent = `Mínimo ${minP}`;
     document.getElementById('pCount').textContent = st.people;
     document.getElementById('kCount').textContent = st.children;
     root.querySelector('[data-kids="-1"]').disabled = st.children <= 0;
@@ -324,12 +333,11 @@
     set('link[rel="canonical"]', 'href', url, { tag: 'link', attrs: { rel: 'canonical' } });
 
     const cur = FE.base || 'USD';
-    const minP = getMinPeople(d);
-    const offer = (name, price, perPerson) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
-      perPerson ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: minP } } : {});
+    const offer = (name, price, modeType) => Object.assign({ '@type': 'Offer', name, price: String(price), priceCurrency: cur, availability: 'https://schema.org/InStock', url },
+      modeType ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: getMinPeople(d, modeType) } } : {});
     const offers = isActivity(d)
-      ? [offer('Por persona', d.pricing.person, true)]
-      : [offer('Privado (precio por viaje)', d.pricing.private.amount, false)].concat(hasGroup(d) ? [offer('Grupo (precio por persona)', d.pricing.group.amount, true)] : []);
+      ? [offer('Por persona', d.pricing.person, 'group')]
+      : [offer('Privado (precio por viaje)', d.pricing.private.amount, null)].concat(hasGroup(d) ? [offer('Grupo (precio por persona)', d.pricing.group.amount, 'group')] : []);
     const ld = [{
       '@context': 'https://schema.org', '@type': 'TouristTrip', name: d.title, description: d.description, image: SITE + d.image,
       touristType: isActivity(d) ? undefined : (hasGroup(d) ? ['Privado', 'Grupo'] : ['Privado']),
@@ -368,7 +376,7 @@
       st.id = id;
       st.type = FP.safeType(d, params.get('type') || (readStore('fe_mode') === 'group' ? 'group' : 'private'));
       st.transport = FP.safeTransport(d, params.get('transport'));
-      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10), d);
+      st.people = clampPeople(parseInt(params.get('people'), 10) || parseInt(readStore('fe_people'), 10), d, st.type);
       st.date = params.get('date') || '';
       st.children = Math.min(MAX_PEOPLE, Math.max(0, parseInt(params.get('children'), 10) || 0));
       setMeta(id, d, cat);
@@ -470,7 +478,7 @@
     const pp = e.target.closest('[data-people]');
     if (pp) {
       const d = D[st.id];
-      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10), d);
+      st.people = clampPeople(st.people + parseInt(pp.dataset.people, 10), d, st.type);
       writeStore('fe_people', String(st.people));
       updateBooking();
       return;

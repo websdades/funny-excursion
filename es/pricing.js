@@ -5,12 +5,17 @@
   const FE = window.FE_CURRENCY || {
     isBase: true, toLocal: (n) => Math.round(n), format: (n) => '$' + Math.round(n), baseText: (n) => '$' + Math.round(n) + ' USD',
   };
-  const MIN_ADULTS = 2; // Mínimo para excursiones y tours
+  const MIN_ADULTS = 2; // Mínimo para viajes privados
 
   const pr = (d) => d.pricing || {};
   const kind = (d) => (pr(d).person != null ? 'activity' : 'trip');
   const hasGroup = (d) => kind(d) === 'trip' && !!pr(d).group;
   const safeType = (d, t) => (t === 'group' && hasGroup(d) ? 'group' : 'private');
+  const minAdultsFor = (d, type) => {
+    const k = kind(d);
+    if (k === 'activity') return 1;
+    return safeType(d, type) === 'group' ? 1 : MIN_ADULTS;
+  };
   const perText = (per) => (per === 'person' ? 'por persona' : 'por viaje');
   const L = (base) => FE.toLocal(base);
   const f = (n) => FE.format(n);
@@ -52,10 +57,10 @@
   function quote(d, sel) {
     sel = sel || {};
     const k = kind(d);
-    const minAdults = k === 'activity' ? 1 : MIN_ADULTS;
+    const type = safeType(d, sel.type);
+    const minAdults = minAdultsFor(d, type);
     const adults = Math.max(minAdults, parseInt(sel.adults, 10) || minAdults);
     const kids = Math.max(0, parseInt(sel.children, 10) || 0);
-    const type = safeType(d, sel.type);
     const lines = [], notes = [];
     let local = 0, base = 0, approx = false, transportKey = '';
 
@@ -64,7 +69,8 @@
       const u = L(o.amount);
       
       if (o.per === 'person') {
-        lines.push({ label: `${adults} adultos × ${f(u)}`, value: f(u * adults) });
+        const adultWord = adults === 1 ? 'adulto' : 'adultos';
+        lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
         local += u * adults; base += o.amount * adults;
         if (kids > 0) notes.push(CHILD_NOTE);
       } else {
@@ -75,7 +81,7 @@
           adjustedU = Math.round(u * (adults / MIN_ADULTS));
           adjustedBase = Math.round(o.amount * (adults / MIN_ADULTS));
         } else {
-          let extraAdults = adults - MIN_ADULTS;
+          let extraAdults = Math.max(0, adults - MIN_ADULTS);
           let pricePerExtraPerson = u * 0.35;
           adjustedU = Math.round((u * MIN_ADULTS) + (pricePerExtraPerson * extraAdults));
           
@@ -91,7 +97,8 @@
       }
     } else {
       const u = L(pr(d).person);
-      lines.push({ label: `${adults} adultos × ${f(u)}`, value: f(u * adults) });
+      const adultWord = adults === 1 ? 'adulto' : 'adultos';
+      lines.push({ label: `${adults} ${adultWord} × ${f(u)}`, value: f(u * adults) });
       local += u * adults; base += pr(d).person * adults;
       if (kids > 0) notes.push(CHILD_NOTE);
       
@@ -135,7 +142,7 @@
   }
 
   window.FE_PRICING = {
-    MIN_ADULTS, kind, hasGroup, safeType, perText, headline, headlineText, sortKey,
+    MIN_ADULTS, kind, hasGroup, safeType, minAdultsFor, perText, headline, headlineText, sortKey,
     transportChoices, defaultTransport, safeTransport, transportHint, quote, who,
   };
 })();
