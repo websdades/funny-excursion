@@ -5,10 +5,10 @@
 const WP_BASE = "https://funny-excursions.com/wp-content/uploads";
 
 const destData = {
+
   // ═══════════════════════════════════════════
   // EXCURSIONES DE UN DÍA (excursions.html)
   // ═══════════════════════════════════════════
-
   essaouira: {
     image: "images/essaouira-800x768.webp",
     wpFallback: WP_BASE + "/2017/01/Full-Day-Trip-From-Marrakech-To-Essaouira-800x768.webp",
@@ -40,7 +40,7 @@ const destData = {
       "Almuerzo y bebidas",
       "Gastos personales y souvenirs",
       "Propinas (opcional)",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      "Guía local ",
     ],
   },
 
@@ -71,7 +71,7 @@ const destData = {
       "Excursión guiada a las cascadas",
       
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local",],
   },
 
   troisvallees: {
@@ -106,7 +106,7 @@ const destData = {
       "Paseo en mula (opcional, ~$10)",
       "Gastos personales",
       "Propinas (opcional)",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      "Guía local",
     ],
   },
 
@@ -137,7 +137,7 @@ const destData = {
       "Paseo guiado por el pueblo de Imlil",
       
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local",],
   },
 
   aitbenhaddou: {
@@ -172,7 +172,7 @@ const destData = {
       "Entradas (si las hubiera)",
       "Gastos personales",
       "Propinas (opcional)",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      "Guía local",
     ],
   },
 
@@ -208,7 +208,7 @@ const destData = {
       "Paseo en barca en la base de las cascadas (opcional, ~$5)",
       "Gastos personales",
       "Propinas (opcional)",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      "Guía local",
     ],
   },
 
@@ -239,7 +239,7 @@ const destData = {
       "Tiempo libre para explorar la playa y el zoco",
       
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Guía local",],
   },
 
   safran: {
@@ -274,7 +274,7 @@ const destData = {
       "Compras de azafrán",
       "Gastos personales",
       "Propinas (opcional)",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      "Guía local",
     ],
   },
 
@@ -290,11 +290,11 @@ const destData = {
     duration: "6–7 horas",
     distance: "40 km desde Marrakech",
     description:
-      "Experimenta la magia del desierto de piedra de Agafay, muy cerca de Marrakech. Este día lleno de aventuras incluye paseo en camello, quads, un almuerzo tradicional bereber en un campamento de lujo y vistas al Atlas.",
+      "Experimenta la magia del desierto de piedra de Agafay, muy cerca de Marrakech. Este día lleno de aventuras incluye paseo en camello, quads, un almuerzo tradicional bereber en un campamento  y vistas al Atlas.",
     highlights: [
       "Paseo en camello por el desierto de piedra de Agafay",
       "Emocionante sesión de quads por los senderos del desierto",
-      "Almuerzo bereber tradicional en un campamento de lujo",
+      "Almuerzo bereber tradicional en un campamento ",
       "Vistas panorámicas de las Montañas del Atlas",
       "Atardecer sobre las dunas del desierto",
     ],
@@ -311,7 +311,7 @@ const destData = {
       "Bebidas durante el almuerzo",
       "Gastos personales",
       "Propinas (opcional)",
-      "Guía local opcional: 30 € en modalidad privada o 35 € por persona en grupo",
+      "Guía local",
     ],
   },
 
@@ -340,7 +340,6 @@ const destData = {
       "Paseo por el Valle de las Mil Kasbahs",
     ],
     includes: [
-      "Vehículo 4x4 privado con conductor-guía",
       "1 noche de alojamiento en Skoura (hotel/riad)",
       "Cena y desayuno en el alojamiento",
       "Recogida y regreso en el hotel o riad en Marrakech",
@@ -375,7 +374,6 @@ const destData = {
       "Amanecer sobre las dunas del desierto",
     ],
     includes: [
-      "Vehículo 4x4 privado con conductor-guía",
       "1 noche en campamento bereber (Zagora)",
       "Paseo en camello (1 hora cada trayecto)",
       "Cena y desayuno en el campamento",
@@ -401,18 +399,17 @@ const destData = {
     duration: "3 Días / 2 Noches",
     distance: "560 km desde Marrakech",
     description:
-      "La experiencia definitiva en el Sáhara. Durante tres días cruzarás puertos de montaña, visitarás kasbahs ancestrales y montarás en camello hacia las dunas doradas de Erg Chebbi. Duerme en un campamento bereber de lujo.",
+      "La experiencia definitiva en el Sáhara. Durante tres días cruzarás puertos de montaña, visitarás kasbahs ancestrales y montarás en camello hacia las dunas doradas de Erg Chebbi. Duerme en un campamento bereber.",
     highlights: [
       "Cruza el puerto Tizi n'Tichka (2,260m)",
       "Visita la kasbah de Ait Ben Haddou (UNESCO)",
       "Explora los cañones de las Gargantas del Todra",
       "Paseo en camello al atardecer en las dunas de Erg Chebbi",
-      "Noche en campamento bereber de lujo en el desierto",
+      "Noche en campamento bereber en el desierto",
       "Amanecer sobre el Sáhara desde las dunas",
       "Ruta a través del Valle del Dadès",
     ],
     includes: [
-      "Vehículo 4x4 privado con conductor-guía",
       "2 noches de alojamiento (1 hotel + 1 campamento en el desierto)",
       "Paseo en camello (1 hora cada trayecto)",
       "Cena y desayuno en el campamento",
@@ -448,7 +445,7 @@ const destData = {
       "Ruta panorámica por el Valle del Ziz",
     ],
     includes: [
-      "Vehículo 4x4 privado con conductor-guía",
+  
       "3 noches de alojamiento (2 hoteles + 1 campamento)",
       "Paseo en camello en Merzouga (1 hora cada trayecto)",
       "Cenas y desayunos según el itinerario",
@@ -473,7 +470,7 @@ const destData = {
     title: "Tour Guiado de Ciudad con Jardines",
     tag: "7 Horas · Todos los días · Tour Privado",
     pricing: {
-      person: 75,
+      person: 70,
       transport: { type: 'free' },
     },
     duration: "7 horas",
@@ -489,14 +486,15 @@ const destData = {
       "Contempla la Mezquita Koutoubia (exterior)",
     ],
     includes: [
-      "Guía local profesional de habla hispana/inglesa",
+      "Guía local profesional",
       "Recogida y regreso en el hotel o riad",
-      "Entradas al Jardín Majorelle y al Palacio de la Bahía",
+      
     ],
     notIncluded: [
       "Almuerzo y bebidas",
       "Gastos personales y souvenirs",
       "Propinas (opcional)",
+      "Tikets a jardines y monumentos (Majorelle, Bahía, Menara)",
     ],
   },
 
@@ -506,7 +504,7 @@ const destData = {
     title: "Tour Histórico de Medio Día por Marrakech",
     tag: "4 Horas · Todos los días · Tour Privado",
     pricing: {
-      person: 50,
+      person: 45,
       transport: { type: 'free' },
     },
     duration: "4 horas",
@@ -523,9 +521,9 @@ const destData = {
     includes: [
       "Guía local profesional de habla hispana/inglesa",
       "Recogida y regreso en el hotel o riad",
-      "Entradas al Palacio de la Bahía y las Tumbas Saadíes",
+      
     ],
-    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)"],
+    notIncluded: ["Almuerzo y bebidas", "Gastos personales", "Propinas (opcional)","Tikets a jardines y monumentos (Majorelle, Bahía, Menara)"],
   },
 
   fantasia: {
@@ -571,7 +569,7 @@ const destData = {
     title: "Paseo en Camello al Atardecer en el Palmeral",
     tag: "2 Horas · Todos los días · Experiencia Privada",
     pricing: {
-      person: 30,
+      person: 10,
       transport: { type: 'options', private: { amount: 25, per: 'trip' }, group: { amount: 10, per: 'person' } },
     },
     duration: "2 horas",
@@ -598,12 +596,12 @@ const destData = {
     image: "images/quad-biking-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Half-Day-Quad-Biking-Tour-At-Marrakech-Palm-600x600.webp",
     title: "Excursión en Quad de Medio Día en el Palmeral",
-    tag: "1 Hora · Todos los días · Experiencia Privada",
+    tag: "3 Hora · Todos los días · Experiencia Privada",
     pricing: {
       person: 20,
       transport: { type: 'options', private: { amount: 25, per: 'trip', from: true }, group: { amount: 10, per: 'person' } },
     },
-    duration: "1 hora",
+    duration: "3 hora",
     distance: "15 km del centro de Marrakech",
     description:
       "Sube tu adrenalina con una emocionante aventura en quad a través del palmeral de Marrakech. Compite por senderos desérticos, cruza cauces secos y descubre pueblos bereberes ocultos disfrutando de vistas al Atlas.",
@@ -630,7 +628,7 @@ const destData = {
     title: "Tour en Buggy de Aventura de Medio Día al Aire Libre",
     tag: "3 Horas · Todos los días · Experiencia Privada",
     pricing: {
-      person: 40,
+      person: 70,
       transport: { type: 'contact' },
     },
     duration: "3 horas",
@@ -668,9 +666,9 @@ const destData = {
     description:
       "¡El combo definitivo en el desierto de Agafay! Comienza con una sesión de quad cargada de adrenalina y continúa con un pacífico paseo en camello al atardecer. Termina con una cena tradicional bereber bajo las estrellas.",
     highlights: [
-      "1.5 horas de quad por senderos del desierto",
-      "Paseo en camello de 45 minutos al atardecer",
-      "Cena tradicional bereber en campamento de lujo",
+      "30 minutos de quad por senderos del desierto",
+      "Paseo en camello de 15 minutos al atardecer",
+      "Cena tradicional bereber en campamento",
       "Música bereber en directo alrededor de una hoguera",
       "Observación de estrellas en el silencio del desierto",
     ],
@@ -694,23 +692,23 @@ const destData = {
     title: "Paseo en Camello y Quad/Buggy en Agafay con Almuerzo",
     tag: "7 Horas · Todos los días · Experiencia Privada",
     pricing: {
-      person: 35,
+      person: 50,
       transport: { type: 'options', private: { amount: 50, per: 'trip', from: true }, group: { amount: 10, per: 'person' } },
     },
     duration: "7 horas",
     distance: "40 km desde Marrakech",
     description:
-      "¡Un día completo de aventura en el desierto! Elige entre quad o buggy, disfruta de un pintoresco paseo en camello por el desierto de piedra de Agafay y saborea un delicioso almuerzo bereber en un campamento de lujo.",
+      "¡Un día completo de aventura en el desierto! Elige entre quad o buggy, disfruta de un pintoresco paseo en camello por el desierto de piedra de Agafay y saborea un delicioso almuerzo bereber en un campamento.",
     highlights: [
-      "Elige entre: quad o buggy de dunas",
+      "Elige entre: quad o camel",
       "Paseo panorámico en camello por el desierto",
-      "Delicioso almuerzo bereber en campamento de lujo",
+      "Delicioso almuerzo bereber en campamento",
       "Tiempo libre para relajarse y disfrutar de las vistas",
       "Piscina opcional en el campamento",
     ],
     includes: [
       "Recogida y regreso en el hotel o riad",
-      "Quad o buggy (a tu elección)",
+      "Quad ",
       "Paseo en camello",
       "Almuerzo bereber",
       "Equipo de seguridad y guías",
@@ -731,7 +729,7 @@ const destData = {
       person: 70,
       transport: { type: 'contact' },
     },
-    duration: "5 horas (vuelo de ~1 hora)",
+    duration: "5 horas (vuelo de ~20-30 minutos)",
     distance: "Recogida en tu hotel o riad",
     description:
       "Levántate con el sol y flota silenciosamente sobre la ciudad roja y las cumbres nevadas del Atlas. Una experiencia única en la vida con impresionantes vistas de antiguas kasbahs, palmerales y pueblos bereberes.",
@@ -744,7 +742,7 @@ const destData = {
     ],
     includes: [
       "Recogida y regreso en el hotel o riad (madrugada)",
-      "Vuelo en globo aerostático de 1 hora",
+      "Vuelo en globo aerostático de 20-30 minutos",
       "Piloto profesional (inglés/francés)",
       "Desayuno tradicional bereber",
       "Certificado de vuelo",
@@ -756,12 +754,12 @@ const destData = {
     image: "images/horseback-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Half-Day-Horseback-Riding-Tour-In-Marrakech-600x600.webp",
     title: "Excursión de Medio Día a Caballo en Marrakech",
-    tag: "4 Horas · Todos los días · Experiencia Privada",
+    tag: "3 Horas · Todos los días · Experiencia Privada",
     pricing: {
-      person: 45,
-      transport: { type: 'contact' },
+      person: 25,
+      transport: { type: 'options', private: { amount: 25, per: 'trip', from: true }, group: { amount: 10, per: 'person' } },
     },
-    duration: "4 horas",
+    duration: "3 horas",
     distance: "15 km del centro de Marrakech",
     description:
       "Galopa por la campiña de Marrakech a lomos de un hermoso caballo árabe. Este tour guiado a caballo te lleva a través de palmerales, antiguos canales de riego y granjas bereberes tradicionales.",
@@ -808,9 +806,10 @@ const destData = {
       "Todo el equipo de paracaidismo",
       "Instrucción y entrenamiento de seguridad",
       "Certificado de salto",
+      "Paquete de vídeo y fotos",
     ],
     notIncluded: [
-      "Paquete de vídeo y fotos (opcional, ~$50)",
+      ,
       "Gastos personales",
       "Propinas (opcional)",
     ],

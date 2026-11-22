@@ -23,7 +23,9 @@ const WP_BASE = "https://funny-excursions.com/wp-content/uploads";
 
 const destData = {
   // ═══════════════════════════════════════════
+
   // DAY TRIPS / EXCURSIONS (excursions.html)
+
   // ═══════════════════════════════════════════
 
   essaouira: {
@@ -57,7 +59,7 @@ const destData = {
       "Lunch & drinks",
       "Personal expenses & souvenirs",
       "Tips (optional)",
-      "Optional local guide: €30 private or €35 per person in a group",
+      "local guide",
     ],
   },
 
@@ -88,7 +90,7 @@ const destData = {
       "Guided trek to the waterfalls",
       
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)","Optional local guide: €30 private or €35 per person in a group"],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)","local guide"],
   },
 
   troisvallees: {
@@ -123,7 +125,7 @@ const destData = {
       "Mule ride (optional, ~$10)",
       "Personal expenses",
       "Tips (optional)",
-      "Optional local guide: €30 private or €35 per person in a group",
+      "local guide",
     ],
   },
 
@@ -154,7 +156,7 @@ const destData = {
       "Guided walk in Imlil village",
       
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)" , "Optional local guide: €30 private or €35 per person in a group",],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)" , "local guide",],
   },
 
   aitbenhaddou: {
@@ -189,7 +191,7 @@ const destData = {
       "Entrance fees (if any)",
       "Personal expenses",
       "Tips (optional)",
-       "Optional local guide: €30 private or €35 per person in a group",
+       "local guide",
     ],
   },
 
@@ -225,7 +227,7 @@ const destData = {
       "Boat ride at base of falls (optional, ~$5)",
       "Personal expenses",
       "Tips (optional)",
-      "Optional local guide: €30 private or €35 per person in a group",
+      "local guide",
     ],
   },
 
@@ -256,7 +258,7 @@ const destData = {
       "Free time to explore the beach & souk",
       
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)", "Optional local guide: €30 private or €35 per person in a group",],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)", "local guide",],
   },
 
   safran: {
@@ -291,7 +293,7 @@ const destData = {
       "Saffron purchases",
       "Personal expenses",
       "Tips (optional)",
-      "Optional local guide: €30 private or €35 per person in a group",
+      "local guide",
     ],
   },
 
@@ -307,11 +309,11 @@ const destData = {
     duration: "6–7 hours",
     distance: "40 km from Marrakech",
     description:
-      "Experience the magic of the Agafay Desert, a stunning stone desert just outside Marrakech. This adventure-packed day includes camel riding, quad biking, a traditional Berber lunch in a luxury camp, and breathtaking views of the Atlas Mountains as your backdrop.",
+      "Experience the magic of the Agafay Desert, a stunning stone desert just outside Marrakech. This adventure-packed day includes camel riding, quad biking, a traditional Berber lunch in a desert camp, and breathtaking views of the Atlas Mountains as your backdrop.",
     highlights: [
       "Camel ride through the Agafay stone desert",
       "Thrilling quad biking session on desert trails",
-      "Traditional Berber lunch in a luxury desert camp",
+      "Traditional Berber lunch in a desert camp",
       "Panoramic Atlas Mountain views",
       "Sunset over the desert dunes",
     ],
@@ -328,7 +330,7 @@ const destData = {
       "Drinks during lunch",
       "Personal expenses",
       "Tips (optional)",
-      "Optional local guide: €30 private or €35 per person in a group",
+      "local guide",
     ],
   },
 
@@ -357,7 +359,6 @@ const destData = {
       "Walk through the Valley of a Thousand Kasbahs",
     ],
     includes: [
-      "Private 4x4 vehicle with driver-guide",
       "1 night accommodation in Skoura (hotel/riad)",
       "Dinner & breakfast at accommodation",
       "Hotel/riad pickup & drop-off in Marrakech",
@@ -393,7 +394,6 @@ const destData = {
       "Sunrise over the desert dunes",
     ],
     includes: [
-      "Private 4x4 vehicle with driver-guide",
       "1 night in Berber desert camp (Zagora)",
       "Camel trek (1 hour each way)",
       "Dinner & breakfast at the camp",
@@ -420,18 +420,17 @@ const destData = {
     duration: "3 Days / 2 Nights",
     distance: "560 km from Marrakech",
     description:
-      "The ultimate Sahara experience. Over three days you’ll cross mountain passes, visit ancient kasbahs, and ride a camel into the golden dunes of Erg Chebbi. Sleep under a million stars in a luxury Berber camp and wake to the most spectacular sunrise of your life.",
+      "The ultimate Sahara experience. Over three days you’ll cross mountain passes, visit ancient kasbahs, and ride a camel into the golden dunes of Erg Chebbi. Sleep under a million stars in a Berber camp and wake to the most spectacular sunrise of your life.",
     highlights: [
       "Cross Tizi n’Tichka pass (2,260m)",
       "Visit Ait Ben Haddou UNESCO kasbah",
       "Explore Todra Gorge canyon walls",
       "Sunset camel trek into Erg Chebbi dunes",
-      "Overnight in a luxury Berber desert camp",
+      "Overnight in a Berber desert camp",
       "Sunrise over the Sahara from the dunes",
       "Drive through Dades Valley",
     ],
     includes: [
-      "Private 4x4 vehicle with driver-guide",
       "2 nights accommodation (1 hotel + 1 desert camp)",
       "Camel trek (1 hour each way)",
       "Dinner & breakfast at the camp",
@@ -467,7 +466,6 @@ const destData = {
       "Panoramic drive through the Ziz Valley",
     ],
     includes: [
-      "Private 4x4 vehicle with driver-guide",
       "3 nights accommodation (2 hotels + 1 desert camp)",
       "Camel trek in Merzouga (1 hour each way)",
       "Dinners & breakfasts as per itinerary",
@@ -481,9 +479,6 @@ const destData = {
       "Tips (optional)",
     ],
   },
-
-
-
   // ═══════════════════════════════════════════
   // ACTIVITIES — CITY (activities.html)
   // ═══════════════════════════════════════════
@@ -494,8 +489,8 @@ const destData = {
     title: "Full Day Guided City Sightseeing Tour With Gardens",
     tag: "7 Hours · Every day · Private Tour",
     pricing: {
-      person: 75,   // sheet: 1 person = 75
-      transport: { type: 'free' }, // sheet: transport is free
+      person: 70,   // sheet: 1 person = 70
+      transport: { type: 'free'}, // sheet: transport is free
     },
     duration: "7 hours",
     distance: "Marrakech city center",
@@ -510,15 +505,14 @@ const destData = {
       "See the Koutoubia Mosque (exterior)",
     ],
     includes: [
-      "Professional English-speaking local guide",
+      "Professional  local guide",
       "Hotel/riad pickup & drop-off",
-      "Entrance fees to Majorelle Garden & Bahia Palace",
-      
     ],
     notIncluded: [
       "Lunch & drinks",
       "Personal expenses & souvenirs",
       "Tips (optional)",
+      "Tikets to gardens & monuments (Majorelle, Bahia, Menara)",
     ],
   },
 
@@ -528,8 +522,8 @@ const destData = {
     title: "Marrakech Guided Historical Half Day City Tour",
     tag: "4 Hours · Every day · Private Tour",
     pricing: {
-      person: 50,   // sheet: 1 person = 50
-      transport: { type: 'free' }, // sheet: transport is free
+      person: 45,   // sheet: 1 person = 45
+      transport: { type: 'free'}, // sheet: transport is free
     },
     duration: "4 hours",
     distance: "Marrakech city center",
@@ -543,12 +537,10 @@ const destData = {
       "Learn about Marrakechs 1,000-year history",
     ],
     includes: [
-      "Professional English-speaking local guide",
+      "Professional local guide",
       "Hotel/riad pickup & drop-off",
-      "Entrance fees to Bahia Palace & Saadian Tombs",
-      
     ],
-    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)"],
+    notIncluded: ["Lunch & drinks", "Personal expenses", "Tips (optional)","Tikets to gardens & monuments (Majorelle, Bahia, Menara)",],
   },
 
   fantasia: {
@@ -590,13 +582,13 @@ const destData = {
   // ACTIVITIES — OUTDOORS (activities.html)
   // ═══════════════════════════════════════════
 
-  camelride: {
+  camelride:{
     image: "images/camel-ride-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Sunset-Camel-Ride-Tour-In-Marrakech-Palm-600x600.webp",
     title: "Sunset Camel Ride Tour In Marrakech Palm Groves",
     tag: "2 Hours · Every day · Private Experience",
     pricing: {
-      person: 30,   // sheet: 1 person = 30
+      person: 10,   // sheet: 1 person = 30
       transport: { type: 'options', private: { amount: 25, per: 'trip' }, group: { amount: 10, per: 'person' } }, // sheet: private transport 25 / group pickup 10
     },
     duration: "2 hours",
@@ -621,16 +613,16 @@ const destData = {
     notIncluded: ["Personal expenses", "Tips (optional)"],
   },
 
-  quad: {
+  quad:{
     image: "images/quad-biking-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Half-Day-Quad-Biking-Tour-At-Marrakech-Palm-600x600.webp",
     title: "Half-Day Quad Biking Tour At Marrakech Palm Grove",
-    tag: "1 Hours · Every day · Private Experience",
+    tag: "3 Hours · Every day · Private Experience",
     pricing: {
       person: 20,   // sheet: 1 person = 20
       transport: { type: 'options', private: { amount: 25, per: 'trip', from: true }, group: { amount: 10, per: 'person' } }, // sheet: private transport from 25 / group pickup 10
     },
-    duration: "1 hours",
+    duration: "3 hours",
     distance: "15 km from Marrakech center",
     description:
       "Get your adrenaline pumping with a thrilling quad bike adventure through the Marrakech palm groves. Race across desert trails, splash through dry riverbeds, and discover hidden Berber villages while enjoying stunning views of the Atlas Mountains.",
@@ -658,7 +650,7 @@ const destData = {
     title: "Half-Day Adventure Buggy Tour In Marrakech Outdoor",
     tag: "3 Hours · Every day · Private Experience",
     pricing: {
-      person: 40,   // sheet: 1 person = 40
+      person: 70,   // sheet: 1 person = 70
       transport: { type: 'contact' }, // sheet: transport not included: contact us
     },
     duration: "3 hours",
@@ -695,11 +687,11 @@ const destData = {
     duration: "5 hours",
     distance: "40 km from Marrakech",
     description:
-      "The ultimate Agafay Desert combo! Start with an adrenaline-fueled quad bike session across the stone desert, then switch gears for a peaceful sunset camel ride. Finish with a traditional Berber dinner under the stars in a luxury desert camp with Atlas Mountain views.",
+      "The ultimate Agafay Desert combo! Start with an adrenaline-fueled quad bike session across the stone desert, then switch gears for a peaceful sunset camel ride. Finish with a traditional Berber dinner under the stars in a desert camp with Atlas Mountain views.",
     highlights: [
-      "1.5-hour quad biking on desert trails",
-      "45-minute sunset camel ride",
-      "Traditional Berber dinner in luxury camp",
+      "30 minutes quad biking on desert trails",
+      "15 minutes sunset camel ride",
+      "Traditional Berber dinner in desert camp",
       "Live Berber music around the campfire",
       "Stargazing in the desert silence",
     ],
@@ -723,23 +715,23 @@ const destData = {
     title: "Camel Ride & Quad Or Buggy Tour In Agafay Desert With Lunch",
     tag: "7 Hours · Every day · Private Experience",
     pricing: {
-      person: 35,   // sheet: 1 person = 35
+      person: 50,   // sheet: 1 person = 35
       transport: { type: 'options', private: { amount: 50, per: 'trip', from: true }, group: { amount: 10, per: 'person' } }, // sheet: private transport from 50 / group pickup 10
     },
     duration: "7 hours",
     distance: "40 km from Marrakech",
     description:
-      "A full day of desert adventure! Choose between quad biking or buggy driving, enjoy a scenic camel ride through the Agafay stone desert, and savor a delicious Berber lunch in a luxury camp. The perfect combination of adventure, culture, and relaxation.",
+      "A full day of desert adventure! Choose between quad biking or buggy driving, enjoy a scenic camel ride through the Agafay stone desert, and savor a delicious Berber lunch in a desert camp. The perfect combination of adventure, culture, and relaxation.",
     highlights: [
-      "Choose: quad bike OR dune buggy",
+      "Choose: quad bike OR camel ride (your choice)",
       "Scenic camel ride through the desert",
-      "Delicious Berber lunch in luxury camp",
+      "Delicious Berber lunch in desert camp",
       "Free time to relax & enjoy desert views",
       "Optional swimming pool at the camp",
     ],
     includes: [
       "Hotel/riad pickup & drop-off",
-      "Quad bike OR buggy (your choice)",
+      "Quad bike",
       "Camel ride",
       "Berber lunch",
       "All safety equipment & guides",
@@ -761,42 +753,44 @@ const destData = {
       person: 70,   // sheet: 1 person = 70
       transport: { type: 'contact' }, // sheet: transport not included: contact us
     },
-    duration: "5 hours (flight ~1 hour)",
+    duration: "5 hours (flight ~20-30 minutes)",
     distance: "Pickup from your hotel/riad",
     description:
       "Rise with the sun and float silently above the red city and the snow-capped Atlas Mountains. This once-in-a-lifetime experience offers breathtaking views of ancient kasbahs, palm oases, and Berber villages from 1,000 feet in the air.",
     highlights: [
-      "Sunrise balloon flight over Marrakech & Atlas Mountains",
-      "Panoramic views of Berber villages & palm groves",
-      "Traditional Berber breakfast after landing",
-      "Flight certificate souvenir",
-      "4x4 transfer from Marrakech included",
+
+        "Sunrise balloon flight over Marrakech & Atlas Mountains",
+        "Panoramic views of Berber villages & palm groves",
+        "Traditional Berber breakfast after landing",
+        "Flight certificate souvenir",
+        "4x4 transfer from Marrakech included",
     ],
     includes: [
       "Hotel/riad pickup & drop-off (early morning)",
-      "1-hour hot air balloon flight",
-      "Professional pilot (English/French)",
+      "20-30 minutes hot air balloon flight",
+      "Professional pilot",
       "Traditional Berber breakfast",
       "Flight certificate",
       
     ],
-    notIncluded: ["Personal expenses", "Tips (optional)"],
+    notIncluded: ["Personal expenses", "Tips (optional)",],
   },
 
   horseback: {
     image: "images/horseback-600x600.webp",
     wpFallback: WP_BASE + "/2019/08/Half-Day-Horseback-Riding-Tour-In-Marrakech-600x600.webp",
     title: "Half-Day Horseback Riding Tour In Marrakech Outdoor",
-    tag: "4 Hours · Every day · Private Experience",
+    tag: "3 Hours · Every day · Private Experience",
     pricing: {
-      person: 45,   // sheet: 1 person = 45
-      transport: { type: 'contact' }, // sheet: transport not included: contact us
+      person: 25,   // sheet: 1 person = 45
+      transport: { type: 'options', private: { amount: 25, per: 'trip', from: true }, group: { amount: 10, per: 'person' } },
     },
-    duration: "4 hours",
+    duration: "3 hours",
     distance: "15 km from Marrakech center",
     description:
       "Gallop through the Marrakech countryside on a beautiful Arabian horse. This guided horseback riding tour takes you through palm groves, along ancient irrigation canals, and past traditional Berber farms with the Atlas Mountains framing every view.",
     highlights: [
+
       "Ride an Arabian horse through palm groves",
       "Gallop along ancient irrigation canals",
       "Pass traditional Berber farms & villages",
@@ -804,12 +798,13 @@ const destData = {
       "Suitable for beginners & experienced riders",
     ],
     includes: [
+
       "Hotel/riad pickup & drop-off",
       "Well-trained Arabian horse",
       "Helmet & riding equipment",
       "Professional riding guide",
       "Safety briefing",
-      
+
     ],
     notIncluded: ["Drinks & snacks", "Personal expenses", "Tips (optional)"],
   },
@@ -835,15 +830,16 @@ const destData = {
       "Video & photos of your jump available",
     ],
     includes: [
+
       "Hotel/riad pickup & drop-off",
       "Tandem jump with certified instructor",
       "All parachute equipment",
       "Safety briefing & training",
       "Jump certificate",
+      "Video & photos package (Gift)",
   
     ],
-    notIncluded: [
-      "Video & photos package (optional, ~$50)",
+    notIncluded: [  
       "Personal expenses",
       "Tips (optional)",
     ],

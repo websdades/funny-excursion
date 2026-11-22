@@ -7,21 +7,21 @@
 
   // Order of trips per page
   var LISTS = {
-    excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
+    excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', ],
     tours: ['ouarzazate2', 'zagora2', 'merzouga3', 'fes4', 'chegaga5'],
-    activities: ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute'],
+    activities: ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute','agafay'],
   };
   // Filter chips (edit freely)
   var CATS = {
     excursions: [
       ['Mountains & kasbahs', ['ourika', 'troisvallees', 'imlil', 'aitbenhaddou']],
       ['Coast & cities', ['essaouira', 'agadir']],
-      ['Nature & desert', ['ouzoud', 'safran', 'agafay']],
+      ['Nature & desert', ['ouzoud', 'safran', ]],
     ],
     activities: [
       ['City & culture', ['citytour', 'historictour', 'fantasia']],
-      ['Riding & desert', ['camelride', 'horseback', 'agafaycombo', 'agafaylunch']],
-      ['Adventure & air', ['quad', 'buggy', 'parachute', 'balloon']],
+      ['Riding & desert', ['camelride', 'horseback', 'agafaycombo', 'agafaylunch',]],
+      ['Adventure & air', ['quad', 'buggy', 'parachute', 'balloon','agafay']],
     ],
   };
   // Wording for the two ways to travel — edit here to change it everywhere

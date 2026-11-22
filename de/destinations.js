@@ -183,7 +183,7 @@ const destData = {
       "Fotostopps an ausgewählten Aussichtspunkten"
     ],
     "notIncluded": [
-      "Lokaler Guide vor Ort in Aït Ben Haddou (ca. 3–5 $)",
+      "Lokaler Guide",
       "Eintritt Kasbah Telouet (ca. 2 $)",
       "Mittagessen und Getränke",
       "Trinkgelder"
@@ -221,7 +221,7 @@ const destData = {
       "Freizeit zum Spazierengehen und Fotografieren"
     ],
     "notIncluded": [
-      "Lokaler Wanderführer vor Ort (optional, ca. 3–5 $)",
+      
       "Kleine Bootsfahrt (ca. 2 $)",
       "Mittagessen und Getränke",
       "Trinkgelder"
@@ -358,7 +358,7 @@ const destData = {
       "Entspanntes Reisetempo auf zwei Tage verteilt"
     ],
     "includes": [
-      "Klimatisiertes Privatfahrzeug mit Fahrer für 2 Tage",
+     
       "1 Übernachtung mit Abendessen und Frühstück",
       "Abholung und Rücktransfer an Hotel oder Riad in Marrakesch",
       "Treibstoffkosten"
@@ -395,7 +395,7 @@ const destData = {
       "Rückfahrt nach Marrakesch am zweiten Tag"
     ],
     "includes": [
-      "Klimatisierter Transport hin und zurück",
+      ,
       "Ortskundiger Fahrer",
       "Dromedar-Ritt zum Camp und zurück",
       "1 Übernachtung im Wüstencamp (Abendessen & Frühstück)",
@@ -433,7 +433,7 @@ const destData = {
       "Abendessen und Frühstück an beiden Tagen"
     ],
     "includes": [
-      "Klimatisierter Transport für 3 Tage mit Fahrer",
+      
       "1 Übernachtung im Hotel/Gästehaus (Abendessen & Frühstück)",
       "1 Übernachtung im Wüstencamp in Merzouga (Abendessen & Frühstück)",
       "Dromedar-Ritte in der Wüste",
@@ -471,7 +471,7 @@ const destData = {
       "3 Übernachtungen inklusive Abendessen und Frühstück"
     ],
     "includes": [
-      "Transport für 4 Tage von Marrakesch nach Fès",
+      
       "2 Übernachtungen in Hotels/Riads + 1 Übernachtung im Wüstencamp",
       "Abendessen und Frühstück",
       "Dromedar-Ritt in den Dünen von Merzouga",
@@ -489,7 +489,7 @@ const destData = {
     "title": "Ganztägige geführte Stadtbesichtigung Marrakesch mit Gärten",
     "tag": "7 Stunden · Täglich · Privattour",
     "pricing": {
-      "person": 75,
+      "person": 70,
       "transport": {
         "type": "free"
       }
@@ -507,7 +507,6 @@ const destData = {
     "includes": [
       "Offizieller Stadtführer",
       "Klimatisierter Transport zwischen den Stationen",
-      "Abholung und Rücktransfer an Hotel oder Riad"
     ],
     "notIncluded": [
       "Eintrittsgelder (z. B. Jardin Majorelle, Bahia-Palast, Saadier-Gräber)",
@@ -521,7 +520,7 @@ const destData = {
     "title": "Halbtägige historische Stadtführung durch Marrakesch",
     "tag": "4 Stunden · Täglich · Privattour",
     "pricing": {
-      "person": 50,
+      "person": 45,
       "transport": {
         "type": "free"
       }
@@ -583,7 +582,7 @@ const destData = {
     "title": "Dromedar-Ritt bei Sonnenuntergang in der Palmeraie von Marrakesch",
     "tag": "2 Stunden · Täglich · Privat",
     "pricing": {
-      "person": 30,
+      "person": 10,
       "transport": {
         "type": "options",
         "private": {
@@ -620,7 +619,7 @@ const destData = {
     "image": "images/quad-biking-600x600.webp",
     "wpFallback": "https://funny-excursions.com/wp-content/uploads/2019/08/Half-Day-Quad-Biking-Tour-At-Marrakech-Palm-600x600.webp",
     "title": "Quad-Tour durch den Palmenhain & Pisten bei Marrakesch",
-    "tag": "1 Stunde · Täglich · Privat",
+    "tag": "3 Stunde · Täglich · Privat",
     "pricing": {
       "person": 20,
       "transport": {
@@ -636,7 +635,7 @@ const destData = {
         }
       }
     },
-    "duration": "Ca. 1 Stunde Fahrzeit",
+    "duration": "Ca. 3 Stunde Fahrzeit",
     "distance": "Ca. 15 km ab Zentrum Marrakesch",
     "description": "Fahren Sie mit dem Quad über Feld- und Schotterpisten rund um den Palmenhain von Marrakesch. Nach einer kurzen Einweisung und mit Schutzausrüstung unterwegs, inklusive einer Pause mit Minztee.",
     "highlights": [
@@ -662,7 +661,7 @@ const destData = {
     "title": "Buggy-Tour in der Umgebung von Marrakesch",
     "tag": "3 Stunden · Täglich · Privat",
     "pricing": {
-      "person": 40,
+      "person": 70,
       "transport": {
         "type": "contact"
       }
@@ -734,7 +733,7 @@ const destData = {
     "title": "Agafay: Quad, Dromedar-Ritt, Pool & Mittagessen",
     "tag": "7 Stunden · Täglich · Privat",
     "pricing": {
-      "person": 35,
+      "person": 50,
       "transport": {
         "type": "options",
         "private": {
@@ -806,12 +805,21 @@ const destData = {
     "title": "Ausritt bei Marrakesch",
     "tag": "4 Stunden · Täglich · Privat",
     "pricing": {
-      "person": 45,
+      "person": 25,
       "transport": {
-        "type": "contact"
+        "type": "options",
+        "private": {
+          "amount": 25,
+          "per": "trip",
+          "from": true
+        },
+        "group": {
+          "amount": 10,
+          "per": "person"
+        }
       }
     },
-    "duration": "4 Stunden",
+    "duration": "3 Stunden",
     "distance": "Ca. 15 km ab Zentrum Marrakesch",
     "description": "Unternehmen Sie einen geführten Ausritt in ruhiger Umgebung außerhalb des Stadtzentrums von Marrakesch, angepasst an Ihre Vorkenntnisse und inklusive einer Pause mit Minztee.",
     "highlights": [
@@ -854,10 +862,11 @@ const destData = {
       "Einweisung vor dem Sprung",
       "Tandemsprung mit Instruktor",
       "Leihausrüstung",
-      "Urkunde / Bestätigung"
+      "Urkunde / Bestätigung",
+       "Foto- und Videopaket "
     ],
     "notIncluded": [
-      "Foto- und Videopaket (vor Ort zubuchbar)",
+     ,
       "Transfer zum Sprungplatz (auf Anfrage zubuchbar)",
       "Trinkgelder"
     ]

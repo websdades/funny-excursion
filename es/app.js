@@ -7,21 +7,21 @@
 
   // Orden de excursiones y tours por página
   var LISTS = {
-    excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
+    excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', ],
     tours: ['ouarzazate2', 'zagora2', 'merzouga3', 'fes4', 'chegaga5'],
-    activities: ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute'],
+    activities: ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute','agafay'],
   };
   // Filtros de categorías (adaptados para SEO y UX en español)
   var CATS = {
     excursions: [
       ['Montaña y Kasbahs', ['ourika', 'troisvallees', 'imlil', 'aitbenhaddou']],
       ['Costa y Ciudades', ['essaouira', 'agadir']],
-      ['Naturaleza y Desierto', ['ouzoud', 'safran', 'agafay']],
+      ['Naturaleza y Desierto', ['ouzoud', 'safran', ]],
     ],
     activities: [
       ['Ciudad y Cultura', ['citytour', 'historictour', 'fantasia']],
       ['Desierto y Paseos', ['camelride', 'horseback', 'agafaycombo', 'agafaylunch']],
-      ['Aventura y Aire', ['quad', 'buggy', 'parachute', 'balloon']],
+      ['Aventura y Aire', ['quad', 'buggy', 'parachute', 'balloon','agafay']],
     ],
   };
   // Textos explicativos para las dos modalidades de viaje

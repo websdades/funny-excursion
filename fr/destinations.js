@@ -40,7 +40,7 @@ const destData = {
       "Déjeuner et boissons",
       "Dépenses personnelles et souvenirs",
       "Pourboires (facultatifs)",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      "Guide local ",
     ],
   },
 
@@ -71,7 +71,7 @@ const destData = {
       "Randonnée guidée vers les cascades",
      
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)" ,  "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)" ,  "Guide local",],
   },
 
   troisvallees: {
@@ -106,7 +106,7 @@ const destData = {
       "Balade à mule (en option, ~10$)",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      "Guide local",
     ],
   },
 
@@ -137,7 +137,7 @@ const destData = {
       "Marche guidée dans le village d'Imlil",
       
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)","Guide local en option : 30 € en privé, ou 35 € par personne en groupe",],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)","Guide local",],
   },
 
   aitbenhaddou: {
@@ -172,7 +172,7 @@ const destData = {
       "Frais d'entrée (le cas échéant)",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      "Guide local",
     ],
   },
 
@@ -208,7 +208,7 @@ const destData = {
       "Balade en bateau au pied des cascades (en option, ~5$)",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      "Guide local",
     ],
   },
 
@@ -239,7 +239,7 @@ const destData = {
       "Temps libre pour profiter de la plage et du souk",
       
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)", "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)", "Guide local",],
   },
 
   safran: {
@@ -274,7 +274,7 @@ const destData = {
       "Achats de safran",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      "Guide local",
     ],
   },
 
@@ -290,11 +290,11 @@ const destData = {
     duration: "6–7 heures",
     distance: "40 km de Marrakech",
     description:
-      "Vivez la magie du désert d'Agafay, un superbe désert de pierres aux portes de Marrakech. Cette journée riche en aventures comprend une balade à dromadaire, une excursion en quad, un déjeuner berbère traditionnel dans un camp de luxe avec en toile de fond les montagnes de l'Atlas.",
+      "Vivez la magie du désert d'Agafay, un superbe désert de pierres aux portes de Marrakech. Cette journée riche en aventures comprend une balade à dromadaire, une excursion en quad, un déjeuner berbère traditionnel dans un camp avec en toile de fond les montagnes de l'Atlas.",
     highlights: [
       "Balade à dromadaire à travers le désert de pierres d'Agafay",
       "Session palpitante de quad sur les pistes du désert",
-      "Déjeuner berbère traditionnel dans un campement de luxe",
+      "Déjeuner berbère traditionnel dans un campement",
       "Vues panoramiques sur l'Atlas",
       "Coucher de soleil sur les dunes du désert",
     ],
@@ -311,7 +311,7 @@ const destData = {
       "Boissons pendant le déjeuner",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
-      "Guide local en option : 30 € en privé, ou 35 € par personne en groupe",
+      "Guide local",
     ],
   },
 
@@ -340,7 +340,6 @@ const destData = {
       "Balade à travers la Vallée des Mille Kasbahs",
     ],
     includes: [
-      "Véhicule 4x4 privé avec chauffeur-guide",
       "1 nuit d'hébergement à Skoura (hôtel/riad)",
       "Dîner et petit-déjeuner",
       "Prise en charge et retour à l'hôtel/riad à Marrakech",
@@ -375,7 +374,6 @@ const destData = {
       "Lever de soleil sur les dunes du désert",
     ],
     includes: [
-      "Véhicule 4x4 privé avec chauffeur-guide",
       "1 nuit en campement berbère dans le désert (Zagora)",
       "Randonnée à dromadaire (1h aller-retour)",
       "Dîner et petit-déjeuner au camp",
@@ -401,18 +399,17 @@ const destData = {
     duration: "3 Jours / 2 Nuits",
     distance: "560 km de Marrakech",
     description:
-      "L'expérience ultime du Sahara. En trois jours, traversez des cols de montagne, visitez d'antiques kasbahs et montez à dromadaire dans les dunes dorées de l'Erg Chebbi. Dormez sous un million d'étoiles dans un camp berbère de luxe.",
+      "L'expérience ultime du Sahara. En trois jours, traversez des cols de montagne, visitez d'antiques kasbahs et montez à dromadaire dans les dunes dorées de l'Erg Chebbi. Dormez sous un million d'étoiles dans un camp berbère.",
     highlights: [
       "Traversée du col du Tizi n'Tichka (2 260 m)",
       "Visite de la kasbah d'Aït Ben Haddou",
       "Exploration des parois des gorges du Todra",
       "Randonnée à dromadaire au coucher du soleil dans l'Erg Chebbi",
-      "Nuit dans un campement berbère de luxe",
+      "Nuit dans un campement berbère",
       "Lever de soleil sur le Sahara",
       "Traversée de la vallée du Dadès",
     ],
     includes: [
-      "Véhicule 4x4 privé avec chauffeur-guide",
       "2 nuits d'hébergement (1 hôtel + 1 campement)",
       "Randonnée à dromadaire (1h aller-retour)",
       "Dîners et petits-déjeuners",
@@ -448,7 +445,6 @@ const destData = {
       "Route panoramique à travers la vallée du Ziz",
     ],
     includes: [
-      "Véhicule 4x4 privé avec chauffeur-guide",
       "3 nuits d'hébergement (2 hôtels + 1 campement)",
       "Randonnée à dromadaire à Merzouga",
       "Dîners et petits-déjeuners selon l'itinéraire",
@@ -474,8 +470,8 @@ const destData = {
     title: "Visite guidée d'une journée complète de la ville avec jardins",
     tag: "7 Heures · Tous les jours · Visite privée",
     pricing: {
-      person: 75,
-      transport: { type: 'free' },
+      person: 70,
+      transport: { type: 'free'},
     },
     duration: "7 heures",
     distance: "Centre-ville de Marrakech",
@@ -489,14 +485,15 @@ const destData = {
       "Détente au jardin historique de la Ménara",
     ],
     includes: [
-      "Guide local professionnel parlant anglais/français",
+      "Guide local professionnel",
       "Prise en charge et retour à l'hôtel/riad",
-      "Frais d'entrée au Jardin Majorelle et au Palais de la Bahia",
+      
     ],
     notIncluded: [
       "Déjeuner et boissons",
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
+      "Frais d'entrée au Jardin Majorelle et au Palais de la Bahia",
     ],
   },
 
@@ -506,7 +503,7 @@ const destData = {
     title: "Visite historique guidée d'une demi-journée à Marrakech",
     tag: "4 Heures · Tous les jours · Visite privée",
     pricing: {
-      person: 50,
+      person: 45,
       transport: { type: 'free' },
     },
     duration: "4 heures",
@@ -514,6 +511,7 @@ const destData = {
     description:
       "Une visite axée sur les sites historiques incontournables de Marrakech. Visitez le Palais de la Bahia du XIXe siècle, les antiques Tombeaux Saadiens, la Mosquée Koutoubia et flânez dans les souks de la médina.",
     highlights: [
+
       "Visite du superbe Palais de la Bahia",
       "Exploration des antiques Tombeaux Saadiens",
       "Admiration de la Mosquée Koutoubia (extérieur)",
@@ -522,9 +520,9 @@ const destData = {
     includes: [
       "Guide local professionnel",
       "Prise en charge et retour à l'hôtel/riad",
-      "Frais d'entrée au Palais de la Bahia et Tombeaux Saadiens",
+      
     ],
-    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)"],
+    notIncluded: ["Déjeuner et boissons", "Dépenses personnelles", "Pourboires (facultatifs)","Frais d'entrée au Palais de la Bahia et Tombeaux Saadiens",],
   },
 
   fantasia: {
@@ -569,7 +567,7 @@ const destData = {
     title: "Balade à dromadaire au coucher du soleil dans la Palmeraie",
     tag: "2 Heures · Tous les jours · Expérience privée",
     pricing: {
-      person: 30,
+      person: 10,
       transport: { type: 'options', private: { amount: 25, per: 'trajet' }, group: { amount: 10, per: 'personne' } },
     },
     duration: "2 heures",
@@ -600,7 +598,7 @@ const destData = {
       person: 20,
       transport: { type: 'options', private: { amount: 25, per: 'trajet', from: true }, group: { amount: 10, per: 'personne' } },
     },
-    duration: "1 heure",
+    duration: "3 heures",
     distance: "15 km du centre de Marrakech",
     description:
       "Faites le plein d'adrénaline avec une aventure en quad à travers la palmeraie de Marrakech. Filez sur les pistes du désert, traversez des rivières à sec et découvrez des villages berbères cachés.",
@@ -625,7 +623,7 @@ const destData = {
     title: "Excursion en buggy d'aventure d'une demi-journée",
     tag: "3 Heures · Tous les jours · Expérience privée",
     pricing: {
-      person: 40,
+      person: 70,
       transport: { type: 'contact' },
     },
     duration: "3 heures",
@@ -661,9 +659,9 @@ const destData = {
     description:
       "Le combo ultime dans le désert d'Agafay ! Commencez par une session de quad dynamique, puis profitez d'une paisible balade à dromadaire au coucher du soleil. Terminez par un dîner berbère sous les étoiles.",
     highlights: [
-      "1h30 de quad sur les pistes du désert",
-      "45 minutes de balade à dromadaire au coucher du soleil",
-      "Dîner berbère traditionnel en campement de luxe",
+      "30 minutes de quad sur les pistes du désert",
+      "15 minutes de balade à dromadaire au coucher du soleil",
+      "Dîner berbère traditionnel en campement",
       "Musique berbère autour du feu de camp",
     ],
     includes: [
@@ -685,22 +683,22 @@ const destData = {
     title: "Balade à dromadaire et quad/buggy dans le désert d'Agafay avec déjeuner",
     tag: "7 Heures · Tous les jours · Expérience privée",
     pricing: {
-      person: 35,
+      person: 50,
       transport: { type: 'options', private: { amount: 50, per: 'trajet', from: true }, group: { amount: 10, per: 'personne' } },
     },
     duration: "7 heures",
     distance: "40 km de Marrakech",
     description:
-      "Une journée complète d'aventure dans le désert ! Choisissez entre quad ou buggy, profitez d'une balade à dromadaire et savourez un délicieux déjeuner berbère dans un camp de luxe.",
+      "Une journée complète d'aventure dans le désert ! Choisissez entre quad ou buggy, profitez d'une balade à dromadaire et savourez un délicieux déjeuner berbère dans un camp.",
     highlights: [
-      "Au choix : quad OU buggy",
+      "Au choix : quad OU camel",
       "Balade panoramique à dromadaire",
-      "Délicieux déjeuner berbère en camp de luxe",
+      "Délicieux déjeuner berbère en camp",
       "Temps libre de détente",
     ],
     includes: [
       "Prise en charge et retour à l'hôtel/riad",
-      "Quad OU buggy (au choix)",
+      "Quad OU camel (au choix)",
       "Balade à dromadaire",
       "Déjeuner berbère",
     ],
@@ -720,7 +718,7 @@ const destData = {
       person: 70,
       transport: { type: 'contact' },
     },
-    duration: "5 heures (vol ~1h)",
+    duration: "5 heures (vol ~20-30 minutes)",
     distance: "Prise en charge à votre hôtel/riad",
     description:
       "Envolez-vous au lever du soleil et contemplez silencieusement la ville rouge et les sommets enneigés de l'Atlas.",
@@ -732,7 +730,7 @@ const destData = {
     ],
     includes: [
       "Prise en charge et retour à l'hôtel/riad (tôt le matin)",
-      "Vol d'1 heure en montgolfière",
+      "Vol d'20-30 minutes en montgolfière",
       "Pilote professionnel",
       "Petit-déjeuner berbère",
     ],
@@ -745,10 +743,10 @@ const destData = {
     title: "Randonnée équestre d'une demi-journée à Marrakech",
     tag: "4 Heures · Tous les jours · Expérience privée",
     pricing: {
-      person: 45,
-      transport: { type: 'contact' },
+      person: 25,
+      transport: { type: 'options', private: { amount: 25, per: 'trajet', from: true }, group: { amount: 10, per: 'personne' } },
     },
-    duration: "4 heures",
+    duration: "3 heures",
     distance: "15 km du centre de Marrakech",
     description:
       "Galopez à travers la campagne marocaine à cheval pur-sang arabe, en découvrant palmeraies et fermes berbères.",
@@ -791,9 +789,10 @@ const destData = {
       "Saut en tandem avec instructeur",
       "Équipement complet",
       "Certificat de saut",
+      "Forfait vidéo et photos (cadeau)",
     ],
     notIncluded: [
-      "Forfait vidéo et photos (en option, ~50$)",
+      
       "Dépenses personnelles",
       "Pourboires (facultatifs)",
     ],

@@ -6,25 +6,25 @@
   var WA = '212632902094';
 
   var LISTS = {
-    Ausflüge: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
-    excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', 'agafay'],
+    Ausflüge: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', ],
+    excursions: ['essaouira', 'ourika', 'troisvallees', 'imlil', 'aitbenhaddou', 'ouzoud', 'agadir', 'safran', ],
     tours: ['ouarzazate2', 'zagora2', 'merzouga3', 'fes4', 'chegaga5'],
-    activities: ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute'],
+    activities: ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute','agafay'],
   };
   var CATS = {
     Ausflüge: [
       ['Berge & Kasbahs', ['ourika', 'troisvallees', 'imlil', 'aitbenhaddou']],
       ['Küste & Städte', ['essaouira', 'agadir']],
-      ['Natur & Wüste', ['ouzoud', 'safran', 'agafay']],
+      ['Natur & Wüste', ['ouzoud', 'safran', ]],
     ],
     excursions: [
       ['Berge & Kasbahs', ['ourika', 'troisvallees', 'imlil', 'aitbenhaddou']],
       ['Küste & Städte', ['essaouira', 'agadir']],
-      ['Natur & Wüste', ['ouzoud', 'safran', 'agafay']],
+      ['Natur & Wüste', ['ouzoud', 'safran', ]],
     ],
     activities: [
       ['Stadt & Kultur', ['citytour', 'historictour', 'fantasia']],
-      ['Ausritte & Wüste', ['camelride', 'horseback', 'agafaycombo', 'agafaylunch']],
+      ['Ausritte & Wüste', ['camelride', 'horseback', 'agafaycombo', 'agafaylunch','agafay']],
       ['Abenteuer & Luft', ['quad', 'buggy', 'parachute', 'balloon']],
     ],
   };
