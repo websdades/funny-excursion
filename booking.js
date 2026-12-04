@@ -340,6 +340,7 @@
       adults_count: d.adults, children_count: d.children,
       pickup_location: v.pickup, pickup_map_link: v.map, notes: v.notes,
       estimated_total: d.totalFull, page_url: d.pageUrl,
+      currency_code: window.FE_CURRENCY ? window.FE_CURRENCY.code : 'EUR',
       website: $('bkWebsite').value,
     };
     busy = true;

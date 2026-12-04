@@ -1,0 +1,21 @@
+Options -Indexes
+RewriteEngine On
+
+# Send clean dashboard routes to the PHP router, while keeping real files
+# (login.php, assets, uploads, and so on) directly accessible.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|log)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(sql|log)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

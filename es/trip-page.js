@@ -324,7 +324,7 @@
       if (!el && make) { el = document.createElement(make.tag); Object.keys(make.attrs).forEach((k) => el.setAttribute(k, make.attrs[k])); document.head.appendChild(el); }
       if (el) el.setAttribute(attr, val);
     };
-    const url = window.FE_ROUTES.abs(id);
+    const url = window.FE_ROUTES ? window.FE_ROUTES.abs(id) : location.href;
     set('meta[name="description"]', 'content', desc);
     set('meta[property="og:title"]', 'content', document.title);
     set('meta[property="og:description"]', 'content', desc);
@@ -502,8 +502,16 @@
 
   const id = window.FE_TRIP_ID || params.get('id') || decodeURIComponent(location.hash.slice(1));
   if (root) {
-    if (id) { render(id); if (location.hash === '#checkout' && D[id]) showCheckout(false); }
-    else renderNotFound();
+    const renderCurrentTrip = () => {
+      const currentId = window.FE_TRIP_ID || params.get('id') || decodeURIComponent(location.hash.slice(1)) || id;
+      if (currentId && D[currentId] && !D[currentId].archived) {
+        render(currentId);
+        if (location.hash === '#checkout') showCheckout(false);
+      } else renderNotFound();
+    };
+    if (window.FE_CATALOG_READY) window.FE_CATALOG_READY.then(renderCurrentTrip);
+    else renderCurrentTrip();
+    window.addEventListener('fe:catalog-ready', renderCurrentTrip);
   }
 })();
 /* fe-phase1 */

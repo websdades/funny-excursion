@@ -182,7 +182,7 @@
   // ── lists, filters, sorting ──
   function visibleIds(el) {
     var name = el.dataset.list;
-    var ids = (el.dataset.ids ? el.dataset.ids.split(',') : LISTS[name] || []).filter(function (id) { return D[id]; });
+    var ids = (el.dataset.ids ? el.dataset.ids.split(',') : LISTS[name] || []).filter(function (id) { return D[id] && !D[id].archived; });
     var v = view[name];
     if (v && v.cat !== undefined && v.cat !== null) {
       var group = (CATS[name] || [])[v.cat];
@@ -304,6 +304,21 @@
   });
 
   // ── go ──
+  function applyCatalogAdditions(additions) {
+    var typeLists = { excursion: 'excursions', desert_tour: 'tours', activity: 'activities' };
+    (additions || []).forEach(function (item) {
+      var list = typeLists[item.type];
+      if (list && D[item.key] && LISTS[list].indexOf(item.key) === -1) LISTS[list].push(item.key);
+    });
+    renderAll();
+  }
+  window.addEventListener('fe:catalog-ready', function (event) {
+    applyCatalogAdditions(event.detail && event.detail.additions);
+  });
+  if (window.FE_CATALOG_READY) window.FE_CATALOG_READY.then(function (ready) {
+    if (ready) applyCatalogAdditions(window.FE_CATALOG_ADDITIONS);
+  });
+
   renderAll();
   window.addEventListener('fe:currency', function () {
     document.querySelectorAll('[data-list]').forEach(renderList);

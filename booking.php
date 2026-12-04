@@ -126,6 +126,8 @@ $pickup         = clean($input['pickup_location'] ?? '', 300);
 $pickupMapLink  = safeUrl(clean($input['pickup_map_link'] ?? '', 500));
 $notes          = clean($input['notes'] ?? '', 2000);
 $estimatedTotal = clean($input['estimated_total'] ?? '', 120);
+$currencyCode = strtoupper(clean($input['currency_code'] ?? 'EUR', 3));
+if (!preg_match('/^[A-Z]{3}$/', $currencyCode)) { $currencyCode = 'EUR'; }
 $transportChoice = strtolower(clean($input['transport_choice'] ?? '', 10));
 if (!in_array($transportChoice, ['group', 'private', 'none'], true)) { $transportChoice = ''; }
 $priceDetails   = clean($input['price_details'] ?? '', 800); // every price line, as plain text
@@ -147,7 +149,7 @@ $adults = $adults === 0 ? 0 : max(1, min(50, $adults));
 $children = max(0, min(50, $children));
 // Activities (priced per person) can be booked by a single adult. Keep this list in sync with the per-person items in destinations.js.
 $activityIds = ['citytour', 'historictour', 'fantasia', 'camelride', 'quad', 'buggy', 'agafaycombo', 'agafaylunch', 'balloon', 'horseback', 'parachute'];
-$minAdults = in_array($tripId, $activityIds, true) ? 1 : 2;
+$minAdults = (in_array($tripId, $activityIds, true) || preg_match('/^ACT-\d+$/i', $tripId)) ? 1 : 2;
 if ($tripId !== '' && $adults < $minAdults) { // trips and tours need at least 2 adults, activities at least 1
     reply(400, ['status' => 'error', 'code' => 'min_adults', 'message' => 'At least ' . $minAdults . ' adult(s) required for this trip']);
 }
@@ -348,6 +350,40 @@ try {
         . $tripDest . ' / ' . $bookingDate . ' / ' . ($travelers !== '' ? $travelers : 'travelers not specified') . "\n"
         . ($estimatedTotal !== '' ? 'Estimated total: ' . $estimatedTotal . "\n" : '') . ($priceDetails !== '' ? $priceDetails . "\n" : '') . $notes;
     $mail->send();
+
+    // Optional dashboard copy runs only after the existing email succeeds.
+    // Any integration error is logged and never changes the booking response.
+    try {
+        require_once __DIR__ . '/admin/core/BookingInbox.php';
+        $bookingLanguage = 'en';
+        $pagePath = (string)(parse_url($pageUrl, PHP_URL_PATH) ?: '');
+        if (preg_match('#^/(fr|es|de)(?:/|$)#', $pagePath, $languageMatch)) $bookingLanguage = $languageMatch[1];
+        \FunnyExcursions\Admin\Core\BookingInbox::record([
+            'reference' => $bookingRef,
+            'product_id' => $tripId,
+            'product_type' => in_array($tripId, $activityIds, true) || preg_match('/^ACT-\d+$/i', $tripId) ? 'activity' : 'trip',
+            'product_title' => $tripDest,
+            'request_type' => $requestType,
+            'trip_type' => $travelStyle,
+            'transport_option' => $transportChoice,
+            'date' => $bookingDate,
+            'adults' => $adults,
+            'children' => $children,
+            'total_amount' => $estimatedTotal,
+            'currency' => $currencyCode,
+            'customer_name' => $customerName,
+            'customer_email' => $customerEmail,
+            'customer_phone' => $customerPhone,
+            'language_code' => $bookingLanguage,
+            'pickup_location' => $pickup . ($pickupMapLink !== '' ? ' ' . $pickupMapLink : ''),
+            'special_requests' => $notes,
+            'ip_address' => $_SERVER['REMOTE_ADDR'] ?? '',
+            'user_agent' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 2000),
+            'page_url' => $pageUrl,
+        ]);
+    } catch (Throwable $integrationError) {
+        error_log('[booking.php] dashboard copy failed: ' . $integrationError->getMessage());
+    }
 
     // Optional safety copy on disk, in case email is ever down (set 'log_file' in booking-config.php)
     $logFile = setting('log_file');

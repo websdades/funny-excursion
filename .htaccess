@@ -15,7 +15,8 @@ RewriteRule ^de/blogs/vallee-de-lourika-guide\.html$ /de/blogs/ourika-tal-ausflu
 RewriteRule ^de/blogs/essaouira-depuis-marrakech\.html$ /de/blogs/essaouira-ausflug-ab-marrakesch.html [R=301,L]
 RewriteRule ^de/blogs/cascades-ouzoud-guide\.html$ /de/blogs/ouzoud-wasserfaelle-guide.html [R=301,L]
 RewriteRule ^de/blogs/montagnes-atlas-guide\.html$ /de/blogs/atlasgebirge-ausfluege-marrakesch.html [R=301,L]
-RewriteRule ^de/blogs/guide-medina-marrakech\.html$ /de/blogs/medina-marrakesch-tipps.html [R=301,L]
+RewriteRule ^de/blogs/guide-medina-marrakech\.html$ /de/blogs/edina-marrakesch-tipps.html [R=301,L]
+RewriteRule ^de/blogs/medina-marrakesch-tipps\.html$ /de/blogs/edina-marrakesch-tipps.html [R=301,L]
 RewriteRule ^de/blogs/meilleure-periode-visiter-marrakech\.html$ /de/blogs/beste-reisezeit-marrakesch.html [R=301,L]
 RewriteRule ^de/blogs/que-mettre-valise-maroc\.html$ /de/blogs/packliste-marokko-urlaub.html [R=301,L]
 RewriteRule ^de/blogs/cuisine-marocaine-a-decouvrir\.html$ /de/blogs/marokkanische-kueche-spezialitaeten.html [R=301,L]
@@ -76,7 +77,6 @@ RewriteCond %{QUERY_STRING} (^|&)id=horseback(&|$)
 RewriteRule ^trip\.html$ /horseback-riding-marrakech/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=parachute(&|$)
 RewriteRule ^trip\.html$ /parachute-skydiving-marrakech/? [R=301,L]
-RewriteRule ^trip\.html$ /excursions.html? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=essaouira(&|$)
 RewriteRule ^fr/trip\.html$ /fr/excursion-essaouira-depuis-marrakech/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=ourika(&|$)
@@ -125,7 +125,6 @@ RewriteCond %{QUERY_STRING} (^|&)id=horseback(&|$)
 RewriteRule ^fr/trip\.html$ /fr/balade-a-cheval-marrakech/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=parachute(&|$)
 RewriteRule ^fr/trip\.html$ /fr/parachute-marrakech/? [R=301,L]
-RewriteRule ^fr/trip\.html$ /fr/excursions.html? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=essaouira(&|$)
 RewriteRule ^es/trip\.html$ /es/excursion-essaouira-desde-marrakech/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=ourika(&|$)
@@ -174,7 +173,6 @@ RewriteCond %{QUERY_STRING} (^|&)id=horseback(&|$)
 RewriteRule ^es/trip\.html$ /es/paseo-a-caballo-marrakech/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=parachute(&|$)
 RewriteRule ^es/trip\.html$ /es/paracaidismo-marrakech/? [R=301,L]
-RewriteRule ^es/trip\.html$ /es/excursions.html? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=essaouira(&|$)
 RewriteRule ^de/trip\.html$ /de/ausflug-essaouira-ab-marrakesch/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=ourika(&|$)
@@ -223,7 +221,6 @@ RewriteCond %{QUERY_STRING} (^|&)id=horseback(&|$)
 RewriteRule ^de/trip\.html$ /de/reiten-marrakesch/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=parachute(&|$)
 RewriteRule ^de/trip\.html$ /de/fallschirmspringen-marrakesch/? [R=301,L]
-RewriteRule ^de/trip\.html$ /de/excursions.html? [R=301,L]
 
 # HTTPS + non-www: enable ONLY if your host does not already force one canonical host (avoid redirect loops)
 # RewriteCond %{HTTPS} off [OR]

@@ -29,8 +29,8 @@ const destData = {
   // ═══════════════════════════════════════════
 
   essaouira: {
-    image: "images/essaouira-800x768.webp",
-    wpFallback: WP_BASE + "/2017/01/Full-Day-Trip-From-Marrakech-To-Essaouira-800x768.webp",
+    image: WP_BASE + "/2017/01/Full-Day-Trip-From-Marrakech-To-Essaouira-800x768.webp",
+    wpFallback: "images/essaouira/essaouira.webp",
     title: "Full Day Trip To Essaouira Mogador",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
@@ -64,8 +64,8 @@ const destData = {
   },
 
   ourika: {
-    image: "images/ourika-valley-800x768.webp",
-    wpFallback: WP_BASE + "/2019/07/Full-Day-Trip-From-Marrakech-To-Ourika-Valley-800x768.webp",
+    image: WP_BASE + "/2019/07/Full-Day-Trip-From-Marrakech-To-Ourika-Valley-800x768.webp",
+    wpFallback: "images/ourika/ourika-valley.webp",
     title: "Full Day Trip To Ourika Valley Waterfalls",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
@@ -94,8 +94,8 @@ const destData = {
   },
 
   troisvallees: {
-    image: "images/3-valleys-800x768.jpg",
-    wpFallback: WP_BASE + "/2019/07/asnii-Copier-800x768.jpg",
+    image: WP_BASE + "/2019/07/asnii-Copier-800x768.jpg",
+    wpFallback: "images/ourika/ourika.webp",
     title: "Full Day Trip To 3 Valleys & Berber Villages",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
@@ -160,8 +160,8 @@ const destData = {
   },
 
   aitbenhaddou: {
-    image: "images/ait-ben-haddou-800x768.jpg",
-    wpFallback: WP_BASE + "/2019/08/kasbah-800x768.jpg",
+    image: WP_BASE + "/2019/08/kasbah-800x768.jpg",
+    wpFallback: "images/5967654468939616524_121.jpg",
     title: "Full Day Trip To Ait Ben Haddou Kasbah",
     tag: "1 Day · Every day · Private Tour",
     pricing: {
@@ -583,8 +583,8 @@ const destData = {
   // ═══════════════════════════════════════════
 
   camelride:{
-    image: "images/camel-ride-600x600.webp",
-    wpFallback: WP_BASE + "/2019/08/Sunset-Camel-Ride-Tour-In-Marrakech-Palm-600x600.webp",
+    image: WP_BASE + "/2019/08/Sunset-Camel-Ride-Tour-In-Marrakech-Palm-600x600.webp",
+    wpFallback: "images/desert/merzuoga-desert-porte.webp",
     title: "Sunset Camel Ride Tour In Marrakech Palm Groves",
     tag: "2 Hours · Every day · Private Experience",
     pricing: {
@@ -614,8 +614,8 @@ const destData = {
   },
 
   quad:{
-    image: "images/quad-biking-600x600.webp",
-    wpFallback: WP_BASE + "/2019/08/Half-Day-Quad-Biking-Tour-At-Marrakech-Palm-600x600.webp",
+    image: WP_BASE + "/2019/08/Half-Day-Quad-Biking-Tour-At-Marrakech-Palm-600x600.webp",
+    wpFallback: "images/agafay/agafay-desert.webp",
     title: "Half-Day Quad Biking Tour At Marrakech Palm Grove",
     tag: "3 Hours · Every day · Private Experience",
     pricing: {
@@ -745,8 +745,8 @@ const destData = {
   },
 
   balloon: {
-    image: "images/hot-air-balloon-600x600.webp",
-    wpFallback: WP_BASE + "/2019/08/Marrakech-Haff-Day-Hot-Air-Balloon-Flight-600x600.webp",
+    image: WP_BASE + "/2019/08/Marrakech-Haff-Day-Hot-Air-Balloon-Flight-600x600.webp",
+    wpFallback: "images/marrakech-city.webp",
     title: "Marrakech Half-Day Hot Air Balloon Flight",
     tag: "5 Hours · Every day · Private Experience",
     pricing: {

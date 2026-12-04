@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   var PHONE_1 = '+212 632-902094', PHONE_2 = '+212 707-591335', WA = '212632902094';
+  var layoutScript = document.currentScript && document.currentScript.src;
+  var siteBase = layoutScript ? new URL('.', layoutScript).pathname : '/';
   var page = location.pathname.split('/').pop() || 'index.html';
   // Pages with no French/Spanish twin (404, thank-you, privacy, about) add <body data-no-fr> to hide the language links
   var noFr = document.body.hasAttribute('data-no-fr');
@@ -17,12 +19,13 @@
 ];
 
   function navLink(item, mobile) {
-    var current = page === item[0];
+    var itemPage = item[0].replace(/^\/+/, '');
+    var current = page === itemPage;
     var base = mobile
       ? 'block rounded-xl px-4 py-3 text-base font-medium '
       : 'rounded-full px-4 py-2 text-sm font-medium ';
     var state = current ? 'bg-mist text-ink' : 'text-slate2 hover:text-ink';
-    return '<a href="' + item[0] + '" class="' + base + state + '"' + (current ? ' aria-current="page"' : '') + '>' + item[1] + '</a>';
+    return '<a href="' + siteBase + itemPage + '" class="' + base + state + '"' + (current ? ' aria-current="page"' : '') + '>' + item[1] + '</a>';
   }
 
   // ── Currency switcher (needs currency.js loaded first; the header still works without it) ──
@@ -56,10 +59,10 @@ function langMenu() {
       '<svg class="hidden h-3.5 w-3.5 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
     '</button>' +
     '<ul id="langMenu" role="menu" aria-label="Choose your language" hidden class="absolute right-0 top-12 z-50 w-44 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line">' +
-      '<li role="none"><a href="/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>English</span> <span class="text-slate2">(EN)</span></a></li>' +
-      '<li role="none"><a href="/fr/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Français</span> <span class="text-slate2">(FR)</span></a></li>' +
-      '<li role="none"><a href="/es/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Español</span> <span class="text-slate2">(ES)</span></a></li>' +
-      '<li role="none"><a href="/de/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Deutsch</span> <span class="text-slate2">(DE)</span></a></li>' +
+      '<li role="none"><a href="' + siteBase + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>English</span> <span class="text-slate2">(EN)</span></a></li>' +
+      '<li role="none"><a href="' + siteBase + 'fr/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Français</span> <span class="text-slate2">(FR)</span></a></li>' +
+      '<li role="none"><a href="' + siteBase + 'es/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Español</span> <span class="text-slate2">(ES)</span></a></li>' +
+      '<li role="none"><a href="' + siteBase + 'de/' + langPage + '" role="menuitem" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-mist"><span>Deutsch</span> <span class="text-slate2">(DE)</span></a></li>' +
     '</ul>' +
   '</div>';
 }
@@ -67,8 +70,8 @@ function langMenu() {
   var header =
     '<header class="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">' +
       '<nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main">' +
-        '<a href="/index.html" class="flex items-center" aria-label="Funny Excursions — home">' +
-          '<img src="/images/logos/admin-ajax.png" alt="Funny Excursions" width="132" height="44" class="h-9 w-auto sm:h-11">' +
+        '<a href="' + siteBase + 'index.html" class="flex items-center" aria-label="Funny Excursions — home">' +
+          '<img src="' + siteBase + 'images/logos/admin-ajax.png" alt="Funny Excursions" width="132" height="44" class="h-9 w-auto sm:h-11">' +
         '</a>' +
         '<div class="hidden items-center gap-1 lg:flex">' + NAV.map(function (i) { return navLink(i, false); }).join('') + '</div>' +
         '<div class="flex items-center gap-2">' +
@@ -83,10 +86,10 @@ function langMenu() {
       '<div id="mobileNav" hidden class="border-t border-line bg-white px-4 pb-4 pt-2 lg:hidden">' +
         NAV.map(function (i) { return navLink(i, true); }).join('') +
         (noFr ? '' : '<div class="mt-3 border-t border-line pt-3 flex gap-2">' +
-                     '<a href="' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">EN</a>' +
-                     '<a href="fr/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">FR</a>' +
-                     '<a href="es/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">ES</a>' +
-                     '<a href="' + '/de/' + (/\/blogs\//.test(location.pathname) ? 'blog.html' : page) + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">DE</a>' +
+                     '<a href="' + siteBase + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">EN</a>' +
+                     '<a href="' + siteBase + 'fr/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">FR</a>' +
+                     '<a href="' + siteBase + 'es/' + page + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">ES</a>' +
+                     '<a href="' + siteBase + 'de/' + (/\/blogs\//.test(location.pathname) ? 'blog.html' : page) + '" class="flex-1 rounded-xl bg-mist px-3 py-2 text-center text-sm font-medium text-ink">DE</a>' +
                      '</div>') +
       '</div>' +
     '</header>';

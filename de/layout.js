@@ -42,15 +42,18 @@
   }
 
   // ── Sprachauswahl ──
-  var currentPath = location.pathname.replace(/^\/+/, '');
+  var layoutScript = document.currentScript && document.currentScript.src;
+  var layoutDir = layoutScript ? new URL('.', layoutScript).pathname : '/de/';
+  var rootPrefix = layoutDir.replace(/(?:fr|es|de)\/$/, '');
+  var currentPath = location.pathname.indexOf(rootPrefix) === 0
+    ? location.pathname.slice(rootPrefix.length).replace(/^\/+/, '')
+    : location.pathname.replace(/^\/+/, '');
   var parts = currentPath.split('/');
   var knownLangs = ['fr', 'es', 'de'];
-  var currentLang = knownLangs.indexOf(parts[0]) >= 0 ? parts[0] : 'de';
+  var currentLang = knownLangs.indexOf(parts[0]) >= 0 ? parts[0] : 'en';
   var relativeParts = currentLang === 'en' ? parts : parts.slice(1);
   var relativePage = relativeParts.join('/') || 'index.html';
   var page = relativeParts[relativeParts.length - 1] || 'index.html';
-  var depth = parts.length - 1;
-  var rootPrefix = new Array(depth + 1).join('../');
   function pageHref(file) { return (relativeParts[0] === 'blogs' ? '../' : '') + file; }
   var blogAliases = {
     'best-day-trips-from-marrakech.html': {en:'best-day-trips-from-marrakech.html',fr:'excursions-depuis-marrakech.html',es:'excursiones-desde-marrakech.html',de:'excursions-depuis-marrakech.html'},

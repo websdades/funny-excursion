@@ -1,0 +1,269 @@
+[30-Nov-2026 14:29:18 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined method FunnyExcursions\Admin\Core\Database::getConnection() in C:\xampp\htdocs\funny_v12\admin\migrate.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\migrate.php on line 16
+[30-Nov-2026 14:30:30 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Class "FunnyExcursions\Admin\Core\PDO" not found in C:\xampp\htdocs\funny_v12\admin\core\Database.php:43
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\migrate.php(16): FunnyExcursions\Admin\Core\Database::getInstance()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 43
+[30-Nov-2026 15:27:59 Africa/Casablanca] PHP Warning:  file_get_contents(C:\xampp\htdocs\funny_v12\admin/../../../../destinations.js): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\migrate.php on line 156
+[30-Nov-2026 15:32:19 Africa/Casablanca] PHP Warning:  file_get_contents(C:\xampp\htdocs\funny_v12\admin/../../../../destinations.js): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\migrate.php on line 156
+[30-Nov-2026 15:34:22 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 15:34:50 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined method FunnyExcursions\Admin\Core\Database::getPdo() in C:\xampp\htdocs\funny_v12\admin\test_dispatch.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\test_dispatch.php on line 11
+[30-Nov-2026 15:45:50 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 15:46:53 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 15:56:42 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 15:56:46 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 15:57:37 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 16:02:00 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Call to undefined function route() in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php:74
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\login.php(42): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\views\auth\login.php on line 74
+[30-Nov-2026 16:54:07 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in C:\xampp\htdocs\funny_v12\admin\core\Database.php:49
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(49): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): FunnyExcursions\Admin\Core\Database::getInstance()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Database.php(65): FunnyExcursions\Admin\Core\Database::query('SELECT * FROM `...', Array)
+#3 C:\xampp\htdocs\funny_v12\admin\core\Auth.php(39): FunnyExcursions\Admin\Core\Database::fetch('SELECT * FROM `...', Array)
+#4 C:\xampp\htdocs\funny_v12\admin\login.php(31): FunnyExcursions\Admin\Core\Auth::attempt([historic login arguments redacted])
+#5 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 49
+[30-Nov-2026 16:54:21 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in C:\xampp\htdocs\funny_v12\admin\core\Database.php:49
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(49): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): FunnyExcursions\Admin\Core\Database::getInstance()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Database.php(65): FunnyExcursions\Admin\Core\Database::query('SELECT * FROM `...', Array)
+#3 C:\xampp\htdocs\funny_v12\admin\core\Auth.php(39): FunnyExcursions\Admin\Core\Database::fetch('SELECT * FROM `...', Array)
+#4 C:\xampp\htdocs\funny_v12\admin\login.php(31): FunnyExcursions\Admin\Core\Auth::attempt([historic login arguments redacted])
+#5 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 49
+[30-Nov-2026 16:54:52 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in C:\xampp\htdocs\funny_v12\admin\core\Database.php:49
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(49): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): FunnyExcursions\Admin\Core\Database::getInstance()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Database.php(65): FunnyExcursions\Admin\Core\Database::query('SELECT * FROM `...', Array)
+#3 C:\xampp\htdocs\funny_v12\admin\core\Auth.php(39): FunnyExcursions\Admin\Core\Database::fetch('SELECT * FROM `...', Array)
+#4 C:\xampp\htdocs\funny_v12\admin\login.php(31): FunnyExcursions\Admin\Core\Auth::attempt([historic login arguments redacted])
+#5 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 49
+[30-Nov-2026 16:59:27 Africa/Casablanca] Admin login database error: FunnyExcursions\Admin\Core\Database::fetch(): Return value must be of type ?array, bool returned
+[30-Nov-2026 16:59:32 Africa/Casablanca] Admin login database error: FunnyExcursions\Admin\Core\Database::fetch(): Return value must be of type ?array, bool returned
+[30-Nov-2026 16:59:39 Africa/Casablanca] Admin login database error: FunnyExcursions\Admin\Core\Database::fetch(): Return value must be of type ?array, bool returned
+[30-Nov-2026 17:01:57 Africa/Casablanca] Admin login database error: FunnyExcursions\Admin\Core\Database::fetch(): Return value must be of type ?array, bool returned
+[30-Nov-2026 17:02:02 Africa/Casablanca] Admin login database error: FunnyExcursions\Admin\Core\Database::fetch(): Return value must be of type ?array, bool returned
+[30-Nov-2026 17:02:32 Africa/Casablanca] Admin login database error: FunnyExcursions\Admin\Core\Database::fetch(): Return value must be of type ?array, bool returned
+[30-Nov-2026 17:23:08 Africa/Casablanca] PHP Warning:  Undefined variable $plural in C:\xampp\htdocs\funny_v12\admin\index.php on line 101
+[30-Nov-2026 17:23:08 Africa/Casablanca] PHP Warning:  Undefined variable $plural in C:\xampp\htdocs\funny_v12\admin\index.php on line 103
+[30-Nov-2026 17:23:08 Africa/Casablanca] PHP Fatal error:  Uncaught TypeError: route(): Argument #1 ($path) must be of type string, null given, called in C:\xampp\htdocs\funny_v12\admin\index.php on line 103 and defined in C:\xampp\htdocs\funny_v12\admin\core\Helpers.php:23
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(103): route(NULL)
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(268): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/excursions')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Helpers.php on line 23
+[30-Nov-2026 17:25:52 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:25:52 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:26:23 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:26:23 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:31:32 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:31:32 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:32:58 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:32:58 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:33:31 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:33:31 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:33:36 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:33:36 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[30-Nov-2026 17:45:35 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setting_group' in 'order clause' in C:\xampp\htdocs\funny_v12\admin\core\Database.php:58
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): PDO->prepare('SELECT * FROM s...')
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(71): FunnyExcursions\Admin\Core\Database::query('SELECT * FROM s...', Array)
+#2 C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php(28): FunnyExcursions\Admin\Core\Database::fetchAll('SELECT * FROM s...')
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(238): FunnyExcursions\Admin\Controllers\SettingsController->index()
+#4 [internal function]: {closure}()
+#5 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#6 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/settings')
+#7 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 58
+[30-Nov-2026 17:45:37 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setting_group' in 'order clause' in C:\xampp\htdocs\funny_v12\admin\core\Database.php:58
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): PDO->prepare('SELECT * FROM s...')
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(71): FunnyExcursions\Admin\Core\Database::query('SELECT * FROM s...', Array)
+#2 C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php(28): FunnyExcursions\Admin\Core\Database::fetchAll('SELECT * FROM s...')
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(238): FunnyExcursions\Admin\Controllers\SettingsController->index()
+#4 [internal function]: {closure}()
+#5 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#6 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/settings')
+#7 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 58
+[30-Nov-2026 17:50:38 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setting_group' in 'order clause' in C:\xampp\htdocs\funny_v12\admin\core\Database.php:58
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): PDO->prepare('SELECT * FROM s...')
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(71): FunnyExcursions\Admin\Core\Database::query('SELECT * FROM s...', Array)
+#2 C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php(28): FunnyExcursions\Admin\Core\Database::fetchAll('SELECT * FROM s...')
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(238): FunnyExcursions\Admin\Controllers\SettingsController->index()
+#4 [internal function]: {closure}()
+#5 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#6 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/settings')
+#7 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 58
+[30-Nov-2026 18:01:25 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/settings/index.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php on line 31
+[30-Nov-2026 18:01:25 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/settings/index.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php:31
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(238): FunnyExcursions\Admin\Controllers\SettingsController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/settings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php on line 31
+[30-Nov-2026 18:01:29 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/settings/index.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php on line 31
+[30-Nov-2026 18:01:29 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/settings/index.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php:31
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(238): FunnyExcursions\Admin\Controllers\SettingsController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/settings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php on line 31
+[30-Nov-2026 18:19:24 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:19:24 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:20:44 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:20:44 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:20:47 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:20:47 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:20:48 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:20:48 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:25:20 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:25:20 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:25:37 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:25:37 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:25:41 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/settings/index.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php on line 31
+[30-Nov-2026 18:25:41 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/settings/index.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php:31
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(238): FunnyExcursions\Admin\Controllers\SettingsController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/settings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\SettingsController.php on line 31
+[30-Nov-2026 18:25:48 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:25:48 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:29:03 Africa/Casablanca] PHP Warning:  require(C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[30-Nov-2026 18:29:03 Africa/Casablanca] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\funny_v12\admin\controllers/../../views/bookings/list.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php:67
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\index.php(219): FunnyExcursions\Admin\Controllers\BookingController->index()
+#1 [internal function]: {closure}()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Router.php(41): call_user_func(Object(Closure))
+#3 C:\xampp\htdocs\funny_v12\admin\index.php(270): FunnyExcursions\Admin\Core\Router::dispatch('GET', '/bookings')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\controllers\BookingController.php on line 67
+[01-Dec-2026 14:12:00 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:12:00 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:12:22 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:12:22 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:14:24 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:14:24 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:17:49 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:17:49 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:18:00 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:18:00 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:21:56 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:21:56 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:22:00 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 14:22:00 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:44:54 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:44:54 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:46:29 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:46:29 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:47:40 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:47:40 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:49:33 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 15:49:33 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 16:03:03 Africa/Casablanca] PHP Warning:  include(C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 16:03:03 Africa/Casablanca] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\funny_v12\admin\core/../views/errors/404.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\funny_v12\admin\core\Router.php on line 99
+[01-Dec-2026 16:11:52 Africa/Casablanca] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond in C:\xampp\htdocs\funny_v12\admin\core\Database.php:49
+Stack trace:
+#0 C:\xampp\htdocs\funny_v12\admin\core\Database.php(49): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 C:\xampp\htdocs\funny_v12\admin\core\Database.php(58): FunnyExcursions\Admin\Core\Database::getInstance()
+#2 C:\xampp\htdocs\funny_v12\admin\core\Database.php(71): FunnyExcursions\Admin\Core\Database::query('SELECT id,type_...', Array)
+#3 Command line code(1): FunnyExcursions\Admin\Core\Database::fetchAll('SELECT id,type_...')
+#4 {main}
+  thrown in C:\xampp\htdocs\funny_v12\admin\core\Database.php on line 49
